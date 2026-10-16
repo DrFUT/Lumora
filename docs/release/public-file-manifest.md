@@ -1,14 +1,14 @@
 # Public File Manifest
 
-This is an explicit per-file allowlist for the reviewed source-publication candidate. No unlisted file may be staged. The 184 files below replace the previous 166-file candidate: the only added files are 16 newly authored application icons, their Python generator and the icon-design document. Git initialization, final index audit and publication are separate gates; this manifest is not permission to push.
+This is an explicit per-file allowlist for the reviewed source-publication candidate. No unlisted file may be staged. The 190 files below extend the previous 184-file candidate with five portfolio screenshots and their provenance note. Git initialization, final index audit and publication are separate gates; this manifest is not permission to push.
 
 ## Scope and exclusions
 
 The set contains application source, synthetic tests, selected verification tools, migrations, dependency references, three selected technical documents and this manifest. Application icons are locally generated project artwork; see `docs/public/icon-design.md`. `runtime/LICENSE` is an upstream notice only; supply your own compatible Node runtime.
 
-Exclude all unlisted documentation, agent records, authorization/handoff/acceptance records, databases, logs, credentials, screenshots, build output, executables, caches, private backups and staging copies. Earlier icons of unconfirmed provenance are excluded. Live-environment/repair tools and tools tied to internal documents or absolute machine paths are excluded. Remote artwork URLs do not grant permission to copy third-party images.
+Exclude all unlisted documentation, agent records, authorization/handoff/acceptance records, databases, logs, credentials, screenshots, build output, executables, caches, private backups and staging copies. Earlier icons of unconfirmed provenance are excluded. Live-environment/repair tools and tools tied to internal documents or absolute machine paths are excluded. Remote artwork URLs do not grant permission to copy third-party images. The five listed screenshots are the reviewed exception: they use synthetic data and locally authored procedural artwork as documented in their provenance note.
 
-## Exact reviewed files (184)
+## Exact reviewed files (190)
 
 - `.gitignore`
 - `COPYRIGHT.md`
@@ -22,6 +22,12 @@ Exclude all unlisted documentation, agent records, authorization/handoff/accepta
 - `docs/public/adr-0013-ai-companion.md`
 - `docs/public/architecture.md`
 - `docs/public/icon-design.md`
+- `docs/public/screenshots/01-home.png`
+- `docs/public/screenshots/02-library.png`
+- `docs/public/screenshots/03-detail.png`
+- `docs/public/screenshots/04-history.png`
+- `docs/public/screenshots/05-collections.png`
+- `docs/public/screenshots/README.md`
 - `docs/release/public-file-manifest.md`
 - `package-lock.json`
 - `package.json`
