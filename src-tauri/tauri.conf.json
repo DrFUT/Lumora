@@ -1,0 +1,48 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "MyCinema",
+  "version": "1.0.0",
+  "identifier": "com.mycinema.app",
+  "build": {
+    "frontendDist": "../prototype"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "MyCinema",
+        "width": 1600,
+        "height": 900,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": {
+      "../service": "service",
+      "../service/package.json": "service/package.json",
+      "../repository": "repository",
+      "../repository/package.json": "repository/package.json",
+      "../scanner": "scanner",
+      "../scanner/package.json": "scanner/package.json",
+      "../runtime": "runtime",
+      "migrations": "migrations"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "android": {
+      "debugApplicationIdSuffix": ".debug"
+    }
+  }
+}

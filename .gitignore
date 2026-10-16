@@ -1,0 +1,98 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.credentials.json
+*.secrets.json
+
+# Dependencies
+node_modules/
+
+# Build output and local verification builds
+/target/
+/dist/
+/build/
+/src-tauri/target/
+/src-tauri/.rc-target/
+/.rc-target*/
+/.rc-runtime/
+
+# Agent and local workspace data
+/.workbuddy/
+/.agents/
+/.codex/
+/.aws/
+
+# Logs and test output
+*.log
+/test-results/
+/playwright-report/
+/coverage/
+*.tsbuildinfo
+
+# Local databases and dumps
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.dump
+
+# Temporary and backup files
+/tmp/
+/temp/
+/backup/
+/backups/
+*.bak
+*.bak-*
+*.tmp
+*.old
+*.orig
+*.swp
+
+# Windows and macOS local files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local editors, staging and private release evidence
+/.idea/
+/.vscode/
+/staging/
+/review/
+/PUBLIC_RELEASE_FINAL_REPORT.md
+/docs/*
+!/docs/public/
+!/docs/release/
+/docs/release/*
+!/docs/release/public-file-manifest.md
+/runtime/*
+!/runtime/LICENSE
+*.exe
+*.msi
+*.msix
+*.dmp
+
+# Generated schemas and local verification utilities
+/src-tauri/gen/
+/tools/*
+!/tools/adapter_check.ts
+!/tools/aggregation_check.ts
+!/tools/dir_cache_check.ts
+!/tools/parser_check.ts
+!/tools/repo_check.ts
+!/tools/rule_resolver_check.ts
+!/tools/scan_check.ts
+!/tools/scan_service_check.ts
+!/tools/webdav_check.ts
+!/tools/tmdb_metadata_check.mjs
+!/tools/detail_presentation_check.mjs
+!/tools/schema_check.py
+!/tools/ui_bridge.mjs
+!/tools/generate_lumora_icons.py

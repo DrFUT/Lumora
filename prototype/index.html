@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyCinema · 首页视觉原型</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="booting">
+<div class="window-chrome" aria-label="窗口控制">
+  <div class="window-drag-region" data-window-drag-region="1" aria-hidden="true"></div>
+  <div class="window-controls" role="group" aria-label="窗口控制">
+    <button type="button" class="window-control" data-window-action="minimize" aria-label="最小化" title="最小化">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5h8"></path></svg>
+    </button>
+    <button type="button" class="window-control" data-window-action="maximize" aria-label="最大化" title="最大化">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.25" y="2.25" width="7.5" height="7.5" rx=".5"></rect></svg>
+    </button>
+    <button type="button" class="window-control window-control-close" data-window-action="close" aria-label="关闭窗口" title="关闭窗口">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7m0-7l-7 7"></path></svg>
+    </button>
+  </div>
+</div>
+<div class="boot" id="boot"></div>
+
+<!-- ① 影院空间层：永久固定，生命周期 = 页面。
+     远景模糊画面 + 光斑 + 环境光 + 胶片颗粒。JS 绝不移动它、也绝不让它淡出。
+     它就是"电影留下的空间"，Hero 退场后它继续存在。 -->
+<div class="hero-bg" id="heroBg">
+  <div class="hero-far" id="heroFar"></div>
+  <div class="hero-bokeh" id="heroBokeh">
+    <span class="bokeh b1"></span>
+    <span class="bokeh b2"></span>
+    <span class="bokeh b3"></span>
+  </div>
+  <div class="hero-glow" id="heroGlow"></div>
+  <div class="grain"></div>
+</div>
+
+<!-- 全局影院氛围层：当前影片的低频模糊版本 + 环境色 + 缓慢漂移
+     滚动离开 Hero 后它仍在，空间不会断 -->
+<div class="cinema">
+  <div class="cinema-img" id="ambient"></div>
+  <div class="cinema-tint"></div>
+  <div class="cinema-vignette"></div>
+</div>
+<!-- 环境灯：从画面取色，模拟屏幕把光洒进房间 -->
+<div class="room-light" id="roomLight"></div>
+
+<!-- ② Hero 前景 · 清晰海报层：只有清晰海报 + 柔光遮罩。
+     滚动时 opacity 1→0 / scale 1→1.05 / blur 0→20px，退场后不占位、不露底色。 -->
+<div class="hero-fg" id="heroFg">
+  <div class="hero-near" id="heroNear"></div>
+  <div class="hero-scrim"></div>
+</div>
+
+<!-- ③ Hero 前景 · 文字层：标题 / 按钮 / 指示点 / 滚动提示。
+     固定在视口中央，滚动时随清晰海报一起淡出（不是滑走）。 -->
+<div class="hero-ui" id="heroUi">
+  <div class="hero-copy"><div class="hero-content" id="heroContent"></div></div>
+  <div class="hero-dots" id="heroDots"></div>
+  <div class="scroll-cue"><span class="chev">⌄</span><span>向下进入片库</span></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav-left"></div>
+  <div class="nav-center">
+    <a class="brand" href="#" data-view="home" title="回到首页">MYCINEMA</a>
+    <nav class="nav-links" id="navLinks"></nav>
+  </div>
+  <div class="nav-right">
+    <button class="nav-icon" id="searchBtn" title="搜索 · ⌘K" aria-label="搜索">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
+      </svg>
+    </button>
+    <button class="nav-icon nav-message" id="messageBtn" title="消息" aria-label="消息" aria-controls="messagesPage">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 11.5a7 7 0 0 1-7 7H8l-4 2 1.6-3.5A7 7 0 1 1 19 11.5Z"></path><path d="M8 11h.01M12 11h.01M16 11h.01"></path></svg>
+      <span class="nav-unread" id="messageUnread" hidden>0</span>
+    </button>
+    <button class="avatar" id="avatarBtn" aria-controls="userMenu" aria-expanded="false" aria-label="用户菜单" title="用户菜单">D</button>
+  </div>
+</header>
+
+<div class="popover user-menu" id="userMenu" aria-label="用户菜单" hidden>
+  <div class="user-info user-profile-link" data-user-action="profile" role="button" tabindex="0" aria-label="打开用户资料"><span class="avatar" aria-hidden="true">D</span><div><b>Viewer</b><p>私人影院</p></div><span aria-hidden="true">›</span></div>
+  <button data-user-action="history">播放历史<span>›</span></button>
+  <button data-user-action="albums">我的专辑<span>›</span></button>
+  <button data-user-action="settings">设置<span>›</span></button>
+  <button data-user-action="about">关于<span>›</span></button>
+</div>
+
+<section id="personalPage" class="personal-page" aria-label="个人片库" hidden></section>
+
+<section id="profilePage" class="profile-page" aria-labelledby="profileTitle" hidden>
+  <header class="personal-head"><button class="settings-back" id="profileBack">‹ 返回影院</button><p class="page-eyebrow">YOUR CINEMA</p><h1 id="profileTitle" tabindex="-1">用户资料</h1><p>让这间影院更像你的空间</p></header>
+  <div class="profile-body">
+    <div class="profile-hero"><span class="profile-avatar" id="profileAvatar">D</span><div><h2 id="profileGreeting">Viewer</h2><p>本地用户 · 资料只保存在这台设备</p></div></div>
+    <form class="profile-form" id="profileForm">
+      <label>昵称<input name="name" maxlength="40" autocomplete="nickname"></label>
+      <label>影院名称<input name="cinema" maxlength="60" autocomplete="organization"></label>
+      <button class="btn btn-primary" type="submit">保存资料</button><p class="profile-status" role="status"></p>
+    </form>
+    <div class="profile-stats"><div><b id="profileAlbumCount">—</b><span>专辑</span></div><div><b id="profileHistoryCount">—</b><span>观看记录</span></div><div><b>本地</b><span>数据范围</span></div></div>
+  </div>
+</section>
+
+<section id="messagesPage" class="messages-page" aria-labelledby="messagesTitle" hidden>
+  <header class="personal-head"><button class="settings-back" id="messagesBack">‹ 返回影院</button><p class="page-eyebrow">YOUR CINEMA</p><h1 id="messagesTitle" tabindex="-1">消息</h1><p>片库和影院的最新动态</p></header>
+  <div class="messages-body"><div class="messages-toolbar"><span id="messagesSummary"></span><button class="personal-text-button" id="messagesReadAll">全部标为已读</button></div><div class="message-list" id="messageList"></div></div>
+</section>
+
+<section class="settings-page" id="settingsPage" aria-labelledby="settingsTitle" hidden>
+  <header class="settings-head">
+    <button class="settings-back" id="settingsBack">‹ 返回影院</button>
+    <h1 id="settingsTitle" tabindex="-1">设置</h1>
+    <p>让影院适合你的观影习惯</p>
+  </header>
+  <div class="settings-layout">
+    <nav class="settings-nav" aria-label="设置分类">
+      <button data-settings-category="cinema" aria-current="page" aria-controls="settingsCinema">影院设置</button>
+      <button data-settings-category="library" aria-controls="settingsLibrary">媒体库</button>
+      <button data-settings-category="playback" aria-controls="settingsPlayback">播放</button>
+      <button data-settings-category="system" aria-controls="settingsSystem">系统</button>
+    </nav>
+    <div class="settings-body">
+<section id="settingsCinema" data-settings-panel="cinema" aria-label="影院设置">  <!-- 观影体验 -->
+  <div class="pop-group">
+    <div class="pop-group-title">观影体验</div>
+
+    <div class="pop-card">
+      <div class="pop-card-head">
+        <div class="pop-card-title">Hero 布局</div>
+        <div class="pop-card-desc">片名落在画面的哪一侧</div>
+      </div>
+      <div class="pop-seg" id="layoutSeg">
+        <button data-layout="auto">自动</button>
+        <button data-layout="center">影院中心</button>
+        <button data-layout="golden">黄金构图</button>
+      </div>
+      <p class="pop-note" id="layoutNote"></p>
+    </div>
+
+    <div class="pop-card">
+      <div class="pop-card-head">
+        <div class="pop-card-title">环境灯</div>
+        <div class="pop-card-desc">屏幕照亮房间的强度</div>
+      </div>
+      <div class="pop-seg" id="ambSeg">
+        <button data-amb="0">关</button>
+        <button data-amb="1">低</button>
+        <button data-amb="2">标准</button>
+        <button data-amb="3">影院</button>
+      </div>
+      <p class="pop-note">低亮度、大范围、慢变化 —— 是房间被屏幕照亮，不是 RGB 氛围灯。</p>
+    </div>
+
+    <div class="pop-card">
+      <div class="pop-card-head">
+        <div class="pop-card-title">动态效果</div>
+        <div class="pop-card-desc">空间层与 Hero 的缓慢运动</div>
+      </div>
+      <button class="pop-line" data-toggle="kenBurns"><span>背景缓慢移动</span><i class="switch is-on"></i></button>
+      <button class="pop-line" data-toggle="depth"><span>景深与光斑</span><i class="switch is-on"></i></button>
+      <button class="pop-line" data-toggle="autoRotate"><span>Hero 自动轮播</span><i class="switch is-on"></i></button>
+      <button class="pop-line" data-toggle="idleFade"><span>空闲时淡出导航</span><i class="switch is-on"></i></button>
+    </div>
+  </div>
+
+</section>
+<section id="settingsLibrary" data-settings-panel="library" aria-label="媒体库" hidden>  <!-- 媒体（权重更高：这里承载 WebDAV / 扫描 / 刮削 / 播放器，是控制室里最常动的一块） -->
+  <div class="pop-group pop-group--media">
+    <div class="pop-group-title">媒体库</div>
+
+    <button class="pop-card pop-card-act" data-action="source-webdav">
+      
+      <span class="pop-card-head">
+        <span class="pop-card-title">媒体数据源</span>
+        <span class="pop-card-desc">管理本地文件夹、WebDAV / OpenList 与视频目录</span>
+      </span>
+      <span class="pop-hint">打开 ›</span>
+    </button>
+
+    <button class="pop-card pop-card-act" data-action="scan">
+      
+      <span class="pop-card-head">
+        <span class="pop-card-title">扫描媒体库</span>
+        <span class="pop-card-desc">选择目录，将新增视频加入影院</span>
+      </span>
+      <span class="pop-hint">打开 ›</span>
+    </button>
+
+    <button class="pop-card pop-card-act" data-action="scrape">
+      
+      <span class="pop-card-head">
+        <span class="pop-card-title">TMDB</span>
+        <span class="pop-card-desc">API Key · 搜索匹配 · 海报与简介</span>
+      </span>
+      <span class="pop-hint">说明 ›</span>
+    </button>
+
+  </div>
+  <!-- 频道管理：默认频道不可删除，自定义频道可增删改排序 -->
+  <div class="pop-group">
+    <div class="pop-group-title">频道管理</div>
+
+    <button class="pop-card pop-card-act" data-action="channel-manage" id="channelManageCard" aria-expanded="false">
+      <i class="led"></i>
+      <span class="pop-card-head">
+        <span class="pop-card-title">管理频道</span>
+        <span class="pop-card-desc">排序、重命名、添加或删除自定义频道</span>
+      </span>
+      <span class="pop-hint" id="channelHint">展开 ›</span>
+    </button>
+
+    <div class="pop-status" id="channelPanel" hidden>
+      <div class="pop-status-head">
+        <div class="pop-id">
+          <b>频道列表</b>
+          <span class="pop-id-sub">拖动排序 · 点击名称重命名</span>
+        </div>
+      </div>
+      <div class="pop-readout" id="channelList"></div>
+      <div class="channel-add">
+        <input id="channelAddInput" type="text" placeholder="新建频道名称…" autocomplete="off" spellcheck="false">
+        <button id="channelAddBtn">添加</button>
+      </div>
+      <div class="channel-rule-editor" id="channelRuleEditor">
+        <div><b>频道内容规则</b><span id="channelRuleHint">选择一个自定义频道，为它定义内容来源</span></div>
+        <div class="channel-rule-controls"><select id="channelRuleSelect" aria-label="选择频道"></select><select id="channelRuleKind" aria-label="内容类型"><option value="all">全部媒体</option><option value="movie">电影</option><option value="series">剧集</option><option value="documentary">纪录片</option><option value="anime">动漫</option><option value="variety">综艺</option><option value="other">其他</option></select><button id="channelRuleApply" class="btn btn-ghost">应用规则</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 栏目管理：频道内的展示分组（ADR-0005）。
+       层级 Channel → Section → Collection；Section 不持有作品，首页不接入。 -->
+  <div class="pop-group">
+    <div class="pop-group-title">栏目管理</div>
+
+    <button class="pop-card pop-card-act" data-action="section-manage" id="sectionManageCard" aria-expanded="false">
+      <i class="led"></i>
+      <span class="pop-card-head">
+        <span class="pop-card-title">管理栏目</span>
+        <span class="pop-card-desc">频道内的分组 · 新建 / 重命名 / 删除 / 排序 / 显隐</span>
+      </span>
+      <span class="pop-hint" id="sectionHint">展开 ›</span>
+    </button>
+
+    <div class="pop-status" id="sectionPanel" hidden>
+      <div class="pop-status-head">
+        <div class="pop-id">
+          <b>栏目列表</b>
+          <span class="pop-id-sub">拖动排序 · 点击名称重命名 · ◉ 切换显隐</span>
+        </div>
+      </div>
+      <div class="sec-chan-seg" id="sectionChanSeg"></div>
+      <div class="pop-readout" id="sectionList"></div>
+      <div class="sec-block" id="sectionUncat" hidden>
+        <div class="sec-block-head">未归类<span class="sec-block-note">管理页可见 · 大厅不渲染</span></div>
+        <div class="sec-colls" id="sectionUncatList"></div>
+      </div>
+      <div class="channel-add">
+        <input id="sectionAddInput" type="text" placeholder="新建栏目名称…" autocomplete="off" spellcheck="false">
+        <button id="sectionAddBtn">添加</button>
+      </div>
+    </div>
+  </div>
+
+</section>
+<section id="settingsPlayback" data-settings-panel="playback" aria-label="播放" hidden>  <div class="pop-group">
+    <div class="pop-group-title">播放</div>
+    <div class="pop-card"><div class="pop-card-title">PotPlayer</div><p class="pop-note">使用外部 PotPlayer 打开媒体，播放控制由播放器负责。现有播放链路自动查找播放器；手动路径配置界面尚未开放。</p></div>
+    <div class="pop-card"><div class="pop-card-title">Gateway</div><p class="pop-note">WebDAV / OpenList 播放时自动使用本机网关。认证信息在媒体库的数据源中管理。</p></div>
+    <div class="pop-card"><div class="pop-card-title">播放相关配置</div><p class="pop-note">媒体版本在开始观看时选择，画面、音轨和字幕在 PotPlayer 中调整。</p></div>
+  </div>
+</section>
+<section id="settingsSystem" data-settings-panel="system" aria-label="系统" hidden>  <div class="pop-group">
+    <div class="pop-group-title">系统</div>
+    <div class="pop-card" id="settingsAbout" tabindex="-1"><div class="pop-card-title">关于 Lumora</div><p class="pop-note">Lumora 1.0 RC · 私人影院入口<br>管理媒体库、定位媒体资源、记录最近播放，使用 PotPlayer 播放。</p></div>
+    <div class="pop-card"><div class="pop-card-title">存储</div><p class="pop-note">媒体库和观看记录保存在本机。存储管理界面尚未开放。</p></div>
+  </div>
+  <!-- 影院调校（原「实验室」：这里调的是放映质量，不是版本特性） -->
+  <div class="pop-group">
+    <div class="pop-group-title">高级选项 · 影院调校</div>
+
+    <div class="pop-card" id="heroTest">
+      <div class="pop-card-head">
+        <div class="pop-card-title">预览影院效果</div>
+        <div class="pop-card-desc">选择画面，返回影院查看效果</div>
+      </div>
+      <div class="pop-test">
+        <span class="pop-test-cat">亮色</span>
+        <div class="pop-seg" data-hero-seg>
+          <button data-hero="movie:13">爱乐之城</button>
+          <button data-hero="movie:12">布达佩斯</button>
+        </div>
+      </div>
+      <div class="pop-test">
+        <span class="pop-test-cat">暗色</span>
+        <div class="pop-seg" data-hero-seg>
+          <button data-hero="movie:2">银翼杀手</button>
+          <button data-hero="movie:11">黑暗骑士</button>
+        </div>
+      </div>
+      <div class="pop-test">
+        <span class="pop-test-cat">高饱和</span>
+        <div class="pop-seg" data-hero-seg>
+          <button data-hero="movie:17">蜘蛛侠</button>
+          <button data-hero="movie:9">千与千寻</button>
+        </div>
+      </div>
+      <p class="pop-note" id="heroTestNote"></p>
+    </div>
+
+    <div class="pop-card">
+      <div class="pop-card-head">
+        <div class="pop-card-title">窗口比例</div>
+        <div class="pop-card-desc">框出目标比例，检查是否裁切</div>
+      </div>
+      <div class="pop-seg" id="ratioSeg">
+        <button data-ratio="1.778">16:9</button>
+        <button data-ratio="1.6">16:10</button>
+        <button data-ratio="2.333">21:9</button>
+        <button data-ratio="0">关闭</button>
+      </div>
+    </div>
+
+    <div class="pop-card">
+      <div class="pop-card-head">
+        <div class="pop-card-title">性能模式</div>
+        <div class="pop-card-desc">滚动浏览时冻结前景动画</div>
+      </div>
+      <button class="pop-line" data-toggle="perfMode"><span>滚动后降低动态</span><i class="switch is-on"></i></button>
+    </div>
+
+    <button class="pop-card pop-card-act" data-action="debug" id="debugCard" aria-expanded="false">
+      <i class="led"></i>
+      <span class="pop-card-head">
+        <span class="pop-card-title">Debug 信息</span>
+        <span class="pop-card-desc">资源层读数 · 加载 / 缓存 / 队列 / 帧率</span>
+      </span>
+      <span class="pop-hint" id="debugHint">展开 ›</span>
+    </button>
+
+    <!-- 开发模式读数条：沿用影院状态摘要那一套读数样式（led + 键 + 值），
+         不引入新的视觉语言，只是同一块控制台多了一组仪表。 -->
+    <div class="pop-status" id="debugPanel" hidden>
+      <div class="pop-status-head">
+        <div class="pop-id">
+          <b>资源层</b>
+          <span class="pop-id-sub">ArtworkService</span>
+        </div>
+        <span class="pop-status-tag" id="dbgFps">— fps</span>
+      </div>
+      <div class="pop-readout" id="dbgReadout"></div>
+    </div>
+  </div>
+
+</section>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+  <!-- 首屏滚动锚点：只占满一屏高度，让 Rail 从第二屏开始。
+       真正的 Hero 视觉在固定前景层里，不随这个容器滚动。 -->
+  <section class="hero-stage" id="heroStage" aria-hidden="true"></section>
+  <section class="content" id="content"></section>
+</main>
+
+<div class="palette-mask" id="paletteMask" hidden>
+  <div class="palette">
+    <div class="palette-input">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--ink-4)">
+        <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
+      </svg>
+      <input id="paletteInput" type="text" placeholder="搜索作品、演员、专辑，或执行操作…" autocomplete="off" spellcheck="false">
+      <kbd style="font-size:11px;color:var(--ink-4);border:1px solid var(--hair);border-radius:4px;padding:2px 6px">Esc</kbd>
+    </div>
+    <div class="palette-list" id="paletteList"></div>
+  </div>
+</div>
+
+<div class="ratio-frame" id="ratioFrame" hidden></div>
+<div class="toast" id="toast"></div>
+
+<!-- ★ P9 Step 4 · UI Integration S0：真实数据桥（构建期快照，由 tools/ui_bridge.mjs 产出）
+     必须是 .js 不是 .json —— prototype 是 file:// 环境，fetch('x.json') 会被 origin null 拦掉。
+     本文件只设置 window.UI_DATA，不改任何行为（S1 才会让 mock.js 的出口读它）。 -->
+<script src="data/ui.js"></script>
+<script src="mock.js"></script>
+<!-- 图片资源层：ArtworkService / ArtworkCache / PreloadQueue / PerfMonitor -->
+<script src="artwork.js"></script>
+<script src="personal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

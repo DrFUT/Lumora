@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-work-hero"
+description = "Enables the work_hero command without any pre-configured scope."
+commands.allow = ["work_hero"]
+
+[[permission]]
+identifier = "deny-work-hero"
+description = "Denies the work_hero command without any pre-configured scope."
+commands.deny = ["work_hero"]

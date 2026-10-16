@@ -1,0 +1,45 @@
+[package]
+name = "app"
+version = "1.0.0"
+description = "A Tauri App"
+authors = ["you"]
+license = ""
+repository = ""
+edition = "2024"
+rust-version = "1.90"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.0", features = [] }
+# 同 [dependencies] 里的 indexmap：resolver v2/v3 会**分开解析** build 依赖图与 normal
+# 依赖图的特性，两边都要显式给，否则 tauri-build → tauri-utils → schemars 这条链仍拿到无 std 的 indexmap。
+indexmap = { version = "1.9.3", features = ["std"] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.12.0", features = [] }
+tauri-plugin-log = "2"
+
+# ---------------------------------------------------------------------------
+# P-1 构建修复（2026-09-27）：**不是业务依赖，仅为绕开一次环境探测失败**
+#
+# 链路：tauri-utils/tauri-build → schemars 0.8.22（开了 `preserve_order`）
+#       → indexmap 1.x，但只请求 features= ["serde-1"]，**未请求 `std`**
+# indexmap 1.9.3 没有 default feature，其 build.rs 在未设 CARGO_FEATURE_STD 时
+# 走 `autocfg::new().emit_sysroot_crate("std")` —— 该探测用**管道 stdin** 调 rustc
+# （`rustc ... --emit=llvm-ir -`），本沙箱下报 `os error 231 所有的管道范例都在使用中`
+# → `has_std` 未发射 → `IndexMap<K,V,S>` 没有默认第三参 →
+#   `schemars` lib.rs:12 `type Map<K,V> = indexmap::IndexMap<K,V>` 编译失败（E0107）。
+#
+# 显式启用 `std` 后，build.rs 走 `Some(_) => autocfg::emit("has_std")` —— **不探测**。
+# 语义也正确：本机目标 `x86_64-pc-windows-msvc` 本身就有 std。
+# ⚠ 若将来换到无沙箱的机器且该探测可正常运行，本行可删除。
+# ---------------------------------------------------------------------------
+indexmap = { version = "1.9.3", features = ["std"] }

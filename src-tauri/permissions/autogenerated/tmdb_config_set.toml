@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-tmdb-config-set"
+description = "Enables the tmdb_config_set command without any pre-configured scope."
+commands.allow = ["tmdb_config_set"]
+
+[[permission]]
+identifier = "deny-tmdb-config-set"
+description = "Denies the tmdb_config_set command without any pre-configured scope."
+commands.deny = ["tmdb_config_set"]

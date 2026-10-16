@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-work-presentation-refresh"
+description = "Enables the work_presentation_refresh command without any pre-configured scope."
+commands.allow = ["work_presentation_refresh"]
+
+[[permission]]
+identifier = "deny-work-presentation-refresh"
+description = "Denies the work_presentation_refresh command without any pre-configured scope."
+commands.deny = ["work_presentation_refresh"]

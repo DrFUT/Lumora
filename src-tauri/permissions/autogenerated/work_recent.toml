@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-work-recent"
+description = "Enables the work_recent command without any pre-configured scope."
+commands.allow = ["work_recent"]
+
+[[permission]]
+identifier = "deny-work-recent"
+description = "Denies the work_recent command without any pre-configured scope."
+commands.deny = ["work_recent"]

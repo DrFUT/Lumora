@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-work-continue"
+description = "Enables the work_continue command without any pre-configured scope."
+commands.allow = ["work_continue"]
+
+[[permission]]
+identifier = "deny-work-continue"
+description = "Denies the work_continue command without any pre-configured scope."
+commands.deny = ["work_continue"]

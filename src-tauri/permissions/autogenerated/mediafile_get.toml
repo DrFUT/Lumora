@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-mediafile-get"
+description = "Enables the mediafile_get command without any pre-configured scope."
+commands.allow = ["mediafile_get"]
+
+[[permission]]
+identifier = "deny-mediafile-get"
+description = "Denies the mediafile_get command without any pre-configured scope."
+commands.deny = ["mediafile_get"]

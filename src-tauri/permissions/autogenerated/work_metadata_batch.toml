@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-work-metadata-batch"
+description = "Enables the work_metadata_batch command without any pre-configured scope."
+commands.allow = ["work_metadata_batch"]
+
+[[permission]]
+identifier = "deny-work-metadata-batch"
+description = "Denies the work_metadata_batch command without any pre-configured scope."
+commands.deny = ["work_metadata_batch"]

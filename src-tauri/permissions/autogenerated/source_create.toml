@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-source-create"
+description = "Enables the source_create command without any pre-configured scope."
+commands.allow = ["source_create"]
+
+[[permission]]
+identifier = "deny-source-create"
+description = "Denies the source_create command without any pre-configured scope."
+commands.deny = ["source_create"]

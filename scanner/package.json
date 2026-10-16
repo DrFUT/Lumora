@@ -1,0 +1,7 @@
+{
+  "name": "mycinema-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MyCinema scanner runtime."
+}

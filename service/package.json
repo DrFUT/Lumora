@@ -1,0 +1,7 @@
+{
+  "name": "mycinema-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MyCinema application service runtime."
+}

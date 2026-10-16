@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-scan-plan-set"
+description = "Enables the scan_plan_set command without any pre-configured scope."
+commands.allow = ["scan_plan_set"]
+
+[[permission]]
+identifier = "deny-scan-plan-set"
+description = "Denies the scan_plan_set command without any pre-configured scope."
+commands.deny = ["scan_plan_set"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-media-bridge"
+description = "Enables the media_bridge command without any pre-configured scope."
+commands.allow = ["media_bridge"]
+
+[[permission]]
+identifier = "deny-media-bridge"
+description = "Denies the media_bridge command without any pre-configured scope."
+commands.deny = ["media_bridge"]

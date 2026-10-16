@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-work-metadata-search"
+description = "Enables the work_metadata_search command without any pre-configured scope."
+commands.allow = ["work_metadata_search"]
+
+[[permission]]
+identifier = "deny-work-metadata-search"
+description = "Denies the work_metadata_search command without any pre-configured scope."
+commands.deny = ["work_metadata_search"]

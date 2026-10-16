@@ -1,0 +1,10 @@
+{
+  "name": "mycinema-repository",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MyCinema 数据访问层（P9 Step 2）。零运行时依赖：Node 内置 node:sqlite + 类型剥离。",
+  "engines": {
+    "node": ">=22.6"
+  }
+}
