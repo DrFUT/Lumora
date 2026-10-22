@@ -96,3 +96,27 @@ Desktop.ini
 !/tools/schema_check.py
 !/tools/ui_bridge.mjs
 !/tools/generate_lumora_icons.py
+
+# Historical-build archival (2026-10-22)
+/.cargo-target/
+/.archive-audit/
+/.history-build-check/
+.npmrc
+.pypirc
+.netrc
+_netrc
+.git-credentials
+.cargo/credentials
+.cargo/credentials.toml
+*.local
+*.pdb
+*.ilk
+*.msixbundle
+*.appx
+*.appxbundle
+
+# Archive metadata is versioned; owner requested all installer payloads stay local.
+!/archive/
+/archive/*
+!/archive/versions/
+/archive/versions/**/artifacts/

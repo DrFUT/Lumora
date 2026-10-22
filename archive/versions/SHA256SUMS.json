@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-10-22",
+  "storagePolicy": "LOCAL_ONLY: owner requested installers and signature sidecars remain local; Git tracks documentation and checksums only. Archive paths below describe local files, not Git-tracked payloads.",
+  "statement": "SHA-256 is over the exact archived bytes. These hashes identify files and do not establish publisher identity or Authenticode/Minisign validity.",
+  "artifacts": [
+    {
+      "id": "local-1.0.0-f8df3ff6d011",
+      "version": "1.0.0",
+      "product": "MyCinema",
+      "source": ".rc-runtime/environment-provenance-20261017T125101720Z/historical-local/MyCinema_1.0.0_x64-setup.exe",
+      "archive": "archive/versions/1.0.0/local-release-20261012-f8df3ff6d011/artifacts/MyCinema_1.0.0_x64-setup.exe",
+      "bytes": 24715916,
+      "sha256": "f8df3ff6d011d3493b7713209978afb9e853c195b343cc60bc29589ec9d7a88a",
+      "signature": null,
+      "reason": "Local provenance and docs/LUMORA_1P0_RELEASE_READINESS_20261012.md identify the 2026-10-12 Release build by exact 24715916-byte size and SHA-256. PE product version is 1.0.0. docs/LUMORA_1P0_ROUND40_C2_RELEASE_DECOUPLE_RESULT_20261012.md corrects an earlier overwritten build fingerprint; the surviving file is the final rebuilt package. Distributed/shipped identity and publisher signature remain unestablished."
+    },
+    {
+      "id": "local-1.0.0-fc4b8cf9f23a",
+      "version": "1.0.0",
+      "product": "MyCinema",
+      "source": ".cargo-target/release/bundle/nsis/MyCinema_1.0.0_x64-setup.exe",
+      "archive": "archive/versions/1.0.0/local-build-fc4b8cf9f23a-provenance-unverified/artifacts/MyCinema_1.0.0_x64-setup.exe",
+      "bytes": 24877363,
+      "sha256": "fc4b8cf9f23aea6e3e82e2156f43e540f993ce1f7a8cd5cad25bc0225c800c6e",
+      "signature": {
+        "archive": "archive/versions/1.0.0/local-build-fc4b8cf9f23a-provenance-unverified/artifacts/MyCinema_1.0.0_x64-setup.exe.sig",
+        "bytes": 436,
+        "sha256": "08804299f09d14a0fc88ea4971425ebbfad9b2060b80dd334ea55c5d137b8aa2"
+      },
+      "reason": "Release NSIS product metadata 1.0.0 / MyCinema; exact SHA-256 and size match .rc-runtime/release-acceptance/historical-evidence.json. The original build source commit/date and distributed provenance remain UNVERIFIED; this directory is named by verified product version plus content fingerprint, not inferred chronology."
+    },
+    {
+      "id": "test-only-1.0.0-acceptance-9313a1df1340",
+      "version": "1.0.0",
+      "product": "Lumora Release Acceptance",
+      "source": ".rc-runtime/release-acceptance/1.0.0.exe",
+      "archive": "archive/versions/1.0.0/test-only-acceptance-20261017-9313a1df1340/artifacts/Lumora_Release_Acceptance_1.0.0_x64-setup.exe",
+      "bytes": 38615664,
+      "sha256": "9313a1df1340294334b02c737ef244a403062e96b1b04599cb4ba51807f0fe51",
+      "signature": {
+        "archive": "archive/versions/1.0.0/test-only-acceptance-20261017-9313a1df1340/artifacts/Lumora_Release_Acceptance_1.0.0_x64-setup.exe.sig",
+        "bytes": 460,
+        "sha256": "cbe48088d745a08074717154ca91abe0bd3c211ecb24602b2b652a4487dd4eb1"
+      },
+      "reason": "Exact hash, version and source fingerprint match package-build.json (2026-10-17T11:28:07.236Z) and final-artifact-check.json. Isolated acceptance identity, product name Lumora Release Acceptance, test public key, localhost HTTPS endpoint and injected NSIS failure hook: a Release test, never a production Lumora installer."
+    },
+    {
+      "id": "test-only-1.0.1-acceptance-0eccf3788b07",
+      "version": "1.0.1",
+      "product": "Lumora Release Acceptance",
+      "source": ".rc-runtime/release-acceptance/1.0.1.exe",
+      "archive": "archive/versions/1.0.1/test-only-acceptance-20261017-0eccf3788b07/artifacts/Lumora_Release_Acceptance_1.0.1_x64-setup.exe",
+      "bytes": 38615671,
+      "sha256": "0eccf3788b070cf7823fea6788cc991a140ed50cbfd374542ed745fa5a4481c8",
+      "signature": {
+        "archive": "archive/versions/1.0.1/test-only-acceptance-20261017-0eccf3788b07/artifacts/Lumora_Release_Acceptance_1.0.1_x64-setup.exe.sig",
+        "bytes": 460,
+        "sha256": "0b9514b68513fa764cc53e873cf4640535842112fd74e5f993297bc3c0802009"
+      },
+      "reason": "Exact hash, version and source fingerprint match package-build.json (2026-10-17T11:28:07.236Z) and final-artifact-check.json. Isolated acceptance identity, product name Lumora Release Acceptance, test public key, localhost HTTPS endpoint and injected NSIS failure hook: a Release test, never a production Lumora installer."
+    }
+  ]
+}
