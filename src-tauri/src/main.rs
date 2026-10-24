@@ -79,7 +79,12 @@ mod single_instance {
 fn main() {
     let context = tauri::generate_context!();
     // Separate configured applications must not share the production instance lock.
-    let _instance_guard = match single_instance::acquire(&context.config().identifier) {
+    let instance_id = if cfg!(debug_assertions) {
+        format!("{}.debug", context.config().identifier)
+    } else {
+        context.config().identifier.clone()
+    };
+    let _instance_guard = match single_instance::acquire(&instance_id) {
         single_instance::Start::First(guard) => Some(guard),
         single_instance::Start::AlreadyRunning => return,
         single_instance::Start::Unavailable => None,

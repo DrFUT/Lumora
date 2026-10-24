@@ -2,7 +2,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 function storeFile(ref: string): string | null {
   const dir = process.env.LUMORA_SECRET_STORE_DIR ||
@@ -13,12 +13,38 @@ function storeFile(ref: string): string | null {
 
 function dpapi(mode: 'encrypt' | 'decrypt', value: string): string {
   if (process.platform !== 'win32') throw new Error('凭据安全保存需要 Windows');
-  const script = `$ErrorActionPreference='Stop'; [void][Reflection.Assembly]::Load('System.Security, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'); [Console]::InputEncoding=[Text.UTF8Encoding]::new(); [Console]::OutputEncoding=[Text.UTF8Encoding]::new(); $r=[Console]::In.ReadToEnd()|ConvertFrom-Json; $scope=[Security.Cryptography.DataProtectionScope]::CurrentUser; if($r.mode -eq 'encrypt') { $bytes=[Text.Encoding]::UTF8.GetBytes($r.value); [Console]::Write([Convert]::ToBase64String([Security.Cryptography.ProtectedData]::Protect($bytes,$null,$scope))) } else { $bytes=[Convert]::FromBase64String($r.value); [Console]::Write([Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect($bytes,$null,$scope))) }`;
-  const result = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {
-    input: JSON.stringify({ mode, value }), encoding: 'utf8', windowsHide: true, timeout: 10_000,
-  });
-  if (result.error || result.status !== 0 || !result.stdout) throw new Error('无法访问本机安全凭据存储，请重试');
-  return result.stdout;
+  const script = `$ErrorActionPreference='Stop'; [void][Reflection.Assembly]::Load('System.Security, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'); [Console]::InputEncoding=[Text.UTF8Encoding]::new(); [Console]::OutputEncoding=[Text.UTF8Encoding]::new(); $r=[Console]::In.ReadToEnd()|ConvertFrom-Json; $scope= if($r.scope -eq 'machine') {[Security.Cryptography.DataProtectionScope]::LocalMachine} else {[Security.Cryptography.DataProtectionScope]::CurrentUser}; if($r.mode -eq 'encrypt') { $bytes=[Text.Encoding]::UTF8.GetBytes($r.value); [Console]::Write([Convert]::ToBase64String([Security.Cryptography.ProtectedData]::Protect($bytes,$null,$scope))) } else { $bytes=[Convert]::FromBase64String($r.value); [Console]::Write([Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect($bytes,$null,$scope))) }`;
+  const run = (scope: 'user' | 'machine') => {
+    const result = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], {
+      input: JSON.stringify({ mode, value, scope }), encoding: 'utf8', windowsHide: true, timeout: 10_000,
+    });
+    if (result.error || result.status !== 0 || !result.stdout) return null;
+    return result.stdout;
+  };
+  const requestedScope = process.env.LUMORA_SECRET_STORE_DPAPI_SCOPE;
+  const fixtureRoot = process.env.LUMORA_TEST_FIXTURE_DIR;
+  const secretDir = process.env.LUMORA_SECRET_STORE_DIR;
+  const fixtureRelativeSecretDir = fixtureRoot && secretDir
+    ? relative(resolve(fixtureRoot), resolve(secretDir)) : '';
+  const isolatedFixtureStore = Boolean(fixtureRelativeSecretDir) &&
+    fixtureRelativeSecretDir !== '..' &&
+    !fixtureRelativeSecretDir.startsWith('..' + sep) &&
+    !isAbsolute(fixtureRelativeSecretDir);
+  const fixtureMachineScope = process.env.LUMORA_TEST_FIXTURE === '1' &&
+    isolatedFixtureStore && requestedScope === 'machine';
+  if (fixtureMachineScope) {
+    const machine = run('machine');
+    if (machine) return machine;
+    throw new Error('无法访问本机安全凭据存储，请重试');
+  }
+  const currentUser = run('user');
+  if (currentUser) return currentUser;
+  /*
+   * Test fixtures run under a service identity without a loaded user profile.
+   * Keep the production store strictly CurrentUser; LocalMachine is allowed
+   * only when the test runner explicitly marks the fixture and its store dir.
+   */
+  throw new Error('无法访问本机安全凭据存储，请重试');
 }
 
 export function saveSourceCredential(username: string, password: string): string {

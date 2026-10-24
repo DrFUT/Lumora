@@ -285,6 +285,7 @@ function playFailureMessage(err, workTitle) {
      ★ 第 39 轮（`DP-13`）：判定逻辑**收敛到 `playEnvelopeCode()`** 单一出口
        （⛔ 同一不变量两处硬编码 = `GATE-DEBT-01~04` 病根）⇒ 行为**逐字等价**。 */
   const code = playEnvelopeCode(err);
+  if (code === 'source_unreachable') return '无法读取已保存的媒体源凭据。请在数据源设置中重新保存用户名和密码并验证连接。';
   if (code !== 'not_found') return '';
   const name = workTitle ? `「${workTitle}」` : '';
   return `${name} 未找到可播放的媒体文件`;
@@ -3759,14 +3760,14 @@ const MEDIA_STATE_TEXT = {
 const MEDIA_LOADING_TIMEOUT = 20000;
 
 /** 统一 IPC 入口（对齐 `app.js:256-268`）：⛔ 不抛，失败即 `{ ok:false, error }`。 */
-function mediaInvoke(cmd, args) {
+function mediaInvoke(cmd, args, options) {
   const api = (typeof window !== 'undefined' && window.LUMORA) ? window.LUMORA : null;
   if (!api || typeof api.invokeSafe !== 'function') {
     return Promise.resolve({ ok: false, error: { code: 'internal' } });
   }
   // Scans include remote enumeration and probing; the normal 15s IPC budget is too short.
-  return api.invokeSafe(cmd, args, cmd === 'library_scan' ? { timeoutMs: 600000 } :
-    cmd === 'media_bridge' ? { timeoutMs: 60000 } : undefined);
+  return api.invokeSafe(cmd, args, options || (cmd === 'library_scan' ? { timeoutMs: 600000 } :
+    cmd === 'media_bridge' ? { timeoutMs: 60000 } : undefined));
 }
 
 function tmdbInvoke(cmd, args) {
@@ -4702,7 +4703,7 @@ function mediaShowScanResult(panel, scan, bridge, batch, metadata) {
   const partial = scan.partial === true || (Array.isArray(scan.failedDirs) && scan.failedDirs.length > 0);
   const empty = !partial && (!batch || batch.complete) && (scanned === 0) && (linked === 0) && (created === 0);
 
-  mediaFeedback(panel, partial || batch?.importFailures ? 'FAILED' : empty ? 'EMPTY' : 'OK');
+  mediaFeedback(panel, partial || batch?.importFailures ? 'FAILED' : batch && !batch.complete ? 'LOADING' : empty ? 'EMPTY' : 'OK');
 
   const frag = document.createDocumentFragment();
   frag.appendChild(mediaSectionTitle('扫描结果' + (panel.dataset.mediaScanTarget ? ' · ' + panel.dataset.mediaScanTarget : '')));
@@ -4752,7 +4753,7 @@ function mediaShowScanResult(panel, scan, bridge, batch, metadata) {
   result.replaceChildren(frag);
   const tag = mediaSlot(panel, '[data-media-state-tag]');
   if (tag) tag.textContent = batch?.importFailures ? '入库不完整 · 待重试' : partial ? '扫描不完整' : batch && !batch.complete ? '本批完成 · 待续扫' : empty ? '扫描完成 · 无媒体' : '扫描完成';
-  mediaMsg(panel, partial ? '扫描不完整：部分目录读取失败，请检查数据源后重试' : batch && !batch.complete ? '本批入库完成，续扫位置已保存' : empty ? '扫描完成：目录为空' : '扫描完成', partial ? 'err' : 'ok');
+  mediaMsg(panel, partial ? '扫描不完整：部分目录读取失败，请检查数据源后重试' : batch && !batch.complete ? '扫描仍在进行：本批完成，尚有目录待扫描' : empty ? '扫描完成：目录为空' : '扫描完成', partial || (batch && !batch.complete) ? 'err' : 'ok');
 }
 
 // Rust scheduler event: refresh real library data even when the settings page is closed.
@@ -4907,8 +4908,20 @@ function mediaPaintSources(panel, sources) {
     if (selected.kind === 'webdav') detail.appendChild(mediaPath(selected.baseUrl || '尚未配置地址'));
     if (selected.kind === 'webdav') detail.appendChild(mediaNote(selected.credentialsConfigured
       ? '认证凭据已配置' : '未保存本机认证凭据；需要登录的服务器请先编辑并保存用户名、密码。'));
-    detail.appendChild(mediaNote(selected.lastError ? '最近扫描失败或不完整，请检查连接配置与目录后重试。' :
-      selected.lastOnlineAt ? '最近成功连接：' + new Date(selected.lastOnlineAt * 1000).toLocaleString() : '尚未成功扫描此数据源'));
+    if (selected.kind === 'webdav') {
+      const state = selected.lastError ? mediaWebDavStatus(selected.lastError) :
+        selected.lastOnlineAt ? '连接成功 · ' + new Date(selected.lastOnlineAt * 1000).toLocaleString() : '尚未验证连接';
+      const connectionStatus = mediaNote(state);
+      connectionStatus.setAttribute('data-media-connection-status', String(selected.id));
+      detail.appendChild(connectionStatus);
+      const verify = mediaButton('验证 WebDAV 连接', false);
+      verify.setAttribute('data-media-source-verify', String(selected.id));
+      onMediaClick(verify, () => mediaVerifySource(panel, selected, verify));
+      detail.appendChild(verify);
+    } else {
+      detail.appendChild(mediaNote(selected.lastError ? '最近扫描失败或不完整，请检查目录后重试。' :
+        selected.lastOnlineAt ? '最近成功扫描：' + new Date(selected.lastOnlineAt * 1000).toLocaleString() : '尚未扫描此数据源'));
+    }
     detail.appendChild(mediaSectionTitle('视频目录'));
     const libHolder = document.createElement('div');
     libHolder.setAttribute('data-media-library-holder', '1');
@@ -4966,7 +4979,7 @@ function mediaSourceForm(panel, source) {
   const davWrap = document.createElement('div');
   davWrap.setAttribute('data-media-new-source-dav', '1');
   davWrap.style.display = 'none';
-  const baseUrlInput = mediaInput('WebDAV 基址（如 http://host:8080/dav）', '');
+  const baseUrlInput = mediaInput('完整 WebDAV 地址（如 http://host:5244/dav）', '');
   baseUrlInput.setAttribute('data-media-new-source-baseurl', '1');
   const secretRefInput = mediaInput('凭据引用 secretRef（可选；密码不入库）', '');
   secretRefInput.setAttribute('data-media-new-source-secretref', '1');
@@ -4978,7 +4991,7 @@ function mediaSourceForm(panel, source) {
   passwordInput.autocomplete = 'new-password';
   passwordInput.setAttribute('data-media-new-source-password', '1');
   davWrap.append(mediaField('用户名', userInput), mediaField('密码', passwordInput));
-  davWrap.appendChild(mediaNote('填写完整地址，含协议、端口与路径。OpenList 使用其 WebDAV 地址。凭据在本机加密保存。'));
+  davWrap.appendChild(mediaNote('地址填写完整 URL：协议、主机、端口和 WebDAV 路径都写在此处；端口不另设字段。媒体目录稍后单独选择。保存配置不会验证服务器连接。OpenList 使用其 WebDAV 地址。密码在本机加密保存。'));
   davWrap.appendChild(mediaDetails('高级：使用已有凭据引用', mediaField('凭据引用（与用户名 / 密码二选一）', secretRefInput)));
   frag.appendChild(davWrap);
 
@@ -5161,7 +5174,7 @@ function mediaSetNewSourceKind(panel, kind) {
   const dav = mediaSlot(panel, '[data-media-new-source-dav]');
   if (dav) dav.style.display = k === 'webdav' ? '' : 'none';
   const btn = mediaSlot(panel, '[data-media-new-source]');
-  if (btn) btn.textContent = k === 'webdav' ? '创建 WebDAV 源' : '创建本地数据源';
+  if (btn) btn.textContent = k === 'webdav' ? '保存 WebDAV 配置（尚未验证）' : '创建本地数据源';
   const bl = mediaSlot(panel, '[data-media-new-source-kind-local]');
   const bd = mediaSlot(panel, '[data-media-new-source-kind-webdav]');
   /* ★ `MP-2`／`D-T5-4`：⛔ 零 CSS 改动 ⇒ 只用**内联**样式（与 `mediaButton` 同口径） */
@@ -5213,14 +5226,14 @@ function mediaCreateSource(panel, input, btn) {
          ⛔ 也不用任何服务端文案 ⇒ 从根本上排除凭据回显的可能）。
          `local` 文案**逐字不变**（`W-10`） */
       const extra = kind === 'webdav' && code === 'validation_failed'
-        ? '（地址须包含 http:// 或 https://、正确端口和路径；认证信息请填写独立凭据字段）'
+        ? '（填写完整地址，例如 http://主机:5244/dav；端口包含在地址中）'
         : '';
       mediaFeedback(panel, 'FAILED', { text: '新建数据源失败：' + mediaErrText(code) + extra, kind: 'err' });
       btn.disabled = false;
       if (mediaRetryable(code)) mediaRetry(panel, retry);
       return;
     }
-    mediaFeedback(panel, 'OK', { text: '数据源已创建', kind: 'ok' });
+    mediaFeedback(panel, 'OK', { text: kind === 'webdav' ? 'WebDAV 配置已保存，尚未验证连接' : '本地数据源已创建', kind: 'ok' });
     const savedPassword = mediaSlot(panel, '[data-media-new-source-password]');
     if (savedPassword) savedPassword.value = '';
     if (res.data && res.data.source) panel.dataset.mediaSelectedSource = String(res.data.source.id);
@@ -5230,6 +5243,44 @@ function mediaCreateSource(panel, input, btn) {
     mediaFeedback(panel, 'FAILED', { text: '新建数据源失败：' + mediaErrText('internal'), kind: 'err' });
     btn.disabled = false;
     mediaRetry(panel, retry);
+  });
+}
+
+function mediaWebDavStatus(message) {
+  if (/HTTP 401|认证失败|凭据/.test(message)) return '连接失败：认证失败。检查用户名、密码后重试验证。';
+  if (/HTTP 403|权限不足/.test(message)) return '连接失败：服务器拒绝读取该目录（权限不足）。';
+  if (/HTTP 404|HTTP 410|路径不存在/.test(message)) return '连接失败：WebDAV 地址或目录不存在。';
+  if (/连接配置无效/.test(message)) return '连接失败：地址配置无效。';
+  return '连接失败：服务器不可达或响应异常。请检查地址、端口和网络后重试。';
+}
+
+function mediaVerifySource(panel, source, button) {
+  button.disabled = true;
+  const connectionStatus = panel.querySelector('[data-media-connection-status="' + source.id + '"]');
+  if (connectionStatus) connectionStatus.textContent = '正在验证 WebDAV 连接…';
+  const current = () => mediaPanelEl === panel &&
+    panel.dataset.mediaSelectedSource === String(source.id) && button.isConnected;
+  mediaFeedback(panel, 'LOADING', { text: '' });
+  mediaArmTimeout(panel, () => {
+    if (!current()) return;
+    button.disabled = false;
+    if (connectionStatus) connectionStatus.textContent = '连接验证超时，请重试。';
+    mediaFeedback(panel, 'FAILED', { text: '连接验证超时，请重试。', kind: 'err' });
+  }, 45_000);
+  mediaInvoke('source_verify', { sourceId: source.id }, { timeoutMs: 40_000 }).then(res => {
+    if (!current()) return;
+    button.disabled = false;
+    if (!res?.ok || res.data?.verified !== true || res.data?.status !== 207) {
+      mediaFeedback(panel, 'FAILED', { text: mediaWebDavStatus(res?.error?.message || ''), kind: 'err' });
+    } else {
+      mediaFeedback(panel, 'OK', { text: 'WebDAV 连接成功，服务器已通过 PROPFIND 确认目录可读取。', kind: 'ok' });
+    }
+    mediaRenderSources(panel);
+  }).catch(() => {
+    if (!current()) return;
+    button.disabled = false;
+    if (connectionStatus) connectionStatus.textContent = '连接验证失败，请重试。';
+    mediaFeedback(panel, 'FAILED', { text: 'WebDAV 连接验证失败，请重试。', kind: 'err' });
   });
 }
 
@@ -5352,7 +5403,9 @@ function mediaWizard(panel, sourceId, step, wiz) {
   } else {
     frag.appendChild(mediaNote('名称：' + wiz.name));
     frag.appendChild(mediaNote('路径：' + wiz.rootPath));
-    frag.appendChild(mediaNote('确认后保存目录。随后可在「扫描媒体库」中将视频加入影院。'));
+    frag.appendChild(mediaNote(panel.dataset.mediaSelectedSourceKind === 'webdav'
+      ? '确认后只保存媒体库目录配置，不代表 WebDAV 已连接。请先验证数据源连接，再扫描目录。'
+      : '确认后保存本地媒体库目录配置。随后可在「扫描媒体库」中将视频加入影院。'));
     const back = mediaButton('上一步', false);
     back.setAttribute('data-media-wizard-back', '1');
     onMediaClick(back, () => mediaWizard(panel, sourceId, 2, wiz));

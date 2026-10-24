@@ -1,6 +1,6 @@
 {
   "name": "mycinema",
-  "version": "1.0.0",
+  "version": "1.0.5",
   "description": "Windows 桌面私人影视库。",
   "main": "index.js",
   "scripts": {
