@@ -1,0 +1,32 @@
+[Unit]
+Description=Lumora Cloud backup freshness and capacity check (out-of-band, no writes to the database)
+Documentation=file:///opt/lumora-cloud/app/README.md
+After=network.target
+
+[Service]
+Type=oneshot
+User=lumora-cloud
+Group=lumora-cloud
+EnvironmentFile=/etc/lumora-cloud/lumora-cloud.env
+Environment=CLOUD_BACKUP_DIR=/var/lib/lumora-cloud/backups/rolling
+Environment=CLOUD_DATA_DIR=/var/lib/lumora-cloud
+WorkingDirectory=/opt/lumora-cloud/app
+ExecStart=/opt/lumora-cloud/node/bin/node /opt/lumora-cloud/app/maintenance.mjs --check
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/lumora-cloud
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=lumora-maintenance-check

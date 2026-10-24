@@ -1,0 +1,35 @@
+[Unit]
+Description=Lumora Cloud maintenance (retention prune + online backup + rotation + capacity gate)
+Documentation=file:///opt/lumora-cloud/app/README.md
+After=network.target
+
+[Service]
+Type=oneshot
+User=lumora-cloud
+Group=lumora-cloud
+EnvironmentFile=/etc/lumora-cloud/lumora-cloud.env
+# Rolling backups are written inside the service state dir, so the service account never
+# touches /var/backups/lumora-cloud (root-only archive). A compromised app cannot delete
+# or tamper with the root-held archival copies.
+Environment=CLOUD_BACKUP_DIR=/var/lib/lumora-cloud/backups/rolling
+Environment=CLOUD_DATA_DIR=/var/lib/lumora-cloud
+WorkingDirectory=/opt/lumora-cloud/app
+ExecStart=/opt/lumora-cloud/node/bin/node /opt/lumora-cloud/app/maintenance.mjs
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/lumora-cloud
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=lumora-maintenance
