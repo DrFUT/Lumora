@@ -5460,8 +5460,71 @@ const PALETTE_ACTIONS = [
   { group: '快速操作', icon: '✦', label: '问 JARVIS：今晚看什么', hint: 'Phase 6' },
 ];
 
+/*
+ * 命令面板的作品索引必须跟随运行时片库。
+ *
+ * `MOCK.WORKS` 在没有真实桥接时仍是有效回退，但桌面端启动后真实作品
+ * 会按频道写入 `UI_DATA.scopeWorks`。此前只查 MOCK.WORKS，导致首页已经
+ * 显示的作品（例如“熊出没”）无法从 ⌘K 找到。
+ */
+function paletteLibraryWorks() {
+  const byId = new Map();
+  const add = (list) => {
+    if (!Array.isArray(list)) return;
+    list.forEach((work) => {
+      if (work && work.id && work.title && !byId.has(work.id)) byId.set(work.id, work);
+    });
+  };
+
+  const data = (typeof window !== 'undefined' && window.UI_DATA) || null;
+  if (data && data.scopeWorks && typeof data.scopeWorks === 'object') {
+    Object.keys(data.scopeWorks).forEach((key) => add(data.scopeWorks[key]));
+  }
+  if (data && data.channelData && typeof data.channelData === 'object') {
+    Object.keys(data.channelData).forEach((key) => {
+      const channel = data.channelData[key];
+      add(channel && channel.heroItems);
+      (channel && channel.collections || []).forEach((collection) => add(collection && collection.items));
+    });
+  }
+  add(data && data.continueWorks);
+  add(data && data.homeWorks);
+  if (!paletteUsesLibrary()) { add(data && data.allWorks); add(MOCK.WORKS); }
+  return Array.from(byId.values());
+}
+
+function paletteSearchValue(value) {
+  return String(value || '').normalize('NFKC').trim().toLocaleLowerCase('zh-CN');
+}
+
+function paletteUsesLibrary() {
+  return !!(window.LUMORA && typeof window.LUMORA.invokeSafe === 'function');
+}
+
+let paletteSearchSeq = 0, paletteSearchTimer = null;
+let paletteSearch = { query: '', state: 'idle', works: [], hasMore: false };
+
+function schedulePaletteSearch() {
+  clearTimeout(paletteSearchTimer);
+  const seq = ++paletteSearchSeq;
+  if (!paletteUsesLibrary()) return;
+  const query = $('#paletteInput').value;
+  paletteSearch = { query: paletteSearchValue(query), state: 'loading', works: [], hasMore: false };
+  paintPalette();
+  paletteSearchTimer = setTimeout(async () => {
+    let res;
+    try { res = await mediaInvoke('personal_library', { request: { action: 'search', query } }); } catch { res = null; }
+    if (seq !== paletteSearchSeq || $('#paletteMask').hidden) return;
+    const valid = res?.ok && Array.isArray(res.data?.works);
+    paletteSearch = { query: paletteSearchValue(query), state: valid ? 'ready' : 'error',
+      works: valid ? res.data.works : [], hasMore: valid && !!res.data.hasMore };
+    paletteSel = 0;
+    paintPalette();
+  }, 180);
+}
+
 function paletteItems(query) {
-  const q = query.trim().toLowerCase();
+  const q = paletteSearchValue(query);
   const out = [];
 
   PALETTE_ACTIONS.forEach((a) => {
@@ -5474,9 +5537,11 @@ function paletteItems(query) {
     }
   });
 
-  MOCK.WORKS.forEach((w) => {
-    if (!q || w.title.toLowerCase().includes(q) || (w.original || '').toLowerCase().includes(q)) {
-      out.push({ group: '作品', icon: '▤', label: w.title, hint: `${w.year} · ${MOCK.KIND_LABEL[w.kind]}`, type: 'work', id: w.id });
+  const works = paletteUsesLibrary() ? (paletteSearch.query === q ? paletteSearch.works : []) : paletteLibraryWorks();
+  works.forEach((w) => {
+    const fields = [w.title, w.original, w.overview].map(paletteSearchValue);
+    if (!q || fields.some((field) => field.includes(q))) {
+      out.push({ group: '作品', icon: '▤', label: w.title, hint: [w.year, MOCK.KIND_LABEL[w.kind]].filter(Boolean).join(' · '), type: 'work', id: w.id });
     }
   });
 
@@ -5501,21 +5566,21 @@ function openPalette() {
   $('#paletteInput').value = '';
   paletteSel = 0;
   paintPalette();
+  schedulePaletteSearch();
   $('#paletteInput').focus();
 }
 
-function closePalette() { $('#paletteMask').hidden = true; }
+function closePalette() {
+  $('#paletteMask').hidden = true;
+  clearTimeout(paletteSearchTimer);
+  paletteSearchSeq++;
+}
 
 function paintPalette() {
   paletteData = paletteItems($('#paletteInput').value);
   if (paletteSel >= paletteData.length) paletteSel = 0;
 
   const list = $('#paletteList');
-  if (!paletteData.length) {
-    list.innerHTML = '<div class="palette-empty">没有匹配的结果</div>';
-    return;
-  }
-
   let html = '';
   let lastGroup = null;
   paletteData.forEach((item, i) => {
@@ -5524,10 +5589,14 @@ function paintPalette() {
       lastGroup = item.group;
     }
     html += `<button class="palette-item${i === paletteSel ? ' is-sel' : ''}" data-i="${i}">
-        <span class="k">${item.icon}</span><span>${item.label}</span>
-        ${item.hint ? `<span class="hint">${item.hint}</span>` : ''}
+        <span class="k">${item.icon}</span><span>${detailSafeText(item.label)}</span>
+        ${item.hint ? `<span class="hint">${detailSafeText(item.hint)}</span>` : ''}
       </button>`;
   });
+  if (paletteUsesLibrary() && paletteSearch.state === 'loading') html += '<div class="palette-empty">正在搜索片库…</div>';
+  else if (paletteUsesLibrary() && paletteSearch.state === 'error') html += '<div class="palette-empty">暂时无法搜索片库，请重新输入后重试</div>';
+  else if (!paletteData.length) html += '<div class="palette-empty">没有匹配的结果</div>';
+  if (paletteUsesLibrary() && paletteSearch.hasMore) html += '<div class="palette-empty">已显示前 60 部作品，请输入更完整的片名缩小范围</div>';
   list.innerHTML = html;
 
   list.querySelectorAll('.palette-item').forEach((btn) => {
@@ -5553,7 +5622,7 @@ function runPaletteItem(i) {
 function bindPalette() {
   $('#searchBtn').addEventListener('click', openPalette);
   $('#paletteMask').addEventListener('click', (e) => { if (e.target.id === 'paletteMask') closePalette(); });
-  $('#paletteInput').addEventListener('input', () => { paletteSel = 0; paintPalette(); });
+  $('#paletteInput').addEventListener('input', () => { paletteSel = 0; schedulePaletteSearch(); paintPalette(); });
   $('#paletteInput').addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); paletteSel = Math.min(paletteSel + 1, paletteData.length - 1); paintPalette(); }
     if (e.key === 'ArrowUp') { e.preventDefault(); paletteSel = Math.max(paletteSel - 1, 0); paintPalette(); }

@@ -40,7 +40,7 @@ import type {
 } from './aggregation.ts';
 import {
   loadChannelTree, loadFeaturedWorks, loadContinueWorks, loadRecentWorks, loadCollectionItems,
-  loadWorksByPredicate, loadAlbums, loadChannels, countLibraryStats, loadSection, loadTmdbImageUrls, channelHasOrganization, loadDetailPresentation,
+  loadWorksByPredicate, loadAlbums, loadChannels, countLibraryStats, loadSection, loadTmdbImageUrls, loadTmdbStillUrls, channelHasOrganization, loadDetailPresentation,
 } from './aggregation.ts';
 import type { CompiledPredicate } from './aggregation.ts';
 import {
@@ -77,7 +77,7 @@ export interface UiWork {
   tmdbId: number | null;
   releaseDate: string | null;
   scrapeState: string;
-  artwork: { poster: string | null; backdrop: string | null; logo?: string | null };
+  artwork: { poster: string | null; backdrop: string | null; still?: string | null; logo?: string | null };
   tagline: string | null;
   genres: string[];
   favorite: boolean;
@@ -191,6 +191,8 @@ export interface PlayableLocation {
  */
 export interface AdaptContext {
   images?: Map<number, string>;
+  /** Primary 16:9 still used by the continue-watching rail. */
+  stills?: Map<number, string>;
   files?: Map<number, PrimaryFileRow | null>;
   palette?: (workId: number) => Palette | null;
   /** ★ B6：只装**原始数字**，文案由 `episodeLabel()` 在本层格式化（DB 不新增列） */
@@ -295,6 +297,7 @@ export function toWork(bundle: WorkBundle, ctx: AdaptContext = {}): UiWork {
     artwork: {
       poster: w.poster_asset_id ? ctx.images?.get(w.poster_asset_id) ?? null : null,
       backdrop: w.backdrop_asset_id ? ctx.images?.get(w.backdrop_asset_id) ?? null : null,
+      still: ctx.stills?.get(w.id) ?? null,
       logo: w.logo_asset_id ? ctx.images?.get(w.logo_asset_id) ?? null : null,
     },
     tagline: w.tagline,
@@ -327,6 +330,7 @@ function contextFor(
 ): AdaptContext {
   const ids = [...new Set(bundles.map((b) => b.work.id))];
   const images = loadTmdbImageUrls(db, bundles);
+  const stills = loadTmdbStillUrls(db, bundles);
 
   // ★ B6：只有真的存在剧集进度才回查 episode（电影库 = 0 次）
   const episodeIds = [
@@ -339,6 +343,7 @@ function contextFor(
 
   return {
     images,
+    stills,
     files: primaryFiles(db, ids),
     palette,
     episodes: episodeIds.length > 0 ? episodeRefs(db, episodeIds) : undefined,
