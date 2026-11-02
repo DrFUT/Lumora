@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumora Player P1</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#10151f;color:#e6edf7;font:14px "Segoe UI",sans-serif;height:100%;overflow:hidden}
+main{padding:12px 18px;display:grid;gap:10px}header,.row{display:flex;align-items:center;gap:12px}header strong{letter-spacing:.08em}#status{margin-left:auto;color:#a8bed8}#ipc{color:#94a3b8;font-size:12px;margin:0}button{background:#263449;border:1px solid #4c627c;border-radius:6px;color:inherit;padding:7px 13px;cursor:pointer}button:hover:enabled{background:#354a65}button:disabled{opacity:.4;cursor:default}button.primary{background:#315da8}input[type=range]{accent-color:#7ba8f0;height:20px;cursor:pointer}#seek{flex:1;min-width:100px}#time{font-variant-numeric:tabular-nums;min-width:130px;text-align:right}#volume{width:100px}select{background:#1a2535;border:1px solid #4c627c;border-radius:4px;color:inherit;padding:5px;max-width:150px}#error{margin:0;color:#ffb0a8;min-height:16px;font-size:12px}.spacer{flex:1}#close{border-color:#7d535a}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #a7c8ff;outline-offset:3px}
+</style>
+<main>
+ <header><strong>LUMORA PLAYER</strong><span>P1</span><span id="status" role="status">就绪</span></header>
+ <div class="row"><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放位置" disabled><span id="time">00:00 / --:--</span></div>
+ <div class="row">
+  <button id="open" class="primary">打开媒体</button><button id="play" disabled>播放</button><button id="pause" disabled>暂停</button><button id="stop" disabled>停止</button>
+  <label for="audioTrack">音轨</label><select id="audioTrack" disabled aria-label="音轨"><option>无</option></select>
+  <label for="subtitleTrack">字幕</label><select id="subtitleTrack" disabled aria-label="字幕"><option>无</option></select>
+  <label for="volume">音量</label><input id="volume" type="range" min="0" max="100" value="100" aria-label="音量" disabled><span id="volumeValue">100%</span>
+  <span class="spacer"></span><button id="fullscreen">全屏</button><button id="close">关闭</button>
+ </div>
+ <p id="error" role="alert"></p><p id="ipc">仅使用本机已配置的测试媒体；重新打开会开始新会话。</p>
+</main>
+<script type="module" src="./player.mjs"></script>
+</html>

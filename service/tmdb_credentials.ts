@@ -29,13 +29,17 @@
  */
 
 import { resolveCredential } from './source_credentials.ts';
-import type { TmdbConfig } from './tmdb_client.ts';
+import { readStoredSourceCredential } from './source_secret_store.ts';
+import { CloudTmdbProvider } from './tmdb_cloud_provider.ts';
+import { TmdbClient, UnavailableTmdbProvider, type TmdbConfig, type TmdbProvider } from './tmdb_client.ts';
 
 /**
  * ★ 保留 ref：凭据仓里代表「TMDB API Key」的固定键名。
  *   ⛔ 不得挪作他用（避免与 `mycinema:source:*` 语义混淆）。
  */
 export const TMDB_SECRET_REF = 'mycinema:tmdb';
+/** Reserved DPAPI ref for a future Cloud login/session flow. It is distinct from TMDB_API_KEY. */
+export const CLOUD_SESSION_SECRET_REF = 'mycinema:cloud:session';
 
 /**
  * 解析 TMDB API Key。
@@ -67,4 +71,28 @@ export function resolveTmdbConfig(
   const apiKey = resolveTmdbApiKey();
   if (!apiKey) return null;
   return { ...overrides, apiKey };
+}
+
+export type TmdbProviderMode = 'local' | 'cloud';
+
+/** Cloud is opt-in. Local TMDB remains the default for existing installations. */
+export function tmdbProviderMode(): TmdbProviderMode {
+  return process.env.LUMORA_TMDB_PROVIDER?.trim().toLowerCase() === 'cloud' ? 'cloud' : 'local';
+}
+
+function resolveCloudAccessToken(): string | undefined {
+  const credential = readStoredSourceCredential(CLOUD_SESSION_SECRET_REF);
+  const token = credential?.password.trim();
+  return token ? token : undefined;
+}
+
+/** Resolve the selected provider without exposing either local or Cloud secrets. */
+export function resolveTmdbProvider(overrides: Pick<TmdbConfig, 'timeoutMs' | 'fetchImpl'> = {}): TmdbProvider {
+  if (tmdbProviderMode() === 'cloud') {
+    const baseUrl = process.env.LUMORA_TMDB_CLOUD_URL?.trim();
+    if (!baseUrl) return new UnavailableTmdbProvider('cloud');
+    return new CloudTmdbProvider({ baseUrl, timeoutMs: overrides.timeoutMs, fetchImpl: overrides.fetchImpl, accessToken: resolveCloudAccessToken() });
+  }
+  const config = resolveTmdbConfig(overrides);
+  return config ? new TmdbClient(config) : new UnavailableTmdbProvider('local');
 }

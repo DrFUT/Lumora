@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Lumora Player P1 Window Harness",
+  "version": "0.0.1",
+  "identifier": "com.lumora.player.p1.window-harness",
+  "build": { "frontendDist": "ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "security": { "csp": null }
+  },
+  "bundle": { "active": false }
+}

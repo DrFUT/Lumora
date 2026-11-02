@@ -1,0 +1,1675 @@
+{
+  "schemaVersion": 1,
+  "at_utc": "2026-10-28T05:15:28.131Z",
+  "p1_status": "PARTIAL",
+  "p3": "NOT AUTHORIZED / NOT STARTED",
+  "distribution": "NOT CLEARED",
+  "source_scope": "player-p1 probes/reports/evidence only; no rebuild",
+  "runtime_and_reviewed_production_files_unchanged": true,
+  "unchanged_files": [
+    {
+      "path": "D:\\MyCinema\\player-p1\\core\\player-core.mjs",
+      "before_sha256": "f7b2a14d5579011d5121c7e0f374b0656e350497a0134c2d4c7dd45a7d45c886",
+      "after_sha256": "f7b2a14d5579011d5121c7e0f374b0656e350497a0134c2d4c7dd45a7d45c886",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\core\\session.mjs",
+      "before_sha256": "fbb0409c60af2c4944b6826ed855689ec00dbe387d4d8f08fe9e1e321f122c58",
+      "after_sha256": "fbb0409c60af2c4944b6826ed855689ec00dbe387d4d8f08fe9e1e321f122c58",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\core\\state-machine.mjs",
+      "before_sha256": "7b91c7a4384dab5d5b196612cc7f04990b942532daf41aa1c220c70f2c208d0c",
+      "after_sha256": "7b91c7a4384dab5d5b196612cc7f04990b942532daf41aa1c220c70f2c208d0c",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\events\\event-service.mjs",
+      "before_sha256": "8acefd82a6942df8875969b9d051ddb01e615a8c119b65d70a44d7c4622dd9dc",
+      "after_sha256": "8acefd82a6942df8875969b9d051ddb01e615a8c119b65d70a44d7c4622dd9dc",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\events\\event-bridge.mjs",
+      "before_sha256": "5a74a6f6ef00d718b6eb2f8b060914d6525a93de42b1c8439e2ee76e8fa2ea13",
+      "after_sha256": "5a74a6f6ef00d718b6eb2f8b060914d6525a93de42b1c8439e2ee76e8fa2ea13",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\integration\\event-receipt-store.mjs",
+      "before_sha256": "0796e6da79ac7bdf2250d134df1b1e44ed2462dffba1943b0943e1f473ead27f",
+      "after_sha256": "0796e6da79ac7bdf2250d134df1b1e44ed2462dffba1943b0943e1f473ead27f",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\integration\\exact-history-projection.mjs",
+      "before_sha256": "108b18cc52f9581a07a1efe89813bda0e027b092c7009286edbc383dc3cd0430",
+      "after_sha256": "108b18cc52f9581a07a1efe89813bda0e027b092c7009286edbc383dc3cd0430",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\integration\\lumora-history-port.mjs",
+      "before_sha256": "178a9ba3862fc32d07428a52b34ca2e344e67aaff8a7e528c3b9e2598badc336",
+      "after_sha256": "178a9ba3862fc32d07428a52b34ca2e344e67aaff8a7e528c3b9e2598badc336",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\host\\tauri-window\\src\\main.rs",
+      "before_sha256": "533bec64baed2e38c1f7175f2503a49388eb19201069388892c60eca673afc4a",
+      "after_sha256": "533bec64baed2e38c1f7175f2503a49388eb19201069388892c60eca673afc4a",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\host\\tauri-window\\src\\interactive.rs",
+      "before_sha256": "5283e2e9d0c288f7d2dfce1e6043ac18030a02c720983b1f8ce6df5597cab735",
+      "after_sha256": "5283e2e9d0c288f7d2dfce1e6043ac18030a02c720983b1f8ce6df5597cab735",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\host\\tauri-window\\src\\video_surface.rs",
+      "before_sha256": "c4079504db7167fc927639123a4953788be0fcfadf47b8652c526743bf10c75e",
+      "after_sha256": "c4079504db7167fc927639123a4953788be0fcfadf47b8652c526743bf10c75e",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\host\\tauri-window\\src\\child_job.rs",
+      "before_sha256": "e12c9d0813f4dd9ce512eda4834419d04c0a9476cd97fac0c78d1233f0dfd4d2",
+      "after_sha256": "e12c9d0813f4dd9ce512eda4834419d04c0a9476cd97fac0c78d1233f0dfd4d2",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\host\\tauri-window\\interactive-engine.py",
+      "before_sha256": "c118f63eca164d316ed54eb4b812be5389b72d109330bb8bf0a0d2a848f1d995",
+      "after_sha256": "c118f63eca164d316ed54eb4b812be5389b72d109330bb8bf0a0d2a848f1d995",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\host\\tauri-window\\interactive-bridge.mjs",
+      "before_sha256": "9169a503949c159d250c003487a331cdacab8b69f42e249bad221559b99d424e",
+      "after_sha256": "9169a503949c159d250c003487a331cdacab8b69f42e249bad221559b99d424e",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\host\\tauri-window\\ui\\player.mjs",
+      "before_sha256": "5f1cee5d064ab957c4314e99932d1275ef62d7b1a7ea34d79e835c0d476f1457",
+      "after_sha256": "5f1cee5d064ab957c4314e99932d1275ef62d7b1a7ea34d79e835c0d476f1457",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\host\\tauri-window\\Cargo.toml",
+      "before_sha256": "d119e8ef496c17e694a53ff2cb11c9c05612f41af4a58d312d718f1f60c3a88e",
+      "after_sha256": "d119e8ef496c17e694a53ff2cb11c9c05612f41af4a58d312d718f1f60c3a88e",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\host\\tauri-window\\Cargo.lock",
+      "before_sha256": "2642888e4cedab991f77882d4229dec686704b8795d457f01db883285a7cf841",
+      "after_sha256": "2642888e4cedab991f77882d4229dec686704b8795d457f01db883285a7cf841",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\host\\tauri-window\\tauri.conf.json",
+      "before_sha256": "907866a35b0755a1ba15fa58d7de900532356bb5422a9c8e0e7b2e1a1f2d0094",
+      "after_sha256": "907866a35b0755a1ba15fa58d7de900532356bb5422a9c8e0e7b2e1a1f2d0094",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p1\\out\\tauri-target\\debug\\lumora-player-p1-tauri.exe",
+      "before_sha256": "6034a7eb7c9d788c64e9ff0e4e3388e4d1a1b87e1a6f4dbf3d39b7b21ef07ffe",
+      "after_sha256": "6034a7eb7c9d788c64e9ff0e4e3388e4d1a1b87e1a6f4dbf3d39b7b21ef07ffe",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\service\\ipc_host.ts",
+      "before_sha256": "1cbc6720308c0407a806cdc97e21f1c7fd7609e14b43a9230c2b45fd5a534e89",
+      "after_sha256": "1cbc6720308c0407a806cdc97e21f1c7fd7609e14b43a9230c2b45fd5a534e89",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\repository\\playback.ts",
+      "before_sha256": "1d351b7d43f47021a0b286d92964281a246f9b4de405952b60f20bfb916e3439",
+      "after_sha256": "1d351b7d43f47021a0b286d92964281a246f9b4de405952b60f20bfb916e3439",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\repository\\media_file.ts",
+      "before_sha256": "8bcc305124aa0ae83db5dec8eae7e4a6262e5565673b062f39fcdffd05ac637f",
+      "after_sha256": "8bcc305124aa0ae83db5dec8eae7e4a6262e5565673b062f39fcdffd05ac637f",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\repository\\db.ts",
+      "before_sha256": "dee7dea2e008bab0998f00d531e2a0b685e5df1efb5211122901e10686dd3d4b",
+      "after_sha256": "dee7dea2e008bab0998f00d531e2a0b685e5df1efb5211122901e10686dd3d4b",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\src-tauri\\src\\lib.rs",
+      "before_sha256": "7f7956328a674057b87f5393a681925ee042888b9f7292b80f8feb6f864bf82a",
+      "after_sha256": "7f7956328a674057b87f5393a681925ee042888b9f7292b80f8feb6f864bf82a",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\MyCinema\\player-p0\\deps\\mpv-dev\\libmpv-2.dll",
+      "before_sha256": "04e4d27dc385dc18ddd93fbe69c75e635b864f3c6ec53a9122df54c2f7842f4a",
+      "after_sha256": "04e4d27dc385dc18ddd93fbe69c75e635b864f3c6ec53a9122df54c2f7842f4a",
+      "unchanged": true
+    }
+  ],
+  "native_soak": {
+    "status": "PASS",
+    "pid": 65152,
+    "exit_code": 0,
+    "exit_code_hex": "0x0",
+    "driver_exit_code": 0,
+    "timed_out": false,
+    "replay": {
+      "status": "PASS",
+      "event_count": 5781,
+      "duplicates": 11562,
+      "receipt_count": 5781,
+      "history": [
+        {
+          "work_id": 101,
+          "media_file_id": 202,
+          "played_at": 1793161363
+        }
+      ]
+    },
+    "owned_processes": [
+      {
+        "pid": 54404,
+        "exited": true,
+        "open_error": 87
+      },
+      {
+        "pid": 65152,
+        "exited": true,
+        "wait": 0
+      },
+      {
+        "pid": 71800,
+        "exited": true,
+        "open_error": 87
+      }
+    ],
+    "resource_release_status": "PASS",
+    "db_audit_status": "PASS"
+  },
+  "native_soak_independent_review": {
+    "status": "PASS",
+    "sample_count": 174,
+    "elapsed_sec": 1803.8679731,
+    "cleanup": {
+      "at_utc": "2026-10-28T04:52:50.014Z",
+      "elapsed_sec": 1803.8679731,
+      "reason": "planned_completion",
+      "failures": []
+    },
+    "detached": {
+      "at_utc": "2026-10-28T04:22:45.875Z",
+      "reason": "startup-and-seek-complete; no CDP after this marker"
+    },
+    "rss_bytes": {
+      "min": 162127872,
+      "max": 450912256,
+      "median_growth_last_two_5min": -7086080
+    },
+    "handles": {
+      "min": 1167,
+      "max": 1193,
+      "median_growth_last_two_5min": 0
+    },
+    "position": {
+      "first": 618.75,
+      "last": 2411.25,
+      "first_engine_tail": 2290.708,
+      "last_engine_tail": 2411.292
+    },
+    "max_sample_gap_sec": 10.562642700000026,
+    "max_progress_event_gap_sec": 0.763,
+    "checks": {
+      "full_1800_seconds": true,
+      "planned_cleanup": true,
+      "raw_driver_pass": true,
+      "windows_observed": true,
+      "three_processes_observed": true,
+      "rate_one_playback": true,
+      "sample_gap": true,
+      "event_gap": true,
+      "no_terminal_during_observation": true,
+      "rss_ceiling": true,
+      "rss_tail": true,
+      "handles_tail": true,
+      "engine_destroyed": true,
+      "engine_error_absent": true,
+      "resource_release": true,
+      "replay": true,
+      "db_audit": true
+    },
+    "limitations": [
+      "resource totals exclude shared WebView2/GPU and observer processes",
+      "event position is helper/Core output, not independent live mpv API polling",
+      "frame presentation requires separate screenshot/human review",
+      "no HDR display or 2-hour guarantee"
+    ]
+  },
+  "native_visual_review": {
+    "reviewed_on": "2026-10-28",
+    "continuous_video_presentation": "NOT VERIFIED",
+    "reviewed_capture": "native-soak-5min.png",
+    "additional_reviewed_capture": "native-soak-start.png",
+    "additional_capture_finding": "The start screen copy also contains an unrelated foreground map/video rather than the target Lumora movie or controls. It is occluded and does not establish target frame presentation.",
+    "capture_finding": "The client-area screen copy contains an occluding foreground application rather than the target movie. It must not count as a successful video-frame observation.",
+    "native_visibility_limit": "IsWindowVisible does not prove that the window is unobscured or that each video frame was presented.",
+    "runtime_observation": "1803.8679731 seconds; raw and independent progress/window/process checks PASS; see independent-summary.json",
+    "scope": "PASS for uninterrupted observed engine/Core/event/window lifetime; PARTIAL for the full visual soak goal",
+    "privacy": "Occluded desktop captures remain local evidence; do not use them as target-video illustrations or publish them."
+  },
+  "full_visual_soak": "PARTIAL; continuous visible video NOT VERIFIED",
+  "remote_result": {
+    "status": "PASS",
+    "started_at": "2026-10-28T04:59:05.289Z",
+    "runner": "run-interactive.py --case remote-observation",
+    "human_observation": "PENDING; to be recorded separately from automation",
+    "credential_revocation": "NOT VERIFIED; admin credentials not modified",
+    "configuration": {
+      "endpoint": "http://127.0.0.1:5244/dav/",
+      "source_id": 4,
+      "library_id": 4,
+      "context": {
+        "work_id": 8,
+        "work_kind": "movie",
+        "media_file_id": 13,
+        "episode_id": null
+      },
+      "auth": "Basic; DPAPI memory only"
+    },
+    "http": {
+      "http_status": 206,
+      "range": "bytes=0-65535",
+      "content_range": "bytes 0-65535/2592204942",
+      "content_length": 65536,
+      "sampled_bytes": 65536,
+      "sha256": "01d213dbbaaf479f7fcae7369bed8faa4fde3d356055ca681de41383a0c26918",
+      "elapsed_ms": 1333,
+      "invalid_credentials": false
+    },
+    "runner_exit": 0,
+    "interactive_evidence_directory": "D:\\MyCinema\\player-p1\\evidence\\local\\interactive-remote-observation-20261028T045907-29b967",
+    "interactive_result": {
+      "status": "PASS",
+      "pid": 46196,
+      "exit_code": 0,
+      "exit_code_hex": "0x0",
+      "driver_exit_code": 0,
+      "timed_out": false,
+      "replay": {
+        "status": "PASS",
+        "event_count": 204,
+        "duplicates": 408,
+        "receipt_count": 204,
+        "history": [
+          {
+            "work_id": 8,
+            "media_file_id": 13,
+            "played_at": 1793163550
+          }
+        ]
+      },
+      "owned_processes": [
+        {
+          "pid": 32868,
+          "exited": true,
+          "open_error": 87
+        },
+        {
+          "pid": 46196,
+          "exited": true,
+          "wait": 0
+        },
+        {
+          "pid": 65512,
+          "exited": true,
+          "open_error": 87
+        }
+      ],
+      "resource_release_status": "PASS",
+      "db_audit_status": "PASS"
+    },
+    "audit": [
+      {
+        "at": "2026-10-28T04:59:08.687Z",
+        "method": "GET",
+        "range": "bytes=0-",
+        "mode": "normal",
+        "forwarded_bytes": 64439,
+        "upstream_status": 206,
+        "content_range": "bytes 0-2592204941/2592204942",
+        "transfer_ended": "aborted_or_failed",
+        "finished_at": "2026-10-28T04:59:09.002Z"
+      },
+      {
+        "at": "2026-10-28T04:59:09.002Z",
+        "method": "GET",
+        "range": "bytes=2587249847-",
+        "mode": "normal",
+        "forwarded_bytes": 4955095,
+        "upstream_status": 206,
+        "content_range": "bytes 2587249847-2592204941/2592204942",
+        "finished_at": "2026-10-28T04:59:10.327Z"
+      },
+      {
+        "at": "2026-10-28T04:59:10.555Z",
+        "method": "GET",
+        "range": "bytes=44-",
+        "mode": "normal",
+        "forwarded_bytes": 14220209,
+        "upstream_status": 206,
+        "content_range": "bytes 44-2592204941/2592204942",
+        "transfer_ended": "aborted_or_failed",
+        "finished_at": "2026-10-28T04:59:14.380Z"
+      },
+      {
+        "at": "2026-10-28T04:59:14.389Z",
+        "method": "GET",
+        "range": "bytes=932369285-",
+        "mode": "normal",
+        "forwarded_bytes": 33553320,
+        "upstream_status": 206,
+        "content_range": "bytes 932369285-2592204941/2592204942",
+        "transfer_ended": "aborted_or_failed",
+        "finished_at": "2026-10-28T05:00:12.099Z"
+      }
+    ],
+    "finished_at": "2026-10-28T05:00:13.523Z"
+  },
+  "remote_human_observation": {
+    "schemaVersion": 1,
+    "source": "user response in this Codex chat, 2026-10-28 Asia/Shanghai",
+    "question_scope": "current Lumora Player P1 interactive UI; real AList remote sample 魔方小姐; video and audible sound",
+    "verbatim_reply": "看到电影，也听到声音",
+    "video_visible": "PASS",
+    "sound_audible": "PASS",
+    "evidence_directory": "D:\\MyCinema\\player-p1\\evidence\\local\\interactive-remote-observation-20261028T045907-29b967",
+    "limitations": [
+      "No HDR display confirmation",
+      "No full subtitle or audio track switching confirmation",
+      "No loudness, channel layout or output-device quality measurement",
+      "Scripted UI/IPC startup is distinct from trusted native input acceptance"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/bridge-result-c862110d-078a-4dfc-8edb-e8bce422c169.json",
+      "category": "current-native-soak",
+      "bytes": 38237,
+      "sha256": "06b264255aaea59f8b003f3f122187942460b47127e48e45a4b9aa80aff6ef00"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/bridge-result.json",
+      "category": "current-native-soak",
+      "bytes": 38237,
+      "sha256": "06b264255aaea59f8b003f3f122187942460b47127e48e45a4b9aa80aff6ef00"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/cdp-detached.json",
+      "category": "current-native-soak",
+      "bytes": 109,
+      "sha256": "7351345f8b5fa4694cc2733e5b39f5cbf3dc8842efb4893b95f8d66b133bbdd3"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/database-audit.json",
+      "category": "current-native-soak",
+      "bytes": 123491,
+      "sha256": "d532e4fb70a196c29dc272fa77e5b3df76821ac0903a6926cda6bd2aec02e5ff"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/driver.stderr.log",
+      "category": "current-native-soak",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/driver.stdout.log",
+      "category": "current-native-soak",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/engine-result-54404.json",
+      "category": "current-native-soak",
+      "bytes": 1100794,
+      "sha256": "30a0528286b2e6a9d7c4f1015914fa29ee1a33d2a96c3ebda750cde92d9d4eb1"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/engine-result.json",
+      "category": "current-native-soak",
+      "bytes": 1100794,
+      "sha256": "30a0528286b2e6a9d7c4f1015914fa29ee1a33d2a96c3ebda750cde92d9d4eb1"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/events.ndjson",
+      "category": "current-native-soak",
+      "bytes": 1972485,
+      "sha256": "beee3c8766e21b4473f66077e286cb54729e7e0db41533f27aa293b662f6de0d"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/frontend-result.json",
+      "category": "current-native-soak",
+      "bytes": 1878,
+      "sha256": "37071e05c6e3ac7766437a3bd6df127980baf36858d6c739e9efe9d635139cdd"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/host-result.json",
+      "category": "current-native-soak",
+      "bytes": 731,
+      "sha256": "a286773ed24622f20ebd5f837c59e85ba080fc408859d02706da0bf982409c1e"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/independent-summary.json",
+      "category": "current-native-soak",
+      "bytes": 1566,
+      "sha256": "6c61fdef5c6f2bc51c7cd7d4c6df9d88fb4954893a8c965a964131d8e9c90eef"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/launch.json",
+      "category": "current-native-soak",
+      "bytes": 361,
+      "sha256": "f165f317411b2fd998e21210cbdea431c9c5cfdb0d461cc1124731e173e39038"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/mouse-observer-ready.json",
+      "category": "current-native-soak",
+      "bytes": 112,
+      "sha256": "92eab270a7843ad34222f7c16a3dc4daf64af77bd0f4aac624620cd0fd58f9f9"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/mouse-observer-result.json",
+      "category": "current-native-soak",
+      "bytes": 73,
+      "sha256": "5549243de10e3534df228b0dee4abc002003e160e3d24d796bc548c8ee490435"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-10min.png",
+      "category": "current-native-soak",
+      "bytes": 879851,
+      "sha256": "6ec11a19136a4d976466bec2ab7cb7a3998b662e6ae2ff1ade203c6080fe5c9b",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-15min.png",
+      "category": "current-native-soak",
+      "bytes": 555947,
+      "sha256": "f669417d71c590592951566e6fefa78fb935a75a7592c28b675eaeba22c72864",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-20min.png",
+      "category": "current-native-soak",
+      "bytes": 1496376,
+      "sha256": "3d5b5ce0e58b94acbe58d5b2516823fc865e7534de36b2d85e05e4d7eaf134c7",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-25min.png",
+      "category": "current-native-soak",
+      "bytes": 1426433,
+      "sha256": "acac2d186f8edc54c5832cbbd00513cdf57237d0726e74093e31ebde98682546",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-30min.png",
+      "category": "current-native-soak",
+      "bytes": 184790,
+      "sha256": "64e4859e9bbcbfbefbc5e9385291e92d4981a194eceae51f4105ce55fe488ff9",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-5min.png",
+      "category": "current-native-soak",
+      "bytes": 165604,
+      "sha256": "9f56e447ca6c91d178c4461d818cb489489e3924260ae24f6d87ae01abd9d1e8",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-end.png",
+      "category": "current-native-soak",
+      "bytes": 184804,
+      "sha256": "21dcee144fe6f75d379fc7e009aab4f9a1e01fce6ac9498c44e524698c30859a",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-live.json",
+      "category": "current-native-soak",
+      "bytes": 168,
+      "sha256": "7205b604a7ff1d1fbdf1d509df0a39a5050dc6c4bc8f74fa043085cdddbd80b0"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-result.json",
+      "category": "current-native-soak",
+      "bytes": 227,
+      "sha256": "d8d23b153c1aacda2aa2ff827c483bf2c287880b8592f98c84104e561d91462d"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-samples.ndjson",
+      "category": "current-native-soak",
+      "bytes": 270343,
+      "sha256": "c6bc70f3fcde7d4f173ff2b9bc01200adaa8328d898bbf74ed1d6a5f67409fd7"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/native-soak-start.png",
+      "category": "current-native-soak",
+      "bytes": 2955354,
+      "sha256": "a2a5f74136c0d3a15070787016ed2de8885a87d1c7c10d8a0d20f41f39ee79ec",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/observer-cleanup.json",
+      "category": "current-native-soak",
+      "bytes": 125,
+      "sha256": "82966a45da708760ace14780c7dd3b8d9404d4775417ba503e88ed5a355d10b8"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/observer-processes.json",
+      "category": "current-native-soak",
+      "bytes": 75,
+      "sha256": "e3ceed49b3ac968c1d1ccc24ee5b32684c15565c4725128981d3accb96834877"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/open-result.json",
+      "category": "current-native-soak",
+      "bytes": 207,
+      "sha256": "c3e338e65627b18c6346da581c8e6eead206d2a46c6baf42594d4c8c4f0986ce"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/request.json",
+      "category": "current-native-soak",
+      "bytes": 661,
+      "sha256": "b89c8ddb1754570ee2c8b616c01f904f8db5bbebe6b035f587b1347dfedd148a"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/seed.stderr.log",
+      "category": "current-native-soak",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/seed.stdout.log",
+      "category": "current-native-soak",
+      "bytes": 89,
+      "sha256": "0f5cd97199316cdf0260539c3c6ab853a47628841bf4c906d85aae15af8b3657"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/setup.log",
+      "category": "current-native-soak",
+      "bytes": 1517,
+      "sha256": "e5efe220d50f66405315728fd7d644a4ce2bd9df7b9bdb6ed032e8c90155294e"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/stderr.log",
+      "category": "current-native-soak",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/stdout.log",
+      "category": "current-native-soak",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T042241-629be6/visual-review.json",
+      "category": "current-native-soak",
+      "bytes": 1110,
+      "sha256": "99eeb06df0ab4a76ccbc9294e02876b873bd8b1ea957e058c6398f897ad2c368"
+    },
+    {
+      "path": "evidence/local/soak-diagnosis-20261028T041804/result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 17321,
+      "sha256": "f2d6d7ff8460963eb9eb0f97d3b4e0d9cbd24d693f6e484df0d3ff1fefe3366d"
+    },
+    {
+      "path": "evidence/local/soak-diagnosis-20261028T041804/windows-application-events.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 214,
+      "sha256": "62e4e49a455f515fcdddbe11084859f1d0eaa57958c7eeff76e36f23ed0b67f3"
+    },
+    {
+      "path": "evidence/local/production-history-audit-2026-10-28T04-16-26-890Z/event.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 307,
+      "sha256": "3c23bef5bfe4a8115d7fe47d30a1f412fceae8d4e3ce47efeb458d3fabfb8cbe"
+    },
+    {
+      "path": "evidence/local/production-history-audit-2026-10-28T04-16-26-890Z/request.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 139,
+      "sha256": "b80a48623d7871fbd2ad65b4c145d5051894eaa08b21da53a39ce7bf50dd2f14"
+    },
+    {
+      "path": "evidence/local/production-history-audit-2026-10-28T04-16-26-890Z/result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 3245,
+      "sha256": "e6b6330fd61b5d2107690a694b4b68c2d2a91e1df0611cfc1413188fc4eecb74"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/bridge-result-db844f9a-410c-42a6-8f41-700dfd00c212.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 37988,
+      "sha256": "b5e4a12daa97975c12e785200920be860d540c7ee9de4be524943b5c71151d73"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/bridge-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 37988,
+      "sha256": "b5e4a12daa97975c12e785200920be860d540c7ee9de4be524943b5c71151d73"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/cdp-detached.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 109,
+      "sha256": "989ef969f860a68b547b8ff183a89e605268202d2b58cc5117e14058056b8e6a"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/database-audit.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 15659,
+      "sha256": "208f8e4d6aa0d67a7ba98c2831d0cfd41a58d2c16a3ac610dc8b449caea15228"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/driver.stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/driver.stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/engine-result-21248.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 1101875,
+      "sha256": "0167fb825b77ce6d47e10492535b8721b065786c49f6051aac828a477bc38c61"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/engine-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 1101875,
+      "sha256": "0167fb825b77ce6d47e10492535b8721b065786c49f6051aac828a477bc38c61"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/events.ndjson",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 219132,
+      "sha256": "b78a5cc3330995056d487e1a84f1e7eb6c2c714a784a80a3235019f6405a058a"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/frontend-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 2026,
+      "sha256": "0caaa6ac2824fb04ac36d1e8fe812056d624cc401c2983281f2ec198d5609d7e"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/host-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 728,
+      "sha256": "936d58da7b7ddde4db4559f76b102f9b569070f34b8d6a2790d193eb94a9e7a7"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/launch.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 361,
+      "sha256": "26bd3d4d3a15ff4b3ac993ad18de207840dfc839889184e5966c24ba914e6135"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/native-soak-end.png",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 766070,
+      "sha256": "1f90018d987f3c5795644e63face885340a7a2f37cd9c704b07464580afe5755",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/native-soak-live.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 165,
+      "sha256": "e7a52c4efc7e8a1352d1a2454e4d2c5d28abcacdcf3c18f1cb657750c1ac36e2"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/native-soak-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 411,
+      "sha256": "0685d549c79b1ad86d2f331a6e8aa04dc200d89e554575c743847f277b35c069"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/native-soak-samples.ndjson",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 29623,
+      "sha256": "dcce368075525b261bcdebce332b7ca0372f32dbf8ea97630af8ac334ce5d0ef"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/native-soak-start.png",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 1361232,
+      "sha256": "d80360a424cc95fa4a41740e5c86599caf691f5b07a14e2af5a62f7c363c9a76",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/observer-cleanup.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 307,
+      "sha256": "ba0875c42756bf6726b7ae12dcdfec94313257a353615a3dab38b69ac1ccf8a8"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/open-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 207,
+      "sha256": "3b22ed6541b3d9520fc4e982fadc4aa0d87ef48f5fa488654e4d32c8d0a75d77"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/request.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 661,
+      "sha256": "4af5dffaf9ee6081531c5e8fe21e687cd2774b7a2c221bbf48b060c5cbc0005a"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/seed.stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/seed.stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 89,
+      "sha256": "0f5cd97199316cdf0260539c3c6ab853a47628841bf4c906d85aae15af8b3657"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/setup.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 1602,
+      "sha256": "02602a3b595477cb75d31d27b200a9b51136958847eac9c161c94338d610425d"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T041406-9e95cd/stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/database-audit.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 1541,
+      "sha256": "58379300bf6232b21a5d261c27ef35bf837de24b40be9897a8b57d9d4afe9a21"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/driver.stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/driver.stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/events.ndjson",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 312,
+      "sha256": "fa0604af86f25cf9f9b7f51998c2b0f1037b7fe4396890591904e8135b2aaf01"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/host-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 605,
+      "sha256": "8c6d063dde2f8444666041a2e13aef9c29ef8e7617f6c5682dec62c404a48f61"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/launch.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 361,
+      "sha256": "afeb6a16fde2b5ff440d913427878aca530a9e2d5d174061afcd687b4cae04ad"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/native-soak-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 202,
+      "sha256": "e435a55a3f193b94e153c15bbbf354da7d4e0424748d6753cd66d809d47865bd"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/open-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 207,
+      "sha256": "935cefa9050291b4d4023b5f2bd56d8b2d913f3b4661da5b0c23d4fd6ec46660"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/request.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 661,
+      "sha256": "6ec3d678b6b2384efe59b59d4bf7ad5d58080ecd9df5541a32b971c39b204dd3"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/seed.stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/seed.stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 89,
+      "sha256": "0f5cd97199316cdf0260539c3c6ab853a47628841bf4c906d85aae15af8b3657"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/setup.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 902,
+      "sha256": "a81bde5bd8194218cfd473f8be90ef07adafc38e9b3939490789346d21f72bac"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144016-ada8a6/stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/database-audit.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 578,
+      "sha256": "0655d44d2717db598bf0069d1ef2b85030fa4a9882c0dc59fa5ed0b112b62b92"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/driver.stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/driver.stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/host-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 350,
+      "sha256": "d209e54d16662a0a0010ef3a1029ffea9ea9923c95278b75ad32e3613091b458"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/launch.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 360,
+      "sha256": "ee3a658eb787db94fe5472ef3faf43b30485b683de04b6d21f132e9118bf0e74"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/native-soak-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 484,
+      "sha256": "916cb0790fb50f43a46a4fedfd9426f526fd68f4d4db143a322a7d78f48658ff"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/request.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 661,
+      "sha256": "253b0774798dd993714472c191665b4032e514ed2fce573d222cfcb174c6e5fd"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/seed.stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/seed.stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 89,
+      "sha256": "0f5cd97199316cdf0260539c3c6ab853a47628841bf4c906d85aae15af8b3657"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/setup.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 617,
+      "sha256": "3fd1f3ea6988cf39bb604b70e1cc53ed98335105ef08e2fdd40c0305c00a6205"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144341-6d3c99/stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/bridge-result-92024db4-99cd-4866-88bd-bf6618c14b4b.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 18380,
+      "sha256": "773b80023eccbabb3e1ab74314abc87a3b4aefe4bdfb9f24eb1fd17b46303b3e"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/bridge-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 18380,
+      "sha256": "773b80023eccbabb3e1ab74314abc87a3b4aefe4bdfb9f24eb1fd17b46303b3e"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/cdp-detached.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 109,
+      "sha256": "1a56860f7429c01bcb0417e3f280f11a635c0abd6e6665b00a640a01fe4ed6ac"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/database-audit.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 4716,
+      "sha256": "5b539f1edb18abcae289bc615dfaa85145ac5d43b30f7d89f8294e634a412ef0"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/driver.stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/driver.stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/engine-result-15468.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 334148,
+      "sha256": "8c39f215a2e2966b68cc32b4f79c8104df102ce4f1e2acc5a8da615bd397e6a9"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/engine-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 334148,
+      "sha256": "8c39f215a2e2966b68cc32b4f79c8104df102ce4f1e2acc5a8da615bd397e6a9"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/events.ndjson",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 41312,
+      "sha256": "b2102edd71deffacc523be0d676aceb6e252c84f43fc6e65bf8347236d73b5c7"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/frontend-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 3490,
+      "sha256": "765836604f7b6cefcaa7d691d5196e5bb197f5cfdde07456d8f9c1fd6766a5f5"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/host-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 727,
+      "sha256": "199209030f5956d5b5ad17f5303aee39effde277aa697fe149da571e7017d899"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/launch.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 361,
+      "sha256": "b0ab5fa0ba2f47d35b576a02f66cd98e8518ee1baf8b74d858d8ffefe851e0eb"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/native-soak-live.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 163,
+      "sha256": "b8eae2a6474d59b56adba19f5f2d34128c8fb180ce7a98b1ab2d428d40f04f15"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/native-soak-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 366,
+      "sha256": "64814eab7ef4325c252363a1de3aa758920c1e6bed62101de54664c4c8707064"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/native-soak-samples.ndjson",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 4638,
+      "sha256": "7d9b34e8c68fe8752d0694462745525d2a2564dcf7d8e9e1c0e788c090cb4db0"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/open-result.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 207,
+      "sha256": "26a2a6fcc0f3fa9f3d0f9971a937949e0fc6151649402e04a6541cedc048b8b1"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/request.json",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 661,
+      "sha256": "94862ae7fb30c4709a156658218485bf74b477a52e24669cc17af11b94e43968"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/seed.stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/seed.stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 89,
+      "sha256": "0f5cd97199316cdf0260539c3c6ab853a47628841bf4c906d85aae15af8b3657"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/setup.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 2465,
+      "sha256": "8ef83d9308c18d1a407c0c0c4788776e2dfe074ae0b3a71290a5d90bdabbc988"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/stderr.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261027T144713-773987/stdout.log",
+      "category": "diagnosis-or-preserved-attempt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/00-initial.png",
+      "category": "preserved-original-failure",
+      "bytes": 25007,
+      "sha256": "9224f5a33ef127554727f8369dceea31cf9121f77526677b059d79cce56b77e9",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/01-playing.png",
+      "category": "preserved-original-failure",
+      "bytes": 910726,
+      "sha256": "496784b0c27d073d86b27ab169b10a1697f3e193ffd325aaca3ac5252c297ff7",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/02-playing-later.png",
+      "category": "preserved-original-failure",
+      "bytes": 970478,
+      "sha256": "5c63e4e950260b6a2dedaa101067391407fe14e313648e5deb253f7eb87d2cbb",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/bridge-result-79bdd133-de10-4b0d-994d-43f7e30b160f.json",
+      "category": "preserved-original-failure",
+      "bytes": 37980,
+      "sha256": "96430608fa7ce4c8723aae43605e0fa445d155dbf85dd1eda7572e33efa21613"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/bridge-result.json",
+      "category": "preserved-original-failure",
+      "bytes": 37980,
+      "sha256": "96430608fa7ce4c8723aae43605e0fa445d155dbf85dd1eda7572e33efa21613"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/database-audit.json",
+      "category": "preserved-original-failure",
+      "bytes": 18416,
+      "sha256": "17339da767a54c7e4bf454dd4e0024d0d408d3f8127afd73fa49ff7ef6839154"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/driver.stderr.log",
+      "category": "preserved-original-failure",
+      "bytes": 36,
+      "sha256": "67f19095ba6fc43f73e8d91a1825dabc7e6a26ceb6b5b94b6f922d6768bbcd2f"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/driver.stdout.log",
+      "category": "preserved-original-failure",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/engine-result-67880.json",
+      "category": "preserved-original-failure",
+      "bytes": 1101718,
+      "sha256": "9ed26c1b94507a0b706ca1ae2ba77e52235052e4e7677e119a78015633704602"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/engine-result.json",
+      "category": "preserved-original-failure",
+      "bytes": 1101718,
+      "sha256": "9ed26c1b94507a0b706ca1ae2ba77e52235052e4e7677e119a78015633704602"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/events.ndjson",
+      "category": "preserved-original-failure",
+      "bytes": 263979,
+      "sha256": "7c223f3df8d604cd3d67970ffbe9041a8bf7c55cec999d2966158c6f980402cb"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/frontend-result.json",
+      "category": "preserved-original-failure",
+      "bytes": 1875,
+      "sha256": "a8b423e79f1c48a61311ece00ccc92b5d36e02b6435eb347172b2c6848b8912b"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/host-result.json",
+      "category": "preserved-original-failure",
+      "bytes": 728,
+      "sha256": "2c53cfc680de5ad72ce01535d2cc2ed7c5026167f2e9da166ec898759df39b94"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/launch.json",
+      "category": "preserved-original-failure",
+      "bytes": 347,
+      "sha256": "6b0e844acc64ee6fc681fabf5ddfe035f68294d787356bb77cce33c060d12030"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/open-result.json",
+      "category": "preserved-original-failure",
+      "bytes": 207,
+      "sha256": "2c464b7f6059c3b062f43c6f96fd10e3b0e9e6f1082ade9e3ecfbc1d9db00ee7"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/request.json",
+      "category": "preserved-original-failure",
+      "bytes": 661,
+      "sha256": "16df221396b35b4fbcdc0a20b4f104abc281923e9a4cbeb01d985346cf04e77e"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/seed.stderr.log",
+      "category": "preserved-original-failure",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/seed.stdout.log",
+      "category": "preserved-original-failure",
+      "bytes": 89,
+      "sha256": "0f5cd97199316cdf0260539c3c6ab853a47628841bf4c906d85aae15af8b3657"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/setup.log",
+      "category": "preserved-original-failure",
+      "bytes": 1519,
+      "sha256": "782252b140f9faf6801a3c1aec7f08412329951fd7975d29fd35a2cee1ff1fa5"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/soak-live.json",
+      "category": "preserved-original-failure",
+      "bytes": 125,
+      "sha256": "eca760cbced55ec1d6ead331e9c1d571d936d4a7dd767ab0e9441b5d363bd4e5"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/soak-samples.ndjson",
+      "category": "preserved-original-failure",
+      "bytes": 66838,
+      "sha256": "441d6f047428b6a2c16120d238d9d866803e1f168d1446dcfb191e0ee6537037"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/soak-start.png",
+      "category": "preserved-original-failure",
+      "bytes": 1295639,
+      "sha256": "a56c5c0d7cb831e8428d286c0d1d4f310672292888aab70dfaae980af595f15a",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/stderr.log",
+      "category": "preserved-original-failure",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/stdout.log",
+      "category": "preserved-original-failure",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-soak-20261027T134326-a4d147/ui-driver-result.json",
+      "category": "preserved-original-failure",
+      "bytes": 25281,
+      "sha256": "c694456e696b27d09d86271e7671ed90579eec16c9695bd02541493d74458b71"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-2026-10-28T04-55-14-366Z/interactive.pointer",
+      "category": "preserved-original-failure",
+      "bytes": 90,
+      "sha256": "99d7d1a07ee50993b97b067ae003b56d3337ef47c501107839a89c847ba8b877"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-2026-10-28T04-55-14-366Z/result.json",
+      "category": "preserved-original-failure",
+      "bytes": 1482,
+      "sha256": "aa0d42adda222a9456789cec831a34008a489b28ddb4a5b0e83abcce9b81de53"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/00-initial.png",
+      "category": "preserved-original-failure",
+      "bytes": 24914,
+      "sha256": "ff1ee254fad340848858d0022bf01fcfafbf096fa0fb9cf39b72ba13f6f8680b",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/database-audit.json",
+      "category": "preserved-original-failure",
+      "bytes": 585,
+      "sha256": "1b530347689418a7c7be254b236bbfe6014e78d629074ddccb7422b6809b7f29"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/driver.stderr.log",
+      "category": "preserved-original-failure",
+      "bytes": 31,
+      "sha256": "0f18d4808faa3066601bf9ec4dabad698729c5e5cd3ea2dad23aba86268dc30e"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/driver.stdout.log",
+      "category": "preserved-original-failure",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/failure-state.png",
+      "category": "preserved-original-failure",
+      "bytes": 24950,
+      "sha256": "d4700df27ef96d235bcb642961b3b8d3016ba974e44d4101bf9938ca350f4e78",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/frontend-result.json",
+      "category": "preserved-original-failure",
+      "bytes": 220,
+      "sha256": "bdc5519d4551201e4590f879b2d8f305b30641bac22629a8d381ffeb0e41227e"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/host-result.json",
+      "category": "preserved-original-failure",
+      "bytes": 352,
+      "sha256": "270c8dc7bdcafd84df7a5551b9a2dd981f71797e81beb85c74d228b08e16100f"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/launch.json",
+      "category": "preserved-original-failure",
+      "bytes": 372,
+      "sha256": "1bad63edd00a0f36e43f6390dbb3ec697b7ae11e6871a383f424ec6730ecc0a9"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/request.json",
+      "category": "preserved-original-failure",
+      "bytes": 264,
+      "sha256": "c3588af929ea8877ebf1acf2ff27fa4ad7994c00ea192264941b939985021531"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/seed.stderr.log",
+      "category": "preserved-original-failure",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/seed.stdout.log",
+      "category": "preserved-original-failure",
+      "bytes": 88,
+      "sha256": "11267d7604eeb5457a62884bf9f4c2944e526d04719abe1684a7fa829af7e27b"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/setup.log",
+      "category": "preserved-original-failure",
+      "bytes": 702,
+      "sha256": "3520187302da75dec923bfc4f65c1bb3477c0ab84de9b0f8372b092d13c5ad1a"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/stderr.log",
+      "category": "preserved-original-failure",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/stdout.log",
+      "category": "preserved-original-failure",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045517-3f2547/ui-driver-result.json",
+      "category": "preserved-original-failure",
+      "bytes": 6301,
+      "sha256": "a4d2a457c6cb32230ee91f188b464d4ff2e1a661aaef5ffb7194fcf99dd6c100"
+    },
+    {
+      "path": "evidence/local/followup-baseline-20261028/final-observed-process-release.json",
+      "category": "final-resource-review",
+      "bytes": 353,
+      "sha256": "44592ee4edc586cd3da635ac04099a9a73c297ff4fa1287e03dbe0b72b42f1fe"
+    },
+    {
+      "path": "README.md",
+      "category": "latest-report-pointer",
+      "bytes": 2344,
+      "sha256": "aa02e8b72e981ac13960666489150e7b72c1c7daa6ca32a3fe169ca11fe80852"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-2026-10-28T04-59-05-287Z/human-observation.json",
+      "category": "current-interactive-remote",
+      "bytes": 729,
+      "sha256": "6b08769a2b30e73ba8e04b2b1438200ea96ed982df778026efa153d4bcfc867e"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-2026-10-28T04-59-05-287Z/interactive.pointer",
+      "category": "current-interactive-remote",
+      "bytes": 90,
+      "sha256": "c1f34e82ddbce3b6d8991cae7c51ff6037d8842a682ed6044d7749842c2a7921"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-2026-10-28T04-59-05-287Z/result.json",
+      "category": "current-interactive-remote",
+      "bytes": 3227,
+      "sha256": "6bb02db3fbe84e429db010979af911ee8674f074cf5e0907a2258dc1b52730d5"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/00-initial.png",
+      "category": "interactive-remote-host",
+      "bytes": 24980,
+      "sha256": "5dbc70939df41c36d8aa1adb554510015803fb38af4225fc624f7586c33586db",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/01-playing.png",
+      "category": "interactive-remote-host",
+      "bytes": 654365,
+      "sha256": "eb7065fbdd5290e83fafa0159b869ceb3c27cd4c07318e9a822a84c89fa01f31",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/02-playing-later.png",
+      "category": "interactive-remote-host",
+      "bytes": 727172,
+      "sha256": "00cc0879db2d80977c321f2cc694a08374649e5594d40f8788630590015aaa9d",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/bridge-result-d1a87356-d8fd-49da-8c3c-bbd5ddec2d68.json",
+      "category": "interactive-remote-host",
+      "bytes": 30248,
+      "sha256": "8e6c45068725fb800de9b1ba4da8448b3ae302a309e8fa7e0c077d6539d77fe4"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/bridge-result.json",
+      "category": "interactive-remote-host",
+      "bytes": 30248,
+      "sha256": "8e6c45068725fb800de9b1ba4da8448b3ae302a309e8fa7e0c077d6539d77fe4"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/database-audit.json",
+      "category": "interactive-remote-host",
+      "bytes": 6382,
+      "sha256": "a2361c1183d4ed441611af5bf4dac2fe5b6292e4799715715a2b8609e8576943"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/driver.stderr.log",
+      "category": "interactive-remote-host",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/driver.stdout.log",
+      "category": "interactive-remote-host",
+      "bytes": 165,
+      "sha256": "1297b477aa311971d6abd45577e53b6ffc1bd49770d1ba6dd4278fbc92cb16fd"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/engine-result-32868.json",
+      "category": "interactive-remote-host",
+      "bytes": 298588,
+      "sha256": "dfe1fdb158ab9580a321d6a5e65c72de89d024d76f4774d6a16300f6800f2b07"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/engine-result.json",
+      "category": "interactive-remote-host",
+      "bytes": 298588,
+      "sha256": "dfe1fdb158ab9580a321d6a5e65c72de89d024d76f4774d6a16300f6800f2b07"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/events.ndjson",
+      "category": "interactive-remote-host",
+      "bytes": 69172,
+      "sha256": "fb0406cece81b04d6fb7aff632194b71171aca954de83f90cf84e783a09000d8"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/frontend-result.json",
+      "category": "interactive-remote-host",
+      "bytes": 1226,
+      "sha256": "762bc58befa6e3f01bcb25cc62b74811b4cfe8b1eec045924bc94cdb04641a06"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/host-result.json",
+      "category": "interactive-remote-host",
+      "bytes": 724,
+      "sha256": "01827e4359b05d55f704ff043b9cc797ca9fc7f5d5d5158d21c85a20c3d43609"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/launch.json",
+      "category": "interactive-remote-host",
+      "bytes": 372,
+      "sha256": "6683b58b95976fa54d6682cf72de798cd42c29da6aab52a6424da29f5933e9af"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/open-result.json",
+      "category": "interactive-remote-host",
+      "bytes": 204,
+      "sha256": "c8331e373c8641ab2f7ee0d3b8cbe697f157cc51d2acdfa886484e6a60144403"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/remote-live.json",
+      "category": "interactive-remote-host",
+      "bytes": 140,
+      "sha256": "1e75fd0dce8523e80483182ef0ec873aa5db98fd76fc47be8ff2143f7cc22095"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/remote-paused.png",
+      "category": "interactive-remote-host",
+      "bytes": 2374501,
+      "sha256": "607660460ae5f6a6b0725a6c35d10d40c2bff6f3a7bfae2d4c787b262eaa6d80",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/remote-visible-15sec.png",
+      "category": "interactive-remote-host",
+      "bytes": 2374415,
+      "sha256": "2a9678553c468280ba30006ab8590df51a77f18a10e0e7b569b3759510392fb8",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/remote-visible-30sec.png",
+      "category": "interactive-remote-host",
+      "bytes": 2165625,
+      "sha256": "ded8876d6d395c3cb30b04412af8ec7a6ff3babb1470d72dc38bea42d432f2d4",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/remote-visible-45sec.png",
+      "category": "interactive-remote-host",
+      "bytes": 2386481,
+      "sha256": "eb02fd3d995a86d56f0640ced5495247e777df5c2b834d83a9cc56a916dff656",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/remote-visible-start.png",
+      "category": "interactive-remote-host",
+      "bytes": 1802007,
+      "sha256": "24ee5806133197074799cc230686c121f3ffdeffc72ccd3fb194f723f53131e8",
+      "distribution_scope": "local-only; screenshot requires separate visual review; may contain occluding desktop applications"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/request.json",
+      "category": "interactive-remote-host",
+      "bytes": 264,
+      "sha256": "a2b1b36c51b8ffe83720af8e6a0584d6b9e71d25c5f939db4a1596780b4f0ae8"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/seed.stderr.log",
+      "category": "interactive-remote-host",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/seed.stdout.log",
+      "category": "interactive-remote-host",
+      "bytes": 88,
+      "sha256": "11267d7604eeb5457a62884bf9f4c2944e526d04719abe1684a7fa829af7e27b"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/setup.log",
+      "category": "interactive-remote-host",
+      "bytes": 1863,
+      "sha256": "7a02ee40c5e6139328f5a53d7f5cb16f5008722bdd6f4b4fd6ac34eccf08422d"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/stderr.log",
+      "category": "interactive-remote-host",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/stdout.log",
+      "category": "interactive-remote-host",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/local/interactive-remote-observation-20261028T045907-29b967/ui-driver-result.json",
+      "category": "interactive-remote-host",
+      "bytes": 39132,
+      "sha256": "b64cfc1285850a963cc13f50fd66344b9c5d0473b128f2fa2e36b8d217106afe"
+    },
+    {
+      "path": "reports/22-long-stability-diagnostic-plan.md",
+      "category": "report-source-or-check",
+      "bytes": 5546,
+      "sha256": "f08136147511591f59df66d4483a35a802f350df8cff30d900f9ced11cd999c7"
+    },
+    {
+      "path": "reports/22a-native-soak-fixed-protocol-20261028.md",
+      "category": "report-source-or-check",
+      "bytes": 3060,
+      "sha256": "d0c4fc3eb0a9defe0683d02df88282b98d628d4556d0e453c71da67d23340dcb"
+    },
+    {
+      "path": "reports/23-long-stability-and-admission-diagnosis.md",
+      "category": "report-source-or-check",
+      "bytes": 16106,
+      "sha256": "242c62b2a6f2bd147cbdee0606dce0980f90d7c6e3a31a6d8e7d84ecd339e82a"
+    },
+    {
+      "path": "reports/17-distribution-obligations.md",
+      "category": "report-source-or-check",
+      "bytes": 8483,
+      "sha256": "e9c9f452d74a4d967f280b61e7858552b5afeaee2f5a1d5293e3b37b2dcc20dd"
+    },
+    {
+      "path": "integration/EXACT-HISTORY-ADMISSION.md",
+      "category": "report-source-or-check",
+      "bytes": 5290,
+      "sha256": "75e85302bb2a425b17badc5f48ea4d91caeaea9ed144d10c8a2ec319211b3c62"
+    },
+    {
+      "path": "probes/diagnose-soak-timeline.py",
+      "category": "report-source-or-check",
+      "bytes": 4153,
+      "sha256": "f37994689aabb377f3b9fafd7ec8ee4fc1e4cdd46dc2ef24ea00c36c5ebbd317"
+    },
+    {
+      "path": "probes/native-soak-driver.mjs",
+      "category": "report-source-or-check",
+      "bytes": 11252,
+      "sha256": "7aaf79d6648e61344c48067028bd0ea8da0d3cbc4ea2f6cd19c4cd89ae8f9300"
+    },
+    {
+      "path": "probes/observe-player-mouse.py",
+      "category": "report-source-or-check",
+      "bytes": 3953,
+      "sha256": "0ce969c11be1182b7af16b14af287e8438463cd11f6bb2450f9fbe8d11395471"
+    },
+    {
+      "path": "probes/native-ui-input.ps1",
+      "category": "report-source-or-check",
+      "bytes": 6925,
+      "sha256": "d75a03b97ea550369b655ea147c0f7cb575c94bcbae3b418e97fc1e034e181d7"
+    },
+    {
+      "path": "probes/run-interactive.py",
+      "category": "report-source-or-check",
+      "bytes": 7957,
+      "sha256": "39f955d5a76ad5d6145ad277486688e91b05246fcfe933237678074d8c8578f9"
+    },
+    {
+      "path": "probes/production-history-audit.mjs",
+      "category": "report-source-or-check",
+      "bytes": 5755,
+      "sha256": "e44f8804218f94986ac7906db779df61b396816bc83e749605485ab5460e17d4"
+    },
+    {
+      "path": "probes/summarize-native-soak.mjs",
+      "category": "report-source-or-check",
+      "bytes": 4038,
+      "sha256": "1649bb00067779fe5e241a8e3f04c7e709691076172b22f96a60f5603f832ca7"
+    },
+    {
+      "path": "probes/interactive-remote-observation.mjs",
+      "category": "report-source-or-check",
+      "bytes": 2664,
+      "sha256": "c9019dd128c1e749d6ac739eec043c543e15b2d4fa9a66994b0708ba5bff402a"
+    },
+    {
+      "path": "probes/interactive-ui-driver.mjs",
+      "category": "report-source-or-check",
+      "bytes": 16262,
+      "sha256": "2aee5e5703344c7f40b3c29712ad447ab3c05f511eee06e6b704baa0fc99162a"
+    },
+    {
+      "path": "probes/index-diagnostic-followup.mjs",
+      "category": "report-source-or-check",
+      "bytes": 5596,
+      "sha256": "e28a541b8ac6ac7ae9fb6110b8d358c784fcf4a2dfca5156ea5e7b5c6d136cd4"
+    },
+    {
+      "path": "evidence/manifests/diagnostic-unit-integration-20261028.txt",
+      "category": "report-source-or-check",
+      "bytes": 1094,
+      "sha256": "22f20d0d36dafe7654088926e40118a4068dc0421803088996b36d80efc91f2d"
+    },
+    {
+      "path": "evidence/local/followup-baseline-20261028/runtime-and-production-before.json",
+      "category": "report-source-or-check",
+      "bytes": 5017,
+      "sha256": "d735c50306b756fda586fb00adacc293212475359e3888788208bb3bdf544b0f"
+    }
+  ],
+  "limits": [
+    "hashes establish file identity, not functional PASS",
+    "start and 5-minute captures are occluded; continuous visible presentation NOT VERIFIED",
+    "independent timing corrects previous unproven CDP/close causal claims",
+    "production history mapping remains BLOCKED",
+    "HDR/full tracks/2-hour soak/GPU load/production integration NOT VERIFIED",
+    "credential revocation NOT VERIFIED; no admin identity changed",
+    "baseline is a selected-file snapshot taken during this follow-up, not a complete original workspace snapshot"
+  ]
+}

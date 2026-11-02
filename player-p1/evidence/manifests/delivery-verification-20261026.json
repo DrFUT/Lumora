@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "checks": {
+    "hashes": 41,
+    "links": 37
+  },
+  "errors": [],
+  "scope": "File integrity and report references only; no new playback or perceptual claims"
+}

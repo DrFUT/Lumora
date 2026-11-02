@@ -1,0 +1,67 @@
+{
+  "generatedUtc": "2026-11-02T11:51:54.2916606Z",
+  "remoteReleaseVerified": false,
+  "releasedBytes": 0,
+  "entries": [
+    {
+      "path": "D:\\MyCinema\\.rc-runtime\\release-1.1.0\\p4-d-runtime-closure\\artifacts\\Lumora_1.1.0-rc.2_x64-setup.exe",
+      "bytes": 71491542,
+      "sha256": "8c972254ea60f0a5278277fbd8725a321f1a1f0dc509a9f36c8ec53530c6ebf7",
+      "action": "retain-history"
+    },
+    {
+      "path": "D:\\MyCinema\\.rc-runtime\\release-1.1.0\\final-release-work\\artifacts\\Lumora_1.1.0-rc.3_x64-setup.exe",
+      "bytes": 71502611,
+      "sha256": "7526e3f9fe7140034025bf0c93a588d08b27dbb3588be02205f1ce30c2d7a8b5",
+      "action": "deletion-candidate-after-remote-verification"
+    },
+    {
+      "path": "D:\\MyCinema\\.rc-runtime\\release-1.1.0\\final-release-work\\artifacts\\Lumora_1.1.0-rc.4_x64-setup.exe",
+      "bytes": 50967569,
+      "sha256": "bb099c7d6ff4417d812bcdb6a9f730d33c919fb16c66ce017c76f3f795b4feaf",
+      "action": "deletion-candidate-after-remote-verification"
+    },
+    {
+      "path": "D:\\MyCinema\\.rc-runtime\\release-1.1.0\\final-release-work\\artifacts\\Lumora_1.1.0_x64-setup.exe",
+      "bytes": 50962959,
+      "sha256": "11e9ac35212490c394ee2df4190c4d3406116461bf23ecd799fb406480435474",
+      "action": "deletion-candidate-after-remote-verification"
+    },
+    {
+      "path": "D:\\MyCinema\\.cargo-target-final-formal\\release\\bundle\\nsis\\MyCinema_1.1.0_x64-setup.exe",
+      "bytes": 50970308,
+      "sha256": "781941b238edbfad75f3204b0f09ddeeab36c557181d8fc078ba363a6d84d9ed",
+      "action": "retain-final"
+    },
+    {
+      "path": "D:\\MyCinema\\.cargo-target-final-rc3\\release\\bundle\\nsis\\MyCinema_1.1.0-rc.3_x64-setup.exe",
+      "bytes": 71502611,
+      "sha256": "7526e3f9fe7140034025bf0c93a588d08b27dbb3588be02205f1ce30c2d7a8b5",
+      "action": "deletion-candidate-after-remote-verification"
+    },
+    {
+      "path": "D:\\MyCinema\\.cargo-target-final-rc4\\release\\bundle\\nsis\\MyCinema_1.1.0-rc.4_x64-setup.exe",
+      "bytes": 50967569,
+      "sha256": "bb099c7d6ff4417d812bcdb6a9f730d33c919fb16c66ce017c76f3f795b4feaf",
+      "action": "deletion-candidate-after-remote-verification"
+    },
+    {
+      "path": "D:\\MyCinema\\.cargo-target-p4d-rc2\\release\\bundle\\nsis\\MyCinema_1.1.0-rc.2_x64-setup.exe",
+      "bytes": 71491542,
+      "sha256": "8c972254ea60f0a5278277fbd8725a321f1a1f0dc509a9f36c8ec53530c6ebf7",
+      "action": "retain-history"
+    },
+    {
+      "path": "D:\\MyCinema\\.worktrees\\lumora-release-webdav\\.rc-runtime\\release-1.0.6\\remote-1.0.6\\MyCinema_1.0.6_x64-setup.exe",
+      "bytes": 24880225,
+      "sha256": "fb393452a74af2a4378631b1120ec2fad949010ad9800285d7bef98c845a3384",
+      "action": "retain-stable-rollback"
+    },
+    {
+      "path": "D:\\MyCinema\\.rc-runtime\\p3-g\\build-1.0.13\\Lumora-P3-1.0.13.exe",
+      "bytes": 22410752,
+      "sha256": "9bcf9f1f57885829f2e05181694d5d1426666ef149220a94276810182fbe0ae6",
+      "action": "retain-unconfirmed-history"
+    }
+  ]
+}

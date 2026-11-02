@@ -36,6 +36,8 @@ const MIGRATIONS: readonly { version: number; file: string }[] = [
   { version: 6, file: '0006_cache_hit.sql' },
   { version: 7, file: '0007_section.sql' },
   { version: 8, file: '0008_work_presentation.sql' },
+  { version: 9, file: '0009_playback_event_receipt.sql' },
+  { version: 10, file: '0010_player_integration.sql' },
 ];
 
 /**
@@ -153,8 +155,9 @@ export function tx<T>(db: Db, fn: () => T): T {
   const d = depth.get(db) ?? 0;
   if (d > 0) return fn();
 
-  depth.set(db, d + 1);
   db.exec('BEGIN IMMEDIATE');
+  // A failed BEGIN must not leave this connection marked as transactional.
+  depth.set(db, d + 1);
   try {
     const result = fn();
     db.exec('COMMIT');

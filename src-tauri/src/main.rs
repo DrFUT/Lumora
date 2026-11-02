@@ -77,7 +77,23 @@ mod single_instance {
 }
 
 fn main() {
+    // Installed builds put the stable launcher at the install root and the
+    // Tauri application under versions/<version>. Development and legacy
+    // single-directory installs have no versions directory and continue into
+    // the normal Tauri entry point below.
+    if app_lib::launcher::maybe_run() {
+        return;
+    }
+    let _running_guard = match app_lib::launcher::running_guard() { Ok(g) => g, Err(_) => return };
     let context = tauri::generate_context!();
+    // Isolated package fault injection: never compiled into release builds.
+    #[cfg(debug_assertions)]
+    if std::env::var("LUMORA_TEST_FAULT").as_deref() == Ok("entry-crash")
+        && std::env::var("LUMORA_TEST_FAULT_VERSION").ok().as_deref()
+            == context.config().version.as_deref()
+    {
+        std::process::exit(44);
+    }
     // Separate configured applications must not share the production instance lock.
     let _instance_guard = match single_instance::acquire(&context.config().identifier) {
         single_instance::Start::First(guard) => Some(guard),

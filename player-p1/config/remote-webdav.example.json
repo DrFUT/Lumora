@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "endpoint": "https://webdav.example.invalid/dav/",
+  "source_id": "REPLACE_WITH_LUMORA_SOURCE_ID",
+  "library_id": "REPLACE_WITH_LUMORA_LIBRARY_ID",
+  "media_path": "relative/path/to/real-4k-media.mkv",
+  "allow_insecure_http": false,
+  "auth": {
+    "mode": "basic",
+    "secret_file_env": "LUMORA_P1_SECRET_FILE"
+  },
+  "range": {
+    "required": true,
+    "probe_bytes": 1048576,
+    "seek_offsets": [0, 1048576, 8388608]
+  },
+  "timeouts_ms": { "request": 15000, "stall": 10000 }
+}

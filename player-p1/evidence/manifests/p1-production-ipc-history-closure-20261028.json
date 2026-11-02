@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "status": {
+    "p1_harness_exact_history": "PASS",
+    "lumora_production_ipc": "BLOCKED",
+    "p3_admission": "BLOCKED"
+  },
+  "scope": "D:/MyCinema/player-p1 only; isolated Lumora migration schema; no production database or main-project IPC writes",
+  "changes": [
+    "host/tauri-window/src/interactive.rs",
+    "host/tauri-window/interactive-bridge.mjs",
+    "tests/interactive-bridge-history.test.mjs",
+    "tests/history.integration.test.mjs",
+    "reports/25-production-ipc-history-closure.md"
+  ],
+  "checks": {
+    "node_test_command": "node --experimental-strip-types --experimental-sqlite --test tests/*.test.mjs",
+    "node_tests_passed": 12,
+    "node_tests_failed": 0,
+    "rust_test_command": "CARGO_TARGET_DIR=.cargo-target-ipc-closure cargo test --offline --manifest-path host/tauri-window/Cargo.toml --bin lumora-player-p1-tauri interactive::tests",
+    "rust_tests_passed": 2,
+    "rust_tests_failed": 0,
+    "cross_process_audit": "PASS",
+    "cross_process_evidence": "evidence/local/precise-history-restart-2026-10-28T06-59-07-326Z/result.json",
+    "interactive_bridge_ipc_test": "PASS",
+    "real_webview_tauri_run_of_this_change": "NOT VERIFIED",
+    "lumora_main_project_exact_history_command": "NOT IMPLEMENTED; out of player-p1 authorization boundary"
+  },
+  "sha256": {
+    "cross_process_evidence_result": "FA106542E54FE2C69AB07B027B96A4F5B53B4312D6B22629459DF244E0A238C9",
+    "interactive_bridge_history_test": "5D6F4D8F127B86F02CE58AA75C1AF83966ED4A7075EA8C9B7FB7DD366550BA4A",
+    "interactive_bridge_source": "3DACB8633A1DBE279A5AEB0E3A4F3F46C376DC359C121FF450F0FB0B0F480511",
+    "rust_interactive_source": "70E2629D19FFE5C7D106F571B684374662B2F0F609BF2F6060587A229ADD008D"
+  },
+  "historical_232_second_failure": "retained; no component attribution made",
+  "version_build_release_archive_cleanup": "not performed"
+}

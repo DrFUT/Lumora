@@ -23,6 +23,9 @@ async function setup(page:Page,target='/index.html') {
       seasons:[{number:1,name:'第一季'},{number:2,name:'第二季'}],
       episodes:[...Array.from({length:28},(_,i)=>({id:100+i,seasonNumber:1,episodeNumber:i+1,title:'航行日志 '+(i+1),overview:'在未知星海中，一次新的探索即将开始。',runtime:45,still:img+'w780/episode.jpg',available:true})),{id:201,seasonNumber:2,episodeNumber:3,title:'新的信号',available:true},{seasonNumber:2,episodeNumber:4,title:'未入库',available:false}]};
     g.LUMORA={invokeSafe:async(cmd:string,args:any)=>{g.detailCalls.push({cmd,args});
+      if(cmd==='play_launch') return {ok:true,data:{historySaved:false,historyEvent:{schemaVersion:1,
+        event_id:'065e45d0-d4f7-4d1a-9551-c08b4f03714b',session_id:'ed9f4266-2c58-4071-bb32-35c43ec76aca',
+        work_id:901,work_kind:'series',media_file_id:2001,episode_id:args.episodeId??null,played_at:1700000123,time_source:'player_launch'}}};
       if(cmd==='work_get') return {ok:true,data:{work:args.id==='movie:902'?{...g.testWork,id:'movie:902',title:'星际之旅：启程',kind:'movie',episodes:[],seasons:[]}:g.testWork}};
       if(cmd==='catalog_browse'&&args.request.action==='person')return {ok:true,data:{person:{id:args.request.tmdbId,name:'林远',birthday:'1990-01-02',placeOfBirth:'上海',department:'Acting',profile:img+'w185/person0.jpg',biography:'林远是一位来自上海的演员。',works:[{...g.testWork,id:'tmdb:movie:905',external:true,kind:'movie',title:'星际之外',tmdbId:905,artwork:{poster:img+'w500/poster.jpg'},year:2024}]}}};
       if(cmd==='catalog_browse'&&args.request.action==='work')return {ok:true,data:{work:{...g.testWork,id:`tmdb:${args.request.kind}:${args.request.tmdbId}`,external:true,tmdbId:args.request.tmdbId,kind:'movie',title:'星际之旅：归航',cast:[],related:[],stills:[],seasons:[],episodes:[],presentationCached:true}}};
@@ -46,7 +49,9 @@ test('official logos, sharp backdrop, full episode rail, seasons and exact playb
   await expect.poll(()=>page.evaluate(()=>(window as any).detailCalls.filter((c:any)=>c.cmd==='playback_update').length)).toBe(1);
   const calls=await page.evaluate(()=>(window as any).detailCalls);
   expect(calls.find((c:any)=>c.cmd==='play_launch').args).toEqual({workId:'series:901',episodeId:201});
-  expect(calls.find((c:any)=>c.cmd==='playback_update').args.episodeId).toBe(201);
+  expect(calls.find((c:any)=>c.cmd==='playback_update').args).toEqual({event:{schemaVersion:1,
+    event_id:'065e45d0-d4f7-4d1a-9551-c08b4f03714b',session_id:'ed9f4266-2c58-4071-bb32-35c43ec76aca',
+    work_id:901,work_kind:'series',media_file_id:2001,episode_id:201,played_at:1700000123,time_source:'player_launch'}});
 });
 test('cast, external collection navigation and Escape returns through detail history',async({page})=>{
   await setup(page);

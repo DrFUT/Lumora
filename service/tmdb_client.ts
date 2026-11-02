@@ -62,8 +62,25 @@ export interface TmdbCandidate {
   genres: string[];
 }
 
+export type TmdbKind = 'movie' | 'tv';
+
+/** Shared metadata transport contract implemented by local and Cloud providers. */
+export interface TmdbProvider {
+  readonly source: 'local' | 'cloud';
+  isConfigured(): boolean;
+  imageUrl(path: string | null, size?: string): string | null;
+  searchMovie(title: string, year?: number | null): Promise<TmdbCandidate[]>;
+  searchTv(title: string, year?: number | null): Promise<TmdbCandidate[]>;
+  movieDetails(tmdbId: number): Promise<TmdbCandidate | null>;
+  tvDetails(tmdbId: number): Promise<TmdbCandidate | null>;
+  catalog(path: string, append?: string, language?: string): Promise<any>;
+  images(kind: TmdbKind, tmdbId: number): Promise<{ posters: string[]; backdrops: string[] }>;
+  presentation(kind: TmdbKind, tmdbId: number, seasons?: number[], supplied?: any): Promise<Presentation>;
+}
+
 export type TmdbErrorKind =
   | 'no_api_key'      /** 未配置 / 空 Key ⇒ 降级，不抛 */
+  | 'provider_not_configured' /** Cloud 地址或服务端能力未配置 */
   | 'http_error'      /** 非 2xx（含 401 权限 / 429 限流） */
   | 'network_error'   /** 网络层失败 */
   | 'bad_response';   /** 结构不符合预期 */
@@ -79,6 +96,28 @@ export class TmdbError extends Error {
     this.status = status;
     this.retryAfterMs = retryAfterMs;
   }
+}
+
+/** Explicit unavailable state used by provider selection; it never performs a request. */
+export class UnavailableTmdbProvider implements TmdbProvider {
+  readonly source: 'local' | 'cloud';
+  private readonly message: string;
+
+  constructor(source: 'local' | 'cloud') {
+    this.source = source;
+    this.message = source === 'cloud' ? 'Cloud TMDB 尚未配置或未登录' : '未配置 TMDB API Key';
+  }
+
+  isConfigured(): boolean { return false; }
+  imageUrl(): string | null { return null; }
+  private fail(): never { throw new TmdbError('provider_not_configured', this.message); }
+  searchMovie(): Promise<TmdbCandidate[]> { return Promise.reject(this.fail()); }
+  searchTv(): Promise<TmdbCandidate[]> { return Promise.reject(this.fail()); }
+  movieDetails(): Promise<TmdbCandidate | null> { return Promise.reject(this.fail()); }
+  tvDetails(): Promise<TmdbCandidate | null> { return Promise.reject(this.fail()); }
+  catalog(): Promise<any> { return Promise.reject(this.fail()); }
+  images(): Promise<{ posters: string[]; backdrops: string[] }> { return Promise.reject(this.fail()); }
+  presentation(): Promise<Presentation> { return Promise.reject(this.fail()); }
 }
 
 const DEFAULTS = {
@@ -113,6 +152,33 @@ function asStringArray(v: unknown): string[] {
   return out;
 }
 
+/** TMDB raw presentation DTO -> the shared local presentation shape. */
+export function projectPresentation(
+  raw: unknown,
+  imageUrl: (path: string | null, size: string) => string | null,
+): Presentation {
+  const o = raw && typeof raw === 'object' ? raw as Record<string, any> : {};
+  const list = (v: unknown): any[] => Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : [];
+  const image = (path: unknown, size: string) => imageUrl(asString(path), size);
+  const logos = list(o.images?.logos).filter(x => asString(x.file_path)).sort((a, b) => {
+    const rank = (x: any) => x.iso_639_1 === 'zh' ? 0 : x.iso_639_1 === 'en' ? 1 : 2;
+    return rank(a) - rank(b) || (b.width || 0) - (a.width || 0);
+  });
+  return {
+    logo: image(logos[0]?.file_path, 'original'),
+    cast: list(o.credits?.cast).sort((a, b) => (a.order || 0) - (b.order || 0)).slice(0, 20).map(p => ({
+      tmdbId: Number.isSafeInteger(p.id) && p.id > 0 ? p.id : undefined,
+      name: asString(p.name) || '', character: asString(p.character) || '', profile: image(p.profile_path, 'w185'),
+    })).filter(p => p.name),
+    stills: list(o.images?.backdrops).sort((a, b) => (b.width || 0) - (a.width || 0)).slice(0, 12)
+      .map(p => image(p.file_path, 'original')).filter((s): s is string => Boolean(s)),
+    related: [],
+    seasons: list(o.seasons).filter(s => Number.isInteger(s.season_number))
+      .map(s => ({ number: s.season_number, name: asString(s.name) || `第 ${s.season_number} 季` })),
+    episodes: [],
+  };
+}
+
 /** 从 `YYYY-MM-DD` / `YYYY` 取年份；取不到返回 null */
 export function yearOf(releaseDate: unknown): number | null {
   const s = asString(releaseDate);
@@ -129,7 +195,8 @@ export function yearOf(releaseDate: unknown): number | null {
  * ⚠ 所有请求都**带 `api_key` 查询参数** —— 这是 TMDB v3 的标准做法；
  *    ⛔ 因此**绝不能**把 `url` 原样写进日志（会泄露 Key）。
  */
-export class TmdbClient {
+export class TmdbClient implements TmdbProvider {
+  readonly source = 'local' as const;
   private readonly cfg: Required<Pick<TmdbConfig, 'apiKey' | 'language' | 'baseUrl' | 'imageBaseUrl' | 'timeoutMs'>>;
   private readonly fetchImpl: FetchLike;
 
@@ -149,6 +216,10 @@ export class TmdbClient {
   /** 是否已配置 Key（★ 未配置 ⇒ 上层应**降级**，⛔ 不抛） */
   hasApiKey(): boolean {
     return this.cfg.apiKey.trim().length > 0;
+  }
+
+  isConfigured(): boolean {
+    return this.hasApiKey();
   }
 
   /** 图片完整 URL；`path` 为空返回 null */
@@ -232,17 +303,9 @@ export class TmdbClient {
     };
     const raw = supplied ?? await read(`${kind}/${tmdbId}`,'credits,images');
     if (raw.id !== tmdbId) throw new TmdbError('bad_response','TMDB 展示资料与作品不一致');
+    const data = projectPresentation(raw, (path, size) => this.imageUrl(path, size));
     const list = (v: any): any[] => Array.isArray(v) ? v.filter(x=>x && typeof x==='object') : [];
     const image = (p: unknown, size: string) => this.imageUrl(asString(p),size);
-    const logos = list(raw.images?.logos).filter(x=>asString(x.file_path)).sort((a,b)=>{
-      const rank=(x:any)=>x.iso_639_1==='zh'?0:x.iso_639_1==='en'?1:2;
-      return rank(a)-rank(b) || (b.width||0)-(a.width||0);
-    });
-    const data: Presentation = {logo:image(logos[0]?.file_path,'original'),
-      cast:list(raw.credits?.cast).sort((a,b)=>(a.order||0)-(b.order||0)).slice(0,20).map(p=>({
-        tmdbId:Number.isSafeInteger(p.id)&&p.id>0?p.id:undefined, name:asString(p.name)||'',character:asString(p.character)||'',profile:image(p.profile_path,'w185')})).filter(p=>p.name),
-      stills:list(raw.images?.backdrops).sort((a,b)=>(b.width||0)-(a.width||0)).slice(0,12).map(p=>image(p.file_path,'original')).filter((s):s is string=>Boolean(s)),
-      related:[],seasons:[],episodes:[]};
     if (kind==='movie' && Number.isSafeInteger(raw.belongs_to_collection?.id)) {
       // Optional supplementary request: a missing collection must not discard actors/images.
       try {
@@ -252,7 +315,6 @@ export class TmdbClient {
       } catch { /* Retry through explicit refresh; core presentation remains usable. */ }
     }
     if (kind==='tv') {
-      data.seasons=list(raw.seasons).filter(s=>Number.isInteger(s.season_number)).map(s=>({number:s.season_number,name:asString(s.name)||`第 ${s.season_number} 季`}));
       // Sequential requests prevent large libraries from flooding TMDB.
       for (const number of [...new Set(seasons)]) {
         if (Date.now() >= deadline) break;

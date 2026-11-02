@@ -22,7 +22,7 @@ import type { WorkRow } from '../repository/types.ts';
 import { insertAsset, findAssetBySource, linkWorkAsset, setPrimaryWorkAsset, changeRefCount, getAsset } from '../repository/asset.ts';
 import { TmdbClient, TmdbError } from './tmdb_client.ts';
 import { refreshPresentation } from './presentation_service.ts';
-import type { TmdbCandidate, TmdbConfig } from './tmdb_client.ts';
+import type { TmdbCandidate, TmdbConfig, TmdbProvider } from './tmdb_client.ts';
 
 /**
  * ★★ G-A-1（HY4 2026-10-10 第 18 轮裁定 §C）：**机器可判别**的结果分类。
@@ -46,6 +46,7 @@ export type MatchOutcome =
   | 'locked'           /** `confirmed` / `ignored` ⇒ 整行跳过（用户表态优先） */
   | 'skipped_kind'     /** `other` / `homevideo` ⇒ 不发起请求 */
   | 'no_key'           /** 未配置 API Key ⇒ 降级（⛔ 不改状态） */
+  | 'cloud_not_configured' /** Cloud 地址/会话未配置 ⇒ 降级（⛔ 不改状态） */
   | 'auth_failed'      /** 401 / 403 ⇒ **凭据无效**（⛔ 与「无结果」严格区分） */
   | 'network_failed'   /** 网络层失败（含超时） */
   | 'server_failed'    /** 其它 HTTP 异常 / 响应结构不符 */
@@ -54,7 +55,7 @@ export type MatchOutcome =
 
 /** ★ 凭据/网络/服务端三类 = 「**未确定**」⇒ ⛔ 不得据此改写 `scrape_state` */
 export function isIndeterminate(o: MatchOutcome): boolean {
-  return o === 'no_key' || o === 'auth_failed' || o === 'network_failed' || o === 'server_failed';
+  return o === 'no_key' || o === 'cloud_not_configured' || o === 'auth_failed' || o === 'network_failed' || o === 'server_failed';
 }
 
 /**
@@ -88,10 +89,11 @@ export type MatchStatus = 'matched' | 'conflict' | 'failed' | 'locked' | 'ignore
  * ★ 客户端入参：可传**已构造好的客户端**（桩/测试注入），或只传配置（真实联网）。
  *   ⛔ 本文件不内置任何 API Key。
  */
-export type TmdbClientLike = TmdbClient | TmdbConfig;
+export type TmdbClientLike = TmdbProvider | TmdbConfig;
 
-function resolveClient(c: TmdbClientLike): TmdbClient {
-  return c instanceof TmdbClient ? c : new TmdbClient(c);
+function resolveClient(c: TmdbClientLike): TmdbProvider {
+  return c instanceof TmdbClient || typeof (c as TmdbProvider).searchMovie === 'function'
+    ? c as TmdbProvider : new TmdbClient(c as TmdbConfig);
 }
 
 export interface MetadataMatchResult {
@@ -189,25 +191,25 @@ export async function matchWork(
   }
 
   /* ---- ③ 未配置 Key ⇒ 降级（⛔ 不抛、不改状态） ---- */
-  const noKey = !(c instanceof TmdbClient) && (!c.apiKey || c.apiKey.trim() === '');
-  if (noKey) {
+  const client = resolveClient(c);
+  if (!client.isConfigured()) {
+    const unavailable = client.source === 'cloud' ? 'cloud_not_configured' : 'no_key';
     return {
       workId,
       status: 'failed',
-      outcome: 'no_key',
+      outcome: unavailable,
       strategy: 'manual',
       confidence: 0,
       tmdbId: row.tmdb_id,
       candidates: [],
       reason: '未配置 TMDB API Key ⇒ 跳过（不写入、不置 failed）',
-      errorKind: 'no_api_key',
+      errorKind: client.source === 'cloud' ? 'provider_not_configured' : 'no_api_key',
       errorStatus: null,
       writtenFields: [],
     };
   }
 
   /* ---- ④ 搜索 + 消歧 ---- */
-  const client = resolveClient(c);
   const isTv = row.kind === 'series' || row.kind === 'anime' || row.kind === 'variety';
   let results: TmdbCandidate[];
   try {
@@ -221,6 +223,7 @@ export async function matchWork(
     const status = te?.status ?? null;
     let outcome: MatchOutcome;
     if (te?.kind === 'no_api_key') outcome = 'no_key';
+    else if (te?.kind === 'provider_not_configured') outcome = 'cloud_not_configured';
     else if (te?.kind === 'network_error') outcome = 'network_failed';
     else if (te?.kind === 'http_error' && (status === 401 || status === 403)) outcome = 'auth_failed';
     else outcome = 'server_failed';
@@ -430,7 +433,7 @@ export async function applyTmdbSelection(db: Db, workId: number, c: TmdbClientLi
       backdropPath: detail.backdropPath || images.backdrops[0] || null };
   } catch (e) {
     const te = e instanceof TmdbError ? e : null;
-    const outcome: MatchOutcome = te?.kind === 'no_api_key' ? 'no_key' : te?.kind === 'network_error'
+    const outcome: MatchOutcome = te?.kind === 'no_api_key' ? 'no_key' : te?.kind === 'provider_not_configured' ? 'cloud_not_configured' : te?.kind === 'network_error'
       ? 'network_failed' : te?.status === 401 || te?.status === 403 ? 'auth_failed' : 'server_failed';
     return {workId, status: 'failed', outcome, strategy, confidence: 0, tmdbId: row.tmdb_id,
       candidates: [], reason: te?.message || 'TMDB 详情读取失败', errorKind: te?.kind || 'unknown',

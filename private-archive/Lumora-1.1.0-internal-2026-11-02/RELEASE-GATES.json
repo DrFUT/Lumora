@@ -1,0 +1,32 @@
+{
+  "scope": "License/source review gates only; no determination of product test acceptance or final legal clearance",
+  "rightsOwnerDecision": {
+    "status": "DEFERRED",
+    "fact": "Rights-owner has deferred GPL-3.0-or-later re-licensing for the three first-party Python files. Existing All Rights Reserved terms remain in force.",
+    "preparedDecision": "owner-decision-DRAFT.md",
+    "limitation": "Private repository backup and internal use only; this is not public-release compliance. Reopen rights and license review before public distribution, third-party delivery, or any expanded distribution."
+  },
+  "engineCorrespondingSource": {
+    "status": "PREPARED_FOR_PRIVATE_BACKUP_REVIEW",
+    "fact": "Precise mpv/FFmpeg upstream trees and immutable build recipe are recovered. Actual final configuration, static link inputs, floating/cached dependency revisions and patch states remain unclosed.",
+    "parallelWork": "../engine-investigation",
+    "limitation": "87 recipe candidates and 84 unresolved candidates are conservative candidates, not a claim that 84 libraries were linked. System Libraries and qualifying general-purpose tools require reasoned exclusions; not every compiler source tree is automatically required."
+  },
+  "sourcePublication": {
+    "status": "DEFERRED_PRIVATE_ARCHIVE_ONLY",
+    "authorizedTarget": "https://github.com/DrFUT/Lumora/releases/tag/v1.1.0",
+    "proposedMethod": "GPLv3 section 6(d), equivalent no-additional-charge source access adjacent to binary download",
+    "preparedPlan": "source-delivery-plan-DRAFT.md",
+    "limitation": "The review ZIP is not Complete Corresponding Source; upstream links alone do not close this gate. No written offer or source access is represented as currently made."
+  },
+  "supplementalRustNotices": {
+    "status": "STAGED_IN_RC3_SOURCE",
+    "evidence": "rc3-supplemental-notices.json",
+    "limitation": "Verify actual final installer inclusion; previously frozen rc.2 does not contain these seven additions."
+  },
+  "nativeInventory": {
+    "status": "STAGED_RESOURCES_MAPPED",
+    "evidence": "rc3-staged-native-resources.json",
+    "limitation": "Main compiled EXE and generated installer code are excluded before final build. Import tables cannot determine statically linked dependency source closure. All inherited provenance limitations remain."
+  }
+}

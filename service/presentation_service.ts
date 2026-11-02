@@ -3,10 +3,10 @@ import { tx } from '../repository/db.ts';
 import { getWork, updateWork } from '../repository/work.ts';
 import { localSeasonNumbers, savePresentation } from '../repository/presentation.ts';
 import { getAsset, findAssetBySource, insertAsset, linkWorkAsset, setPrimaryWorkAsset, changeRefCount } from '../repository/asset.ts';
-import { TmdbClient } from './tmdb_client.ts';
+import type { TmdbProvider } from './tmdb_client.ts';
 
 /** Enrich independently of confirmed field locks. Recheck identity after remote reads. */
-export async function refreshPresentation(db: Db, workId: number, client: TmdbClient) {
+export async function refreshPresentation(db: Db, workId: number, client: TmdbProvider) {
   const before = getWork(db,workId);
   if (!before || before.deleted_at != null || !before.tmdb_id || ['other','homevideo'].includes(before.kind)) return 'unbound';
   const kind = ['series','anime','variety'].includes(before.kind) ? 'tv' : 'movie';

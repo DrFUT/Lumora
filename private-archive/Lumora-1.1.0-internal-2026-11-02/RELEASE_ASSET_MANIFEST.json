@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Lumora_1.1.0-final_x64-setup.exe",
+    "kind": "installer",
+    "bytes": 50970308,
+    "sha256": "781941b238edbfad75f3204b0f09ddeeab36c557181d8fc078ba363a6d84d9ed"
+  },
+  {
+    "name": "Lumora-1.1.0-controlled-engine-source-materials.zip",
+    "kind": "corresponding-source-materials",
+    "bytes": 281701278,
+    "sha256": "60c9eea4960d5d15ee1df21378b8c59c7cf5e7db00b50b78f0ed1034904e5310"
+  },
+  {
+    "name": "THIRD_PARTY_NOTICES.md",
+    "kind": "notice",
+    "bytes": 3554,
+    "sha256": "0a830eea19a8b8da3536e5f140efd1fdfddc1bc0a0609885aa19216b760301c4"
+  },
+  {
+    "name": "1.1.0-third-party-materials.md",
+    "kind": "provenance",
+    "bytes": 3108,
+    "sha256": "3561273e25729f5103fd3c596f3a1239500f5a8e0ea8bb9a6d715cfd949ee695"
+  },
+  {
+    "name": "1.1.0-controlled-runtime-manifest.json",
+    "kind": "machine-readable-manifest",
+    "bytes": 15481,
+    "sha256": "8fe6acc704884cf55e14b7fe369bda00372e4f0ada8feec516be915b3ca90995"
+  }
+]

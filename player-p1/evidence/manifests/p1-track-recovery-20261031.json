@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "recorded_at": "2026-10-31T10:38:36.240Z",
+  "head": "7a0e0f58527986e3c9146bf8561b8032e3ede738",
+  "branch": "feature/lumora-tv-mode",
+  "p1_status": "PARTIAL",
+  "report": "reports/27-real-tracks-and-engine-recovery-20261031.md",
+  "binary": {
+    "path": "player-p1/out/recovery-reviewed-20261031/debug/lumora-player-p1-tauri.exe",
+    "sha256": "0dc39e91f98ecbf5e53d2133a1a93ad48cd1a8ddc6dd358fd441a3d8f4f25c3d",
+    "build_exit_code": 0,
+    "build_log": "evidence/local/p1-track-recovery-20261031-r2/build.log"
+  },
+  "tests": [
+    {
+      "suite": "Node P0/P1",
+      "passed": 25,
+      "failed": 0,
+      "log": "node-tests.log",
+      "exit": "node-tests-exit-code.txt",
+      "exit_code": 0,
+      "log_sha256": "38f23bade736397a0c7bf7dc46b31a2384e749af279fc0884f03584266f697c4"
+    },
+    {
+      "suite": "Python track mapping",
+      "passed": 6,
+      "failed": 0,
+      "log": "python-tests.log",
+      "exit": "python-tests-exit-code.txt",
+      "exit_code": 0,
+      "log_sha256": "b952dcfedeb098924df82657c0a7eaafc54599572fb5786304cccc5bc23a2a67"
+    },
+    {
+      "suite": "Rust interactive",
+      "passed": 4,
+      "failed": 0,
+      "log": "rust-tests.log",
+      "exit": "rust-tests-exit-code.txt",
+      "exit_code": 0,
+      "log_sha256": "382be8725ebd72c10c11ae48829871a3e763faa1d48cc90a6a64b5c810bbcb67"
+    }
+  ],
+  "tests_directory": "evidence/local/p1-track-recovery-20261031-r2",
+  "runtime": [
+    {
+      "folder": "evidence/local/track-recovery-hdr-GLJbfO",
+      "result": "result.json",
+      "result_sha256": "741e81bbd0798b3767e403d7b7c64a5f24ac1957014e9c510f2d61988940703a",
+      "status": "PARTIAL",
+      "binary_sha256": "0dc39e91f98ecbf5e53d2133a1a93ad48cd1a8ddc6dd358fd441a3d8f4f25c3d",
+      "passed_checks": 18,
+      "blocked_checks": 4,
+      "scope": "real libmpv GUI state and controlled helper-disconnect recovery; no valid visible frames"
+    },
+    {
+      "folder": "evidence/local/track-recovery-no-sub-a8tImU",
+      "result": "result.json",
+      "result_sha256": "0ca069ce0b65eb4bfaf4cca48f92238c74168c4241e5acc30ae8c046d7544b95",
+      "status": "PASS",
+      "binary_sha256": "0dc39e91f98ecbf5e53d2133a1a93ad48cd1a8ddc6dd358fd441a3d8f4f25c3d",
+      "passed_checks": 10,
+      "blocked_checks": 0,
+      "scope": "real no-subtitle media open/stop only; not disconnect/reopen evidence"
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "player-p0/contracts/protocol.mjs",
+      "sha256": "b3b683c811ed4de467a2ce7a89ccb4e787cbeb2095d2814875fde22f97c312b9"
+    },
+    {
+      "path": "player-p0/contracts/protocol.ts",
+      "sha256": "50bfd3d7841e8c35714de28d58530118ca8441f4d116757d3bfefdc78c4321b0"
+    },
+    {
+      "path": "player-p0/contracts/protocol.test.mjs",
+      "sha256": "3baf93490abceecbf2e528c141af87970bc1cb74471435796c4e92bd084325ae"
+    },
+    {
+      "path": "player-p1/core/player-core.mjs",
+      "sha256": "419a37346a713d02a1b1a0c701486fa837da562b84e828da6a6e3cfd1ce8fef8"
+    },
+    {
+      "path": "player-p1/tests/core.test.mjs",
+      "sha256": "e2398e2081cfc0dbfafa6d234e73f6e31cb49d30150b301a58bd30572c4a104c"
+    },
+    {
+      "path": "player-p1/tests/history.integration.test.mjs",
+      "sha256": "a684be5cd8f0132f4494555bcb07cbe52424a1b7b8cf1c8fe92b8328a51cd1fb"
+    },
+    {
+      "path": "player-p1/integration/lumora-history-port.mjs",
+      "sha256": "c251ecfa488dcf8486e47b0ca1d010edc20e2d2d10f38c39985a64eff2401f11"
+    },
+    {
+      "path": "player-p1/host/tauri-window/src/interactive.rs",
+      "sha256": "f585a83340ea0a52c6d998f14ef65aa46b1807a698a66e9636f8cef3b9ad4ce8"
+    },
+    {
+      "path": "player-p1/host/tauri-window/interactive-engine.py",
+      "sha256": "ec2c0a737202d25e883d5c79ee50a802f3be7894c175c801316714978029ada8"
+    },
+    {
+      "path": "player-p1/host/tauri-window/interactive-bridge.mjs",
+      "sha256": "5a181a7fb6603524c58a9c0cd597637139b6d83dcdad7b699faa4ef32a99ef8b"
+    },
+    {
+      "path": "player-p1/host/tauri-window/track_selection.py",
+      "sha256": "0d93bc4733af16bbe63382e20746d606903ab708f80715a402e68ca15dc18a03"
+    },
+    {
+      "path": "player-p1/host/tauri-window/track_selection_test.py",
+      "sha256": "84cb5c0a73b33e8cd894a57ccce4eb485bc92889d66f87d0b32d6529592339f6"
+    },
+    {
+      "path": "player-p1/host/tauri-window/ui/player.mjs",
+      "sha256": "88df59fcd38f5e26efda04e8244d74fc20eccec8670482b6ec8ae60fd3d60530"
+    },
+    {
+      "path": "player-p1/host/tauri-window/ui/track-select-model.mjs",
+      "sha256": "38c9dba31719ce020ea6bbe81b66077980be7ac92c06add3ae2933b43419d969"
+    },
+    {
+      "path": "player-p1/tests/track-select-model.test.mjs",
+      "sha256": "a313b38e387cda78fb381f952456080b1c06cbf649ea41d2b010438a447ed925"
+    },
+    {
+      "path": "player-p1/probes/track-recovery-acceptance.mjs",
+      "sha256": "281fa9eebeeee66875b5fd36f583278b09897bd95f5aec00c2e389addba931d4"
+    },
+    {
+      "path": "player-p1/PLAN.md",
+      "sha256": "ed8f02c4cd617c737042204215d7321d736c460828dbe051f827e457560f09e6"
+    },
+    {
+      "path": "player-p1/README.md",
+      "sha256": "a5702f099e76742561b4b408b68d497013c650d3c72eba999b65d7d38c8c0d14"
+    },
+    {
+      "path": "player-p1/reports/26-track-selection-implementation-20261031.md",
+      "sha256": "ad9b224801e6c649d6cdf4556af9bde3e8860316b22e384939a0dcaec0167fcf"
+    },
+    {
+      "path": "player-p1/reports/27-real-tracks-and-engine-recovery-20261031.md",
+      "sha256": "0bededab1f3d2c4951c385da37002665bf8cb64fa5b5164f4997d83cc861c5cc"
+    },
+    {
+      "path": ".rc-runtime/capture-p1-window.ps1",
+      "sha256": "6d702911acd1766832ac81e65dbea97a3ced93c05fbb747960aa1fc1e0254898"
+    }
+  ],
+  "visual": {
+    "status": "BLOCKED / NOT VERIFIED",
+    "reason": "Target window not foreground; passive screenshot ownership gate refused. Earlier unrelated images explicitly invalidated.",
+    "invalidated": "evidence/local/ui-track-selection-20261031-VfSohS/visual-evidence-review.json"
+  },
+  "scope": {
+    "spontaneous_crash": "NOT VERIFIED",
+    "visible_recovered_video": "NOT VERIFIED",
+    "subtitle_image_change": "NOT VERIFIED",
+    "native_trusted_input": "NOT VERIFIED",
+    "audio": "BLOCKED / NOT VERIFIED (frozen)",
+    "p3": "NOT AUTHORIZED",
+    "distribution": "NOT CLEARED"
+  },
+  "protection": {
+    "staged_paths": [
+      ".gitignore",
+      "docs/adr/ADR-0035-lumora-cloud-boundaries.md"
+    ],
+    "git_status_matches_final_build_start": true,
+    "ignored_p0_p1": ".git/info/exclude:2 /*",
+    "ignored_runtime": ".gitignore /.rc-runtime/",
+    "original_artifacts_preserved": true,
+    "no_name_based_process_kill": true
+  }
+}

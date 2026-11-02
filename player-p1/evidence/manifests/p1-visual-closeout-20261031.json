@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "recorded_at": "2026-10-31T11:15:07.114Z",
+  "branch": "feature/lumora-tv-mode",
+  "head": "7a0e0f58527986e3c9146bf8561b8032e3ede738",
+  "p1_status": "PARTIAL",
+  "visual_status": "BLOCKED / NOT VERIFIED",
+  "report": "reports/28-visual-closeout-20261031.md",
+  "binary": {
+    "path": "player-p1/out/recovery-reviewed-20261031/debug/lumora-player-p1-tauri.exe",
+    "sha256": "0dc39e91f98ecbf5e53d2133a1a93ad48cd1a8ddc6dd358fd441a3d8f4f25c3d",
+    "rebuild": false
+  },
+  "historical_baseline": {
+    "path": "evidence/manifests/p1-track-recovery-20261031.json",
+    "sha256": "3b0f471655064d4ebdedd46084935bd6a328a23677ce7e3dac9b915e3a425d52",
+    "tests": "historical PASS, NOT RERUN",
+    "gui_track_state": "historical PASS, NOT RERUN",
+    "controlled_disconnect": "historical PASS, NOT RERUN",
+    "document_hash_note": "Old PLAN/README hashes are historical snapshots; current hashes recorded here."
+  },
+  "runs": [
+    {
+      "folder": "evidence/local/visual-closeout-hdr-vTCctd",
+      "command_exit_code": 1,
+      "status": "FAIL",
+      "run_id": "b58774c6-deec-436c-9122-4b300f58e50c",
+      "host_exit_code": 0,
+      "git_status_unchanged": true,
+      "screenshots": [],
+      "error": "Error: Get-FileHash : �޷�����Get-FileHash����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ\r\n��·����ȷ��Ȼ������һ�Ρ�\r\n����λ�� D:\\MyCinema\\.rc-runtime\\p1-visual-preflight-20261031.ps1:28 �ַ�: 14\r\n+ $actualHash=(Get-FileHash -Algorithm SHA256 -LiteralPath $actualPath) ...\r\n+              ~~~~~~~~~~~~\r\n    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [], ParentContainsErrorRecordException\r\n    + FullyQualifiedErrorId : CommandNotFoundException\r\n \r\n",
+      "files": [
+        {
+          "file": "baseline-reference.json",
+          "sha256": "4a9cbef50a75ee4d8550e420a8ba26c5e44e6dc9dd6b15e5ca7eca9e765b574e"
+        },
+        {
+          "file": "database-before.json",
+          "sha256": "aa107910e095dceac61be9c6558511f315ff42cfb8bc11dc52f1382aa3aa7f33"
+        },
+        {
+          "file": "events.db",
+          "sha256": "9e9101fbfead537c57823d0875ba59154c9889751567767a5cb57aba884f4a6a"
+        },
+        {
+          "file": "events.db-shm",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "events.db-wal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "launch.json",
+          "sha256": "73d70bd659b16293ca511763132ce9c3054925d4af0d982919518e1081955176"
+        },
+        {
+          "file": "request.json",
+          "sha256": "7b767753bd931b30adea3e6f947b38c7237571070f4ecbbc3ccc079f3f0ea7b8"
+        },
+        {
+          "file": "result.json",
+          "sha256": "d5bbb62baf9b316995ace5ff82fe69f3a5bbf81bf962b595ed906043f229b540"
+        },
+        {
+          "file": "seed.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "seed.stdout.log",
+          "sha256": "0f36f640041a698a3f92b82527f9091423ba8025bf4e3180385b0e45f193ffb8"
+        },
+        {
+          "file": "setup.log",
+          "sha256": "53a0fd2d1f30776840c976ba0db5690249e8a025675c64b6b8953893dd07efc7"
+        },
+        {
+          "file": "source-hashes.json",
+          "sha256": "5dd0501c38a68e65c7c8cb0b7d7623fb9411158d8c85245c1db70c018279427b"
+        }
+      ]
+    },
+    {
+      "folder": "evidence/local/visual-closeout-hdr-TMVMbQ",
+      "command_exit_code": 0,
+      "status": "BLOCKED",
+      "run_id": "314163b8-7b5d-4bb2-822c-407c3ac9f6c9",
+      "host_exit_code": 0,
+      "git_status_unchanged": true,
+      "screenshots": [],
+      "error": "Error: TARGET_NOT_FOREGROUND: target=31568, foreground=35164, standard_activation=false",
+      "files": [
+        {
+          "file": "baseline-reference.json",
+          "sha256": "4a9cbef50a75ee4d8550e420a8ba26c5e44e6dc9dd6b15e5ca7eca9e765b574e"
+        },
+        {
+          "file": "database-before.json",
+          "sha256": "aa107910e095dceac61be9c6558511f315ff42cfb8bc11dc52f1382aa3aa7f33"
+        },
+        {
+          "file": "events.db",
+          "sha256": "d29ee46cb2d616a709b9597c5184ac51389515eba9deef5f927bcc4bcd6710ba"
+        },
+        {
+          "file": "events.db-shm",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "events.db-wal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "launch.json",
+          "sha256": "56428b4cc8aff7cf740fa6a9ca32d6ebc0fa18634cf53b1b6b7a93a23f7caa4d"
+        },
+        {
+          "file": "preflight-window.json",
+          "sha256": "7f5864435fad8496f6bcacf23191cca3abf9112d19d4f2a426a9a2ae2dae1755"
+        },
+        {
+          "file": "request.json",
+          "sha256": "4f350312b9851a5fc70c2a4d7b9f90fb9d3acdd7a1d29bd25e7c6aae39ce22b4"
+        },
+        {
+          "file": "result.json",
+          "sha256": "99fab77d346c6014c87461c3537b93de7e53fdd6cab6cd3aa193359ba1fd4120"
+        },
+        {
+          "file": "seed.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "seed.stdout.log",
+          "sha256": "0f36f640041a698a3f92b82527f9091423ba8025bf4e3180385b0e45f193ffb8"
+        },
+        {
+          "file": "setup.log",
+          "sha256": "bd4a14dcb473424715bc53a87fdd18edd94f808c6892f56dfbdb3f2251b1bbe8"
+        },
+        {
+          "file": "source-hashes.json",
+          "sha256": "5dd0501c38a68e65c7c8cb0b7d7623fb9411158d8c85245c1db70c018279427b"
+        }
+      ]
+    }
+  ],
+  "source_baseline_comparison": [
+    {
+      "path": "player-p0/contracts/protocol.mjs",
+      "baseline_sha256": "b3b683c811ed4de467a2ce7a89ccb4e787cbeb2095d2814875fde22f97c312b9",
+      "current_sha256": "b3b683c811ed4de467a2ce7a89ccb4e787cbeb2095d2814875fde22f97c312b9",
+      "matches": true
+    },
+    {
+      "path": "player-p0/contracts/protocol.ts",
+      "baseline_sha256": "50bfd3d7841e8c35714de28d58530118ca8441f4d116757d3bfefdc78c4321b0",
+      "current_sha256": "50bfd3d7841e8c35714de28d58530118ca8441f4d116757d3bfefdc78c4321b0",
+      "matches": true
+    },
+    {
+      "path": "player-p0/contracts/protocol.test.mjs",
+      "baseline_sha256": "3baf93490abceecbf2e528c141af87970bc1cb74471435796c4e92bd084325ae",
+      "current_sha256": "3baf93490abceecbf2e528c141af87970bc1cb74471435796c4e92bd084325ae",
+      "matches": true
+    },
+    {
+      "path": "player-p1/core/player-core.mjs",
+      "baseline_sha256": "419a37346a713d02a1b1a0c701486fa837da562b84e828da6a6e3cfd1ce8fef8",
+      "current_sha256": "419a37346a713d02a1b1a0c701486fa837da562b84e828da6a6e3cfd1ce8fef8",
+      "matches": true
+    },
+    {
+      "path": "player-p1/tests/core.test.mjs",
+      "baseline_sha256": "e2398e2081cfc0dbfafa6d234e73f6e31cb49d30150b301a58bd30572c4a104c",
+      "current_sha256": "e2398e2081cfc0dbfafa6d234e73f6e31cb49d30150b301a58bd30572c4a104c",
+      "matches": true
+    },
+    {
+      "path": "player-p1/tests/history.integration.test.mjs",
+      "baseline_sha256": "a684be5cd8f0132f4494555bcb07cbe52424a1b7b8cf1c8fe92b8328a51cd1fb",
+      "current_sha256": "a684be5cd8f0132f4494555bcb07cbe52424a1b7b8cf1c8fe92b8328a51cd1fb",
+      "matches": true
+    },
+    {
+      "path": "player-p1/integration/lumora-history-port.mjs",
+      "baseline_sha256": "c251ecfa488dcf8486e47b0ca1d010edc20e2d2d10f38c39985a64eff2401f11",
+      "current_sha256": "c251ecfa488dcf8486e47b0ca1d010edc20e2d2d10f38c39985a64eff2401f11",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/src/interactive.rs",
+      "baseline_sha256": "f585a83340ea0a52c6d998f14ef65aa46b1807a698a66e9636f8cef3b9ad4ce8",
+      "current_sha256": "f585a83340ea0a52c6d998f14ef65aa46b1807a698a66e9636f8cef3b9ad4ce8",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/interactive-engine.py",
+      "baseline_sha256": "ec2c0a737202d25e883d5c79ee50a802f3be7894c175c801316714978029ada8",
+      "current_sha256": "ec2c0a737202d25e883d5c79ee50a802f3be7894c175c801316714978029ada8",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/interactive-bridge.mjs",
+      "baseline_sha256": "5a181a7fb6603524c58a9c0cd597637139b6d83dcdad7b699faa4ef32a99ef8b",
+      "current_sha256": "5a181a7fb6603524c58a9c0cd597637139b6d83dcdad7b699faa4ef32a99ef8b",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/track_selection.py",
+      "baseline_sha256": "0d93bc4733af16bbe63382e20746d606903ab708f80715a402e68ca15dc18a03",
+      "current_sha256": "0d93bc4733af16bbe63382e20746d606903ab708f80715a402e68ca15dc18a03",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/track_selection_test.py",
+      "baseline_sha256": "84cb5c0a73b33e8cd894a57ccce4eb485bc92889d66f87d0b32d6529592339f6",
+      "current_sha256": "84cb5c0a73b33e8cd894a57ccce4eb485bc92889d66f87d0b32d6529592339f6",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/ui/player.mjs",
+      "baseline_sha256": "88df59fcd38f5e26efda04e8244d74fc20eccec8670482b6ec8ae60fd3d60530",
+      "current_sha256": "88df59fcd38f5e26efda04e8244d74fc20eccec8670482b6ec8ae60fd3d60530",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/ui/track-select-model.mjs",
+      "baseline_sha256": "38c9dba31719ce020ea6bbe81b66077980be7ac92c06add3ae2933b43419d969",
+      "current_sha256": "38c9dba31719ce020ea6bbe81b66077980be7ac92c06add3ae2933b43419d969",
+      "matches": true
+    },
+    {
+      "path": "player-p1/tests/track-select-model.test.mjs",
+      "baseline_sha256": "a313b38e387cda78fb381f952456080b1c06cbf649ea41d2b010438a447ed925",
+      "current_sha256": "a313b38e387cda78fb381f952456080b1c06cbf649ea41d2b010438a447ed925",
+      "matches": true
+    },
+    {
+      "path": "player-p1/probes/track-recovery-acceptance.mjs",
+      "baseline_sha256": "281fa9eebeeee66875b5fd36f583278b09897bd95f5aec00c2e389addba931d4",
+      "current_sha256": "281fa9eebeeee66875b5fd36f583278b09897bd95f5aec00c2e389addba931d4",
+      "matches": true
+    },
+    {
+      "path": "player-p1/PLAN.md",
+      "baseline_sha256": "ed8f02c4cd617c737042204215d7321d736c460828dbe051f827e457560f09e6",
+      "current_sha256": "91c1ba186ecccf68af11006143d699f5a6eb0f9fd33d9c8d7340f32eabc8a7b8",
+      "matches": false
+    },
+    {
+      "path": "player-p1/README.md",
+      "baseline_sha256": "a5702f099e76742561b4b408b68d497013c650d3c72eba999b65d7d38c8c0d14",
+      "current_sha256": "ca8c532a460fcf64adf4fd707012ffd6706efbc4b023a8e70f5bdc99dc817d24",
+      "matches": false
+    },
+    {
+      "path": "player-p1/reports/26-track-selection-implementation-20261031.md",
+      "baseline_sha256": "ad9b224801e6c649d6cdf4556af9bde3e8860316b22e384939a0dcaec0167fcf",
+      "current_sha256": "ad9b224801e6c649d6cdf4556af9bde3e8860316b22e384939a0dcaec0167fcf",
+      "matches": true
+    },
+    {
+      "path": "player-p1/reports/27-real-tracks-and-engine-recovery-20261031.md",
+      "baseline_sha256": "0bededab1f3d2c4951c385da37002665bf8cb64fa5b5164f4997d83cc861c5cc",
+      "current_sha256": "0bededab1f3d2c4951c385da37002665bf8cb64fa5b5164f4997d83cc861c5cc",
+      "matches": true
+    },
+    {
+      "path": ".rc-runtime/capture-p1-window.ps1",
+      "baseline_sha256": "6d702911acd1766832ac81e65dbea97a3ced93c05fbb747960aa1fc1e0254898",
+      "current_sha256": "6d702911acd1766832ac81e65dbea97a3ced93c05fbb747960aa1fc1e0254898",
+      "matches": true
+    }
+  ],
+  "files": [
+    {
+      "path": "player-p1/PLAN.md",
+      "sha256": "91c1ba186ecccf68af11006143d699f5a6eb0f9fd33d9c8d7340f32eabc8a7b8"
+    },
+    {
+      "path": "player-p1/README.md",
+      "sha256": "ca8c532a460fcf64adf4fd707012ffd6706efbc4b023a8e70f5bdc99dc817d24"
+    },
+    {
+      "path": "player-p1/reports/28-visual-closeout-20261031.md",
+      "sha256": "6d85baedec9d66818c1cdf9d3c6fd2e9ac8053e683b95a0783f59f7bb68d33fa"
+    },
+    {
+      "path": ".rc-runtime/p1-visual-preflight-20261031.ps1",
+      "sha256": "66f81eb85e4ae2c1fa3b96ad92f7d5821bc3cb3c8a03ba22315d60699f4b8179"
+    },
+    {
+      "path": ".rc-runtime/p1-visual-preflight-20261031-r2.ps1",
+      "sha256": "c3de9f567e16eaae7752240273614bbc3d266b4f6123ec925cc07ac8d441c28c"
+    },
+    {
+      "path": ".rc-runtime/p1-visual-closeout-tail-20261031.mjs",
+      "sha256": "2e450b380e8f9722d73794da023d93054d04b0e1b79026bcc866915ff0063afe"
+    },
+    {
+      "path": ".rc-runtime/p1-visual-closeout-20261031.mjs",
+      "sha256": "61ad1ac7b1f32bfb6a10ef885329171488e2afc8cd9b18eb6b94b50c31dff12d"
+    },
+    {
+      "path": ".rc-runtime/p1-visual-closeout-20261031-r2.mjs",
+      "sha256": "fcde76c6474acc00816129e63f0cd2d6db47ca1e39fff730ad917ca20942a3c9"
+    },
+    {
+      "path": ".rc-runtime/capture-p1-window.ps1",
+      "sha256": "6d702911acd1766832ac81e65dbea97a3ced93c05fbb747960aa1fc1e0254898"
+    }
+  ],
+  "scope": {
+    "subtitle_image_comparison": "BLOCKED / NOT VERIFIED",
+    "visible_recovered_video": "BLOCKED / NOT VERIFIED",
+    "controlled_fault_this_run": "NOT EXECUTED",
+    "media_open_this_run": "NOT EXECUTED",
+    "spontaneous_crash": "NOT VERIFIED",
+    "audio": "BLOCKED / NOT VERIFIED (frozen)",
+    "p3": "NOT AUTHORIZED",
+    "distribution": "NOT CLEARED"
+  },
+  "protection": {
+    "old_artifacts_preserved": true,
+    "no_name_based_process_kill": true,
+    "staged_paths": [
+      ".gitignore",
+      "docs/adr/ADR-0035-lumora-cloud-boundaries.md"
+    ],
+    "ignored": [
+      ".git/info/exclude:2 /* (P0/P1)",
+      ".gitignore:23 /.rc-runtime/"
+    ]
+  }
+}

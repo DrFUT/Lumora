@@ -1,0 +1,57 @@
+{
+  "product": "Lumora",
+  "version": "1.1.0",
+  "playerVersion": "0.0.7",
+  "status": "PRIVATE_ARCHIVE_ONLY_DEFERRED_LICENSE_REVIEW",
+  "technicalBuild": {
+    "status": "PASS",
+    "installer": "Lumora_1.1.0-final_x64-setup.exe",
+    "bytes": 50970308,
+    "sha256": "781941b238edbfad75f3204b0f09ddeeab36c557181d8fc078ba363a6d84d9ed",
+    "target": "D:\\MyCinema\\.cargo-target-final-formal"
+  },
+  "packageVerification": {
+    "status": "PASS",
+    "installedFiles": 835,
+    "playerManifestEntries": 75,
+    "playerManifestMismatches": 0,
+    "appVersion": "1.1.0",
+    "libmpvSha256": "f5ef7ada412747930a7afaee976c7dfc3a32e741e654dd10cdd1b082446abf1e",
+    "legacyEngineDlls": 0
+  },
+  "tests": {
+    "staging": "PASS",
+    "node": 26,
+    "rust": 41,
+    "playerGuiIdle": "PASS_COMPONENT_ONLY",
+    "mainGui": "BLOCKED",
+    "cleanWindowsNoVulkan": "NOT_VERIFIED"
+  },
+  "license": {
+    "controlledEngineMaterials": "PREPARED",
+    "sourceZipBytes": 281701278,
+    "sourceZipSha256": "60c9eea4960d5d15ee1df21378b8c59c7cf5e7db00b50b78f0ed1034904e5310",
+    "rightsOwnerDecision": "DEFERRED",
+    "completeCorrespondingSource": "PREPARED_FOR_REVIEW",
+    "legalClearance": "NOT_GRANTED"
+  },
+  "remote": {
+    "repository": "DrFUT/Lumora",
+    "tag": "v1.1.0",
+    "release": "NOT_CREATED_PRIVATE_BACKUP_ONLY",
+    "releaseView": "NOT_FOUND",
+    "remoteVerification": "PENDING_PRIVATE_BACKUP"
+  },
+  "cleanup": {
+    "remoteVerified": false,
+    "deletedBytes": 0,
+    "inventory": "LOCAL_CLEANUP_INVENTORY.json",
+    "retain": "1.0.6, rc.2, 1.0.13 pending purpose review"
+  },
+  "installationLifecycle": {
+    "isolatedInstall": "PASS_EXIT_0",
+    "isolatedUninstall": "PASS_EXIT_0",
+    "appRemoved": true,
+    "userDataTouched": false
+  }
+}

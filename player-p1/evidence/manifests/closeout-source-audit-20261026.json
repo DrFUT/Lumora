@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "at_utc": "2026-10-26T05:11:34.033441+00:00",
+  "scope": "Read-only source audit for closeout, not runtime acceptance",
+  "sources": [
+    {
+      "path": "host/tauri-window/ui/index.html",
+      "sha256": "2fa8f995c88fce45c44705dabb5e6241444d79a5331fcc5498ff9890232f0880",
+      "bytes": 2691
+    },
+    {
+      "path": "host/tauri-window/src/main.rs",
+      "sha256": "ef89b2add40ac8c9fa4320f34a0a730a6a7e139c282be1768e140c0721cbb066",
+      "bytes": 10129
+    },
+    {
+      "path": "host/tauri-window/bridge-host.mjs",
+      "sha256": "c42cca493cddd79943eaddaca6996f9609c4e080d59a9c3727ca351e853d079d",
+      "bytes": 3343
+    },
+    {
+      "path": "core/player-core.mjs",
+      "sha256": "f7b2a14d5579011d5121c7e0f374b0656e350497a0134c2d4c7dd45a7d45c886",
+      "bytes": 4891
+    },
+    {
+      "path": "integration/event-receipt-store.mjs",
+      "sha256": "4c9954f483d3d595612a29379e4060e9c5593e03b3bafd0577142a6b2b4730ae",
+      "bytes": 4080
+    }
+  ],
+  "ui": {
+    "complete_control_panel": false,
+    "interactive_transport_buttons": false,
+    "automated_ipc": [
+      "window_handle",
+      "p1_open_playback",
+      "p1_query_evidence",
+      "p1_frontend_result"
+    ],
+    "native_scripted_controls": true,
+    "live_frontend_event_subscription": false,
+    "production_control_route": "NOT IMPLEMENTED in this harness: bridge engine has open/dispose no-op and no control method"
+  },
+  "errors": {
+    "http_401_404": "ENGINE_PLAYBACK_FAILED; retryable=false",
+    "helper_pipe_closed": "ENGINE_DISCONNECTED; retryable=true",
+    "automatic_reconnect": false,
+    "supported_verified_recovery": "Explicit reopen in a new process/session from start; isolated SQLite reused",
+    "progress_persistence": false
+  },
+  "distribution": "NOT CLEARED"
+}

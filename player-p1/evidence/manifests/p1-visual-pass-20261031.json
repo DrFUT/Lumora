@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "recorded_at_utc": "2026-10-31T14:49:39.601Z",
+  "branch": "feature/lumora-tv-mode",
+  "head": "7a0e0f58527986e3c9146bf8561b8032e3ede738",
+  "p1_status": "PARTIAL",
+  "report": "reports/30-visual-acceptance-pass-20261031.md",
+  "binary": {
+    "path": "D:\\MyCinema\\player-p1\\out\\recovery-reviewed-20261031\\debug\\lumora-player-p1-tauri.exe",
+    "sha256": "0dc39e91f98ecbf5e53d2133a1a93ad48cd1a8ddc6dd358fd441a3d8f4f25c3d",
+    "rebuilt": false
+  },
+  "verdicts": {
+    "subtitle_visual_comparison": "PASS",
+    "recovered_video_visible": "PASS",
+    "controlled_disconnect_and_explicit_reopen": "PASS",
+    "spontaneous_crash": "NOT VERIFIED",
+    "audio": "BLOCKED / NOT VERIFIED (frozen)",
+    "p3": "NOT AUTHORIZED",
+    "distribution": "NOT CLEARED"
+  },
+  "evidence_categories": {
+    "code_tests": "Report27 historical PASS, NOT RERUN",
+    "gui_track_state": "Historical PASS; current UI/sid snapshots matched four captured images",
+    "controlled_fault_injection": "Executed once this run; verified owned helper termination, error/empty snapshot, explicit new session",
+    "real_visual": "All four identity-gated foreground images actually inspected; two requested verdicts PASS",
+    "native_trusted_input": "NOT VERIFIED"
+  },
+  "run": {
+    "folder": "evidence/local/final-visual-confirmed-cue-hdr-Klru8w",
+    "run_id": "2735d2bd-066e-4ce1-a33c-c56db2b76ff3",
+    "driver_exit_code": 0,
+    "host_exit_code": 0,
+    "raw_result_status": "PARTIAL",
+    "original_result_preserved": true,
+    "visual_review": "visual-review.json",
+    "acceptance_verdict": "acceptance-verdict.json",
+    "images": [
+      {
+        "label": "subtitle-sid-1",
+        "file": "subtitle-sid-1.png",
+        "sha256": "9448d9a8fcdb24847f29a293ea07fc99b60642128b5d259d1ce520bfa747c24f",
+        "position_sec": 602.708,
+        "subtitle_id": 1,
+        "ui": "1",
+        "engine_sid": "1",
+        "pid": 48024,
+        "hwnd": 3280324,
+        "helper_pid": 48868,
+        "native_video_hwnd": 10685372,
+        "session_id": "312c4238-d503-4345-91bc-8ca5e475d94a",
+        "observation": "English subtitle Don't worry. visibly present on movie scene with reporter"
+      },
+      {
+        "label": "subtitle-sid-2",
+        "file": "subtitle-sid-2.png",
+        "sha256": "e192818d6ff921b99813f9346cf6c87ce75c7b8a9d7eb5ccc9ab659c9901ed95",
+        "position_sec": 602.708,
+        "subtitle_id": 2,
+        "ui": "2",
+        "engine_sid": "2",
+        "pid": 48024,
+        "hwnd": 3280324,
+        "helper_pid": 48868,
+        "native_video_hwnd": 10685372,
+        "session_id": "312c4238-d503-4345-91bc-8ca5e475d94a",
+        "observation": "Chinese subtitle lines visibly present on same reporter scene; English absent"
+      },
+      {
+        "label": "subtitles-disabled",
+        "file": "subtitles-disabled.png",
+        "sha256": "dc5ecf29df51502c5c8a9f91b76342f98271a4e3f0403708ab966843c2970d69",
+        "position_sec": 602.708,
+        "subtitle_id": null,
+        "ui": "",
+        "engine_sid": "no",
+        "pid": 48024,
+        "hwnd": 3280324,
+        "helper_pid": 48868,
+        "native_video_hwnd": 10685372,
+        "session_id": "312c4238-d503-4345-91bc-8ca5e475d94a",
+        "observation": "Same reporter scene; subtitle text absent"
+      },
+      {
+        "label": "recovered-sid-2",
+        "file": "recovered-sid-2.png",
+        "sha256": "1455e0398f918d3e5dfbcd130c7023770a26f4d9d44355f134b291274c209007",
+        "position_sec": 602.708,
+        "subtitle_id": 2,
+        "ui": "2",
+        "engine_sid": "2",
+        "pid": 48024,
+        "hwnd": 3280324,
+        "helper_pid": 43436,
+        "native_video_hwnd": 5180578,
+        "session_id": "909b4dee-345b-4857-8ea2-1d254c4794b8",
+        "observation": "Real reporter movie scene and Chinese subtitles visibly reappear after explicit reopen with new helper"
+      }
+    ],
+    "files": [
+      {
+        "file": "acceptance-verdict.json",
+        "sha256": "123db22c6ead88467c8c4e0a0353b2432673f3fbd8034803c4078097c6812d15"
+      },
+      {
+        "file": "baseline-reference.json",
+        "sha256": "4a9cbef50a75ee4d8550e420a8ba26c5e44e6dc9dd6b15e5ca7eca9e765b574e"
+      },
+      {
+        "file": "before-fault-window.json",
+        "sha256": "97cb5769fcb2dbbc785d64aef63144f704918529fb8f5d3ffb06c17923a4ea31"
+      },
+      {
+        "file": "bridge-result-312c4238-d503-4345-91bc-8ca5e475d94a.json",
+        "sha256": "402cf3d2d49e279ee4ede23cbb580ed2bc163743e8624a4d765c852f8a0ea9de"
+      },
+      {
+        "file": "bridge-result-909b4dee-345b-4857-8ea2-1d254c4794b8.json",
+        "sha256": "56d98b7f7508ff484488506dc3a9ade62a9e4790d1acc329922b827077efce9f"
+      },
+      {
+        "file": "bridge-result.json",
+        "sha256": "56d98b7f7508ff484488506dc3a9ade62a9e4790d1acc329922b827077efce9f"
+      },
+      {
+        "file": "cleanup-verification.json",
+        "sha256": "580661a8464555794db7b64275e12c749b0a73e2dea9554444ed81a49c662135"
+      },
+      {
+        "file": "database-before.json",
+        "sha256": "aa107910e095dceac61be9c6558511f315ff42cfb8bc11dc52f1382aa3aa7f33"
+      },
+      {
+        "file": "driver-execution.json",
+        "sha256": "d0df78635918d50f0a02683d1b4f2edc1873c0b9b2ce204f38472654e1ee0e5a"
+      },
+      {
+        "file": "engine-result-43436.json",
+        "sha256": "e6613384e36c04764963bc2fa4f0365d70e110baa41231c708ff933d0780a9ae"
+      },
+      {
+        "file": "engine-result.json",
+        "sha256": "e6613384e36c04764963bc2fa4f0365d70e110baa41231c708ff933d0780a9ae"
+      },
+      {
+        "file": "events.db",
+        "sha256": "420639f5b3550f1d37e4afe02b31b30b110fb6228afc4a39b404561839961db8"
+      },
+      {
+        "file": "events.ndjson",
+        "sha256": "fdcf2ec484d36b6fb317e6aa87537b81aefdac449063c6d648fead7c93a5c7e7"
+      },
+      {
+        "file": "frontend-result.json",
+        "sha256": "318ae8cf84317d2e0a35370ac0635ce4d779ecaf853bf585cd49cec2324dee1a"
+      },
+      {
+        "file": "initial-helper-identity.json",
+        "sha256": "afab3b8af5f8854c488403879d5238114ade5016e2caf6f118354c82ced96219"
+      },
+      {
+        "file": "injected-helper-identity.json",
+        "sha256": "ef15cd726f89fc9ebe3c920164643ce07d6f9aaa308510c5f40def440d2d4129"
+      },
+      {
+        "file": "launch.json",
+        "sha256": "a3582116cd046cf656d6c4c939fae57a5e3f9726788beadfa19f03285248ee5e"
+      },
+      {
+        "file": "open-result.json",
+        "sha256": "a9a201d6346a0f838d1bc021dd00e5236ee914958ce83bd2a67267a832c2be91"
+      },
+      {
+        "file": "preflight-window.json",
+        "sha256": "77639e47a079c886a0ded2a14965d1d759f3135220854bfb01193e6565d35b2e"
+      },
+      {
+        "file": "recovered-sid-2-after-window.json",
+        "sha256": "6a0ed923e912cdb7538c6e49b89a2f20bf9b6b52be714195118b7de9d98fef08"
+      },
+      {
+        "file": "recovered-sid-2-capture.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "recovered-sid-2-evidence.json",
+        "sha256": "b81f4a6f362a08dd03b760405745be3a3eb9631fb7827eccf62d582967fd415b"
+      },
+      {
+        "file": "recovered-sid-2-window.json",
+        "sha256": "3282dfcca2671721d8202498a468a310153120a63335123d423f4c7139373775"
+      },
+      {
+        "file": "recovered-sid-2.png",
+        "sha256": "1455e0398f918d3e5dfbcd130c7023770a26f4d9d44355f134b291274c209007"
+      },
+      {
+        "file": "request.json",
+        "sha256": "14987627ac4c571c39cca41f2aa38ffc6f43d78c21ac45d7add9c6088d054edc"
+      },
+      {
+        "file": "result.json",
+        "sha256": "8357afb1111ce153a0eaaaad664c79d7ed30b4624602336c69802303f0cda346"
+      },
+      {
+        "file": "seed.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "seed.stdout.log",
+        "sha256": "0f36f640041a698a3f92b82527f9091423ba8025bf4e3180385b0e45f193ffb8"
+      },
+      {
+        "file": "setup.log",
+        "sha256": "1e4f76f006fa20877717726ba7125f7e554a77ed4c9f084d5626e77f3ddcb18e"
+      },
+      {
+        "file": "source-hashes.json",
+        "sha256": "5dd0501c38a68e65c7c8cb0b7d7623fb9411158d8c85245c1db70c018279427b"
+      },
+      {
+        "file": "subtitle-sid-1-after-window.json",
+        "sha256": "7661d8f5bdd7af2cfb65f3eb77ca6d7a3c3472c4b9c3c11edad7b74ca111af32"
+      },
+      {
+        "file": "subtitle-sid-1-capture.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "subtitle-sid-1-evidence.json",
+        "sha256": "7cf3ab317f24848c6f39db90e04747bc164fc853aba4bd4c27f50774a17bd9da"
+      },
+      {
+        "file": "subtitle-sid-1-window.json",
+        "sha256": "cd2c30d4694c93588c69fe06da27ab6ae30bfe74caaa19ade512b2d240cac431"
+      },
+      {
+        "file": "subtitle-sid-1.png",
+        "sha256": "9448d9a8fcdb24847f29a293ea07fc99b60642128b5d259d1ce520bfa747c24f"
+      },
+      {
+        "file": "subtitle-sid-2-after-window.json",
+        "sha256": "399214790b838446dcf3fec9fff17ff0d9f3cf6dcd0bf483259eca96cedf0c20"
+      },
+      {
+        "file": "subtitle-sid-2-capture.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "subtitle-sid-2-evidence.json",
+        "sha256": "de30543451fade7c770fa035b18eca0f2f63c6d832dcd93c2448fbda350807c3"
+      },
+      {
+        "file": "subtitle-sid-2-window.json",
+        "sha256": "5f19f518b5b47324c571ea8612e98523e29c089b2f47dba8fb3a97c8b1db6784"
+      },
+      {
+        "file": "subtitle-sid-2.png",
+        "sha256": "e192818d6ff921b99813f9346cf6c87ce75c7b8a9d7eb5ccc9ab659c9901ed95"
+      },
+      {
+        "file": "subtitles-disabled-after-window.json",
+        "sha256": "43e0cf65e5ccbb448f9aa54e271484cdb0fd013cd930ecae08866b7bbe3575f3"
+      },
+      {
+        "file": "subtitles-disabled-capture.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "subtitles-disabled-evidence.json",
+        "sha256": "538c02d6e495c50a25330fd0843e8793f2da8a5fb679a6a4d77b651901162a05"
+      },
+      {
+        "file": "subtitles-disabled-window.json",
+        "sha256": "73cd13689a2b62806724d75604d46f11f0717b4500838cde76123f21ad217a87"
+      },
+      {
+        "file": "subtitles-disabled.png",
+        "sha256": "dc5ecf29df51502c5c8a9f91b76342f98271a4e3f0403708ab966843c2970d69"
+      },
+      {
+        "file": "visual-review.json",
+        "sha256": "efe8c38f8b7166aee9bead9b92e0ed2d217daf02b07e588b0af974f190b1988e"
+      }
+    ]
+  },
+  "source_baseline_comparison": [
+    {
+      "path": "player-p0/contracts/protocol.mjs",
+      "baseline_sha256": "b3b683c811ed4de467a2ce7a89ccb4e787cbeb2095d2814875fde22f97c312b9",
+      "current_sha256": "b3b683c811ed4de467a2ce7a89ccb4e787cbeb2095d2814875fde22f97c312b9",
+      "matches": true
+    },
+    {
+      "path": "player-p0/contracts/protocol.ts",
+      "baseline_sha256": "50bfd3d7841e8c35714de28d58530118ca8441f4d116757d3bfefdc78c4321b0",
+      "current_sha256": "50bfd3d7841e8c35714de28d58530118ca8441f4d116757d3bfefdc78c4321b0",
+      "matches": true
+    },
+    {
+      "path": "player-p0/contracts/protocol.test.mjs",
+      "baseline_sha256": "3baf93490abceecbf2e528c141af87970bc1cb74471435796c4e92bd084325ae",
+      "current_sha256": "3baf93490abceecbf2e528c141af87970bc1cb74471435796c4e92bd084325ae",
+      "matches": true
+    },
+    {
+      "path": "player-p1/core/player-core.mjs",
+      "baseline_sha256": "419a37346a713d02a1b1a0c701486fa837da562b84e828da6a6e3cfd1ce8fef8",
+      "current_sha256": "419a37346a713d02a1b1a0c701486fa837da562b84e828da6a6e3cfd1ce8fef8",
+      "matches": true
+    },
+    {
+      "path": "player-p1/tests/core.test.mjs",
+      "baseline_sha256": "e2398e2081cfc0dbfafa6d234e73f6e31cb49d30150b301a58bd30572c4a104c",
+      "current_sha256": "e2398e2081cfc0dbfafa6d234e73f6e31cb49d30150b301a58bd30572c4a104c",
+      "matches": true
+    },
+    {
+      "path": "player-p1/tests/history.integration.test.mjs",
+      "baseline_sha256": "a684be5cd8f0132f4494555bcb07cbe52424a1b7b8cf1c8fe92b8328a51cd1fb",
+      "current_sha256": "a684be5cd8f0132f4494555bcb07cbe52424a1b7b8cf1c8fe92b8328a51cd1fb",
+      "matches": true
+    },
+    {
+      "path": "player-p1/integration/lumora-history-port.mjs",
+      "baseline_sha256": "c251ecfa488dcf8486e47b0ca1d010edc20e2d2d10f38c39985a64eff2401f11",
+      "current_sha256": "c251ecfa488dcf8486e47b0ca1d010edc20e2d2d10f38c39985a64eff2401f11",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/src/interactive.rs",
+      "baseline_sha256": "f585a83340ea0a52c6d998f14ef65aa46b1807a698a66e9636f8cef3b9ad4ce8",
+      "current_sha256": "f585a83340ea0a52c6d998f14ef65aa46b1807a698a66e9636f8cef3b9ad4ce8",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/interactive-engine.py",
+      "baseline_sha256": "ec2c0a737202d25e883d5c79ee50a802f3be7894c175c801316714978029ada8",
+      "current_sha256": "ec2c0a737202d25e883d5c79ee50a802f3be7894c175c801316714978029ada8",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/interactive-bridge.mjs",
+      "baseline_sha256": "5a181a7fb6603524c58a9c0cd597637139b6d83dcdad7b699faa4ef32a99ef8b",
+      "current_sha256": "5a181a7fb6603524c58a9c0cd597637139b6d83dcdad7b699faa4ef32a99ef8b",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/track_selection.py",
+      "baseline_sha256": "0d93bc4733af16bbe63382e20746d606903ab708f80715a402e68ca15dc18a03",
+      "current_sha256": "0d93bc4733af16bbe63382e20746d606903ab708f80715a402e68ca15dc18a03",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/track_selection_test.py",
+      "baseline_sha256": "84cb5c0a73b33e8cd894a57ccce4eb485bc92889d66f87d0b32d6529592339f6",
+      "current_sha256": "84cb5c0a73b33e8cd894a57ccce4eb485bc92889d66f87d0b32d6529592339f6",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/ui/player.mjs",
+      "baseline_sha256": "88df59fcd38f5e26efda04e8244d74fc20eccec8670482b6ec8ae60fd3d60530",
+      "current_sha256": "88df59fcd38f5e26efda04e8244d74fc20eccec8670482b6ec8ae60fd3d60530",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/ui/track-select-model.mjs",
+      "baseline_sha256": "38c9dba31719ce020ea6bbe81b66077980be7ac92c06add3ae2933b43419d969",
+      "current_sha256": "38c9dba31719ce020ea6bbe81b66077980be7ac92c06add3ae2933b43419d969",
+      "matches": true
+    },
+    {
+      "path": "player-p1/tests/track-select-model.test.mjs",
+      "baseline_sha256": "a313b38e387cda78fb381f952456080b1c06cbf649ea41d2b010438a447ed925",
+      "current_sha256": "a313b38e387cda78fb381f952456080b1c06cbf649ea41d2b010438a447ed925",
+      "matches": true
+    },
+    {
+      "path": "player-p1/probes/track-recovery-acceptance.mjs",
+      "baseline_sha256": "281fa9eebeeee66875b5fd36f583278b09897bd95f5aec00c2e389addba931d4",
+      "current_sha256": "281fa9eebeeee66875b5fd36f583278b09897bd95f5aec00c2e389addba931d4",
+      "matches": true
+    },
+    {
+      "path": "player-p1/PLAN.md",
+      "baseline_sha256": "ed8f02c4cd617c737042204215d7321d736c460828dbe051f827e457560f09e6",
+      "current_sha256": "8c29d8702b513d9dcc9d61c33386132fd4a838fde41ad2e57777b2d8c8af6988",
+      "matches": false
+    },
+    {
+      "path": "player-p1/README.md",
+      "baseline_sha256": "a5702f099e76742561b4b408b68d497013c650d3c72eba999b65d7d38c8c0d14",
+      "current_sha256": "bc28f54f71eae63110dd15e0bd8858e5884d2433a6c102b2c9ff8c2004cc9e09",
+      "matches": false
+    },
+    {
+      "path": "player-p1/reports/26-track-selection-implementation-20261031.md",
+      "baseline_sha256": "ad9b224801e6c649d6cdf4556af9bde3e8860316b22e384939a0dcaec0167fcf",
+      "current_sha256": "ad9b224801e6c649d6cdf4556af9bde3e8860316b22e384939a0dcaec0167fcf",
+      "matches": true
+    },
+    {
+      "path": "player-p1/reports/27-real-tracks-and-engine-recovery-20261031.md",
+      "baseline_sha256": "0bededab1f3d2c4951c385da37002665bf8cb64fa5b5164f4997d83cc861c5cc",
+      "current_sha256": "0bededab1f3d2c4951c385da37002665bf8cb64fa5b5164f4997d83cc861c5cc",
+      "matches": true
+    },
+    {
+      "path": ".rc-runtime/capture-p1-window.ps1",
+      "baseline_sha256": "6d702911acd1766832ac81e65dbea97a3ced93c05fbb747960aa1fc1e0254898",
+      "current_sha256": "6d702911acd1766832ac81e65dbea97a3ced93c05fbb747960aa1fc1e0254898",
+      "matches": true
+    }
+  ],
+  "historical_manifests": [
+    {
+      "path": "evidence/manifests/p1-track-recovery-20261031.json",
+      "sha256": "3b0f471655064d4ebdedd46084935bd6a328a23677ce7e3dac9b915e3a425d52",
+      "preserved": true
+    },
+    {
+      "path": "evidence/manifests/p1-final-visual-20261031.json",
+      "sha256": "4173458adb49de21f5e23181b9e0611dc9e724f90fbc970ce7a022f6d5bdcf00",
+      "preserved": true
+    }
+  ],
+  "historical_document_hash_note": "Earlier PLAN/README hashes are historical snapshots; current document hashes below",
+  "files": [
+    {
+      "path": "player-p1/PLAN.md",
+      "sha256": "8c29d8702b513d9dcc9d61c33386132fd4a838fde41ad2e57777b2d8c8af6988"
+    },
+    {
+      "path": "player-p1/README.md",
+      "sha256": "bc28f54f71eae63110dd15e0bd8858e5884d2433a6c102b2c9ff8c2004cc9e09"
+    },
+    {
+      "path": "player-p1/reports/30-visual-acceptance-pass-20261031.md",
+      "sha256": "03f4dbeda2adbc9a2138895023d6a836e079c955e4e0980f90706fb7162c4a86"
+    },
+    {
+      "path": ".rc-runtime/p1-final-visual-20261031-r2.mjs",
+      "sha256": "062fddbc8355474f0fcc5a38a33e48fc4fe155c208ae486edb5098fb670b3e49"
+    },
+    {
+      "path": ".rc-runtime/p1-visual-preflight-20261031-r2.ps1",
+      "sha256": "c3de9f567e16eaae7752240273614bbc3d266b4f6123ec925cc07ac8d441c28c"
+    },
+    {
+      "path": ".rc-runtime/capture-p1-window.ps1",
+      "sha256": "6d702911acd1766832ac81e65dbea97a3ced93c05fbb747960aa1fc1e0254898"
+    }
+  ],
+  "protection": {
+    "git_status_unchanged_in_run": true,
+    "staged_paths": [
+      ".gitignore",
+      "docs/adr/ADR-0035-lumora-cloud-boundaries.md"
+    ],
+    "no_name_based_kill": true,
+    "remaining_processes": 0,
+    "old_artifacts_preserved": true,
+    "ignored": [
+      "P0/P1: .git/info/exclude:2 /*",
+      ".rc-runtime: .gitignore:23 /.rc-runtime/"
+    ]
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "at_utc": "2026-10-28T06:16:59.367Z",
+  "p1_status": "PARTIAL",
+  "p3": "NOT AUTHORIZED / NOT STARTED",
+  "distribution": "NOT CLEARED",
+  "run": "evidence/local/interactive-native-soak-20261028T054359-794332",
+  "statuses": {
+    "visible_1hz_1800s": "PASS (限定范围)",
+    "representative_frames": "PASS",
+    "engine_position_and_planned_release": "PASS (限定范围)",
+    "production_ipc_exact_history": "BLOCKED",
+    "old_232s_exit_initiator": "NOT VERIFIED",
+    "hdr_audio_full_tracks_longer_soak": "NOT VERIFIED"
+  },
+  "measured": {
+    "failures": [],
+    "max_gap_sec": 1.0184744000000023,
+    "sample_count": 1811,
+    "topmost_restore_attempted": true,
+    "status": "PASS",
+    "scope": "1Hz sampled visibility and image evidence; contact-sheet visual review still required; not per-frame or HDR",
+    "elapsed_sec": 1811.0044263999998,
+    "topmost_test_condition": true
+  },
+  "native": {
+    "status": "PASS",
+    "elapsed_sec": 1810.3467287,
+    "sample_count": 175,
+    "failures": [],
+    "released": true,
+    "cdp_observation": "startup_only",
+    "event_observation": "native_file_tail",
+    "window_observation": "Win32"
+  },
+  "host": {
+    "status": "PASS",
+    "pid": 37680,
+    "exit_code": 0,
+    "exit_code_hex": "0x0",
+    "driver_exit_code": 0,
+    "timed_out": false,
+    "replay": {
+      "status": "PASS",
+      "event_count": 5810,
+      "duplicates": 11620,
+      "receipt_count": 5810,
+      "history": [
+        {
+          "work_id": 101,
+          "media_file_id": 202,
+          "played_at": 1793166240
+        }
+      ]
+    },
+    "owned_processes": [
+      {
+        "pid": 31508,
+        "exited": true,
+        "open_error": 87
+      },
+      {
+        "pid": 37680,
+        "exited": true,
+        "wait": 0
+      },
+      {
+        "pid": 59032,
+        "exited": true,
+        "open_error": 87
+      }
+    ],
+    "resource_release_status": "PASS",
+    "db_audit_status": "PASS"
+  },
+  "limits": [
+    "1Hz sampling is not per-frame rendering proof",
+    "representative frames do not prove HDR output or audio perception",
+    "production IPC mapping remains blocked and no production database was written",
+    "historical failures remain in prior evidence directories"
+  ],
+  "files": [
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/host-result.json",
+      "category": "final-visible-soak-run",
+      "bytes": 731,
+      "sha256": "fa2fed4f3ba41fa297586875abee1b0c6741e1be1898c8fa9fcd5db68f6c2fb1"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/native-soak-result.json",
+      "category": "final-visible-soak-run",
+      "bytes": 227,
+      "sha256": "5195950605e03289f9e0a745f9f77e41fd36db6a37b4933e8a9c3f8f676141b2"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/native-soak-live.json",
+      "category": "final-visible-soak-run",
+      "bytes": 169,
+      "sha256": "88c441bb12614bc1750c213419f2dd56b0827a8fe213684f62018a044c7edbe7"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/native-soak-samples.ndjson",
+      "category": "final-visible-soak-run",
+      "bytes": 272112,
+      "sha256": "2c04d529e2e64eb118f76f7dab4ac82e00c85e49c976b065ea605c48a9c9ee9e"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/observer-cleanup.json",
+      "category": "final-visible-soak-run",
+      "bytes": 125,
+      "sha256": "5dea75dfc8a5292ecedafcebd8e4a86890866def3e5e8bb52edab8bfd8b1d731"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-result.json",
+      "category": "final-visible-soak-run",
+      "bytes": 385,
+      "sha256": "89482db22a97eaf4f88b738229e56a0d4bee8b010021bec15c57f8f524171098"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-ready.json",
+      "category": "final-visible-soak-run",
+      "bytes": 204,
+      "sha256": "6e523f80e6e07957909a8a5cd6490ebf475694ddc2ebf2324806d1e3269827bf"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-preflight.json",
+      "category": "final-visible-soak-run",
+      "bytes": 521,
+      "sha256": "819060ac9bc55713d87dd23ffc085dc9a00bc366d2ee8dd00b565e483579d522"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-calibration.json",
+      "category": "final-visible-soak-run",
+      "bytes": 897,
+      "sha256": "a80a342918fbbc00746d75300cc89e0c00f8e4718606f3067663f72fb5d70d10"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-samples.ndjson",
+      "category": "final-visible-soak-run",
+      "bytes": 945926,
+      "sha256": "46ccfcc88f0d3ba6d0b1b2879f673ed1ec0eeae265d27710f0eac732d9b201af"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-stop.json",
+      "category": "final-visible-soak-run",
+      "bytes": 67,
+      "sha256": "39ceaf3dae968970f1588a89efe878f651982f2922d89dd6db89c252df84a224"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/setup.log",
+      "category": "final-visible-soak-run",
+      "bytes": 1433,
+      "sha256": "daef4a54243ed4e2651d000396c66dccf918e704f59c35df60af0c6dc3d8b9a9"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/launch.json",
+      "category": "final-visible-soak-run",
+      "bytes": 1222,
+      "sha256": "f5033dd3bbb417a1c8677f705f52680062216c2a3093c820044b94e649ea0f87"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/open-result.json",
+      "category": "final-visible-soak-run",
+      "bytes": 207,
+      "sha256": "005a9cb73faa2ccd1b38362cababd34c3119128f52653766a74ed269a9f1efdb"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/database-audit.json",
+      "category": "final-visible-soak-run",
+      "bytes": 124096,
+      "sha256": "84fd67adbbf518c68cd5d3cf1f8d18f89f46ef6cca5e6dacac11b4276c764cd3"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/bridge-result.json",
+      "category": "final-visible-soak-run",
+      "bytes": 38237,
+      "sha256": "3d119bf355b4a99c4daf3ebf3ef7686f8e26cc6f884b1cde37324540391ad960"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/engine-result.json",
+      "category": "final-visible-soak-run",
+      "bytes": 1102383,
+      "sha256": "c2ccabe2c3681ee83aa4bda04597760d140ddcefb784044d6eae3b02c7d20616"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/frontend-result.json",
+      "category": "final-visible-soak-run",
+      "bytes": 1730,
+      "sha256": "d37bacda0fc3d55a784632b04717fe42674db6d86d56f8b6c77e6a0de4307d4d"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/mouse-observer-result.json",
+      "category": "final-visible-soak-run",
+      "bytes": 73,
+      "sha256": "ed3d093759938cce922d45ff67e30cab4ab0a0ec4dd2f03bd02e73aa3323c8d4"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-frames/00000.jpg",
+      "category": "representative-visual-review",
+      "bytes": 28683,
+      "sha256": "4e4eadc41ea19dbc73ee87ac0a63c164c39c3c2c186719f1a4a2415b06f09ee6"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-frames/00300.jpg",
+      "category": "representative-visual-review",
+      "bytes": 29489,
+      "sha256": "b0ecbcb86bf00287b92e077972dfc9ef3f4dfebdfc93514391d8523f3ccf4e61"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-frames/00600.jpg",
+      "category": "representative-visual-review",
+      "bytes": 61476,
+      "sha256": "409ef8f67ead7b6328d6ca0a56c7337436f8712fe21349e8ef55d4efe0615f2c"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-frames/00900.jpg",
+      "category": "representative-visual-review",
+      "bytes": 16998,
+      "sha256": "8811c0868393dbce339bf80635b5c4c2d3561fd603d9b42fa4c0bdfbbfce52cb"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-frames/01200.jpg",
+      "category": "representative-visual-review",
+      "bytes": 28922,
+      "sha256": "99c16147cee0d88a4d18bc254df55e49c573e26816f8142c31b994c818d65223"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-frames/01500.jpg",
+      "category": "representative-visual-review",
+      "bytes": 19549,
+      "sha256": "ac1523aab0c4424b43623f691ab5a0c55f3a0655716bec1800eb4821a24da7bb"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-frames/01800.jpg",
+      "category": "representative-visual-review",
+      "bytes": 20394,
+      "sha256": "b56703a43578d42b1b073e7c0019bebad83beed37cb1b3e784b40a66e144e29d"
+    },
+    {
+      "path": "evidence/local/interactive-native-soak-20261028T054359-794332/visible-frames/01810.jpg",
+      "category": "representative-visual-review",
+      "bytes": 18664,
+      "sha256": "dcac4b8e390099fde4bc36e43c53fc38b2874ec433e2ad664cc329412d6e852d"
+    },
+    {
+      "path": "reports/23-long-stability-and-admission-diagnosis.md",
+      "category": "scope-and-prior-evidence",
+      "bytes": 21189,
+      "sha256": "721130118c40fa0754fdfc012d0259f23c6156ed8b712f00276025e377ff3299"
+    },
+    {
+      "path": "reports/24-visible-soak-fixed-protocol.md",
+      "category": "scope-and-prior-evidence",
+      "bytes": 4986,
+      "sha256": "09eb65cb345e69fefdb86f5dd8a2f95edb6d45d9bb04fc3ad9bc8b48285ec087"
+    },
+    {
+      "path": "probes/observe-visible-video.ps1",
+      "category": "scope-and-prior-evidence",
+      "bytes": 12107,
+      "sha256": "4cf6afc85565b724ccdb2f504964178438bf98894a557fb5134ae0d221daac4a"
+    },
+    {
+      "path": "probes/native-soak-driver.mjs",
+      "category": "scope-and-prior-evidence",
+      "bytes": 13360,
+      "sha256": "4bd6a7a4b0afb761c81ab5b7b9ace7b479d9ba178cca19502316b2479aa54649"
+    },
+    {
+      "path": "evidence/local/precise-history-restart-2026-10-28T05-36-36-750Z/result.json",
+      "category": "scope-and-prior-evidence",
+      "bytes": 10641,
+      "sha256": "696d735c68d1c5d2cb1739ad276fc990a4a2a75b3d0db972c758c0d6d4f47428"
+    },
+    {
+      "path": "evidence/local/original-exit-review-2026-10-28T05-40-41-361Z/result.json",
+      "category": "scope-and-prior-evidence",
+      "bytes": 6808,
+      "sha256": "7128207bdbf17b5c8ab928f18ecff9e127c61118faf421217af4b4dc5bf21d6e"
+    },
+    {
+      "path": "evidence/local/visible-soak-current-20261028.pointer",
+      "category": "scope-and-prior-evidence",
+      "bytes": 83,
+      "sha256": "9858e7b3c7e2eaca4abf9449b943f6cf126ccf4454e1601099f7f9e767e2581d"
+    }
+  ]
+}

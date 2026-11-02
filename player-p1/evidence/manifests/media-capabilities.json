@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "probe": "local-media-capabilities",
+  "status": "PARTIAL",
+  "media": "C:\\Users\\Dr.FUT\\Videos\\测试视频\\魔方小姐\\魔方小姐.It's.My.Time.2026.2160p.WEB-DL.H.265.EDR.AAC2.0-PandaQT.mp4",
+  "dll": "D:\\MyCinema\\player-p0\\deps\\mpv-dev\\libmpv-2.dll",
+  "checks": [
+    {
+      "name": "file_loaded",
+      "status": "OBSERVED",
+      "init_code": 0,
+      "load_code": 0
+    },
+    {
+      "name": "sound_output",
+      "status": "MANUAL_REQUIRED",
+      "configured_audio_output": "auto",
+      "reason": "property/control evidence cannot prove a person heard output"
+    },
+    {
+      "name": "hardware_decode",
+      "status": "OBSERVED",
+      "hw_pixelformat": "nv12",
+      "hwdec_current": "d3d11va"
+    },
+    {
+      "name": "hdr_display",
+      "status": "MANUAL_REQUIRED",
+      "primaries": "bt.709",
+      "gamma": "bt.1886",
+      "reason": "display HDR mode requires an instrumented monitor or human confirmation"
+    },
+    {
+      "name": "subtitle_switch",
+      "status": "NOT_VERIFIED",
+      "track_count": 2
+    },
+    {
+      "name": "audio_track_switch",
+      "status": "NOT_VERIFIED",
+      "audio_track_count": 1
+    }
+  ],
+  "limitations": [
+    "OBSERVED metadata/control results do not establish subjective audio, display HDR, sustained 4K decode, or remote streaming."
+  ],
+  "metadata": {
+    "duration": "6420.758639",
+    "width": "3840",
+    "height": "1608",
+    "video-format": "hevc",
+    "video-params/hw-pixelformat": "nv12",
+    "video-params/primaries": "bt.709",
+    "video-params/gamma": "bt.1886",
+    "hwdec-current": "d3d11va",
+    "audio-codec": null,
+    "audio-device": "auto",
+    "track-list/count": "2",
+    "sid": "no",
+    "aid": "no"
+  },
+  "tracks": [
+    {
+      "id": "1",
+      "type": "video",
+      "lang": null,
+      "title": null
+    },
+    {
+      "id": "1",
+      "type": "audio",
+      "lang": null,
+      "title": null
+    }
+  ],
+  "controls": {
+    "pause": 0,
+    "seek": 0,
+    "volume": 0,
+    "resume": 0
+  }
+}

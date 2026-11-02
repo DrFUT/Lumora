@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "probe": "real-webdav-openlist",
+  "started_at": "2026-10-25T02:45:16.835Z",
+  "status": "BLOCKED",
+  "checks": [
+    {
+      "name": "configuration",
+      "status": "BLOCKED",
+      "reason": "set LUMORA_P1_REMOTE_CONFIG and LUMORA_P1_SECRET_FILE; no secret is accepted on CLI"
+    }
+  ],
+  "limitations": [],
+  "finished_at": "2026-10-25T02:45:16.837Z"
+}

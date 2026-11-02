@@ -1,5 +1,6 @@
 // Fixture-only integration: isolated SQLite, actual repository/service/adapter and playback resolver.
 import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
 import {mkdtempSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {openDb} from '../repository/db.ts';
@@ -90,11 +91,13 @@ try {
   assert.equal(uiWork(db,`series:${show}`).presentationCached,false);
   assert.equal(uiWork(db,`series:${show}`).cast.length,0);
   console.log('PASS rebind during request rejects stale cache write');
+  const selectedMedia=getPlaybackFile(db,show,ep2).id;
   db.close();
-  const response=handle({cmd:'playback_update',args:{workId:`series:${show}`,episodeId:ep2,posSec:1,durSec:null}},{dbPath:file});
+  const response=handle({cmd:'playback_update',args:{event:{schemaVersion:1,event_id:randomUUID(),session_id:randomUUID(),
+    work_id:show,work_kind:'series',media_file_id:selectedMedia,episode_id:ep2,played_at:1700000123,time_source:'player_launch'}}},{dbPath:file});
   assert.equal(response.ok,true);
   db=openDb({path:file});const history=db.prepare('SELECT * FROM play_history ORDER BY id DESC LIMIT 1').get();
-  assert.equal(history.episode_id,ep2);assert.equal(history.media_file_id,getPlaybackFile(db,show,ep2).id);
+  assert.equal(history.episode_id,ep2);assert.equal(history.media_file_id,selectedMedia);assert.equal(history.started_at,1700000123);
   console.log('PASS selected episode is also used for playback history');
   // A slow, many-season response must return core details within the bridge budget.
   const realNow=Date.now;let elapsed=0;const budgetCalls=[];

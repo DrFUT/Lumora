@@ -97,7 +97,7 @@ function main(): number {
   console.log('== 1. 连接与迁移 ==');
   const db: Db = openDb();
   // ★ 2026-09-27：0007_section.sql 落地（P9 Step 4 · M0）后为 7
-  expect('内存库打开即应用迁移，schema_version = 7', schemaVersion(db) === 7);
+  expect('内存库打开即应用迁移，schema_version = 9', schemaVersion(db) === 9);
   expect('迁移后还没有频道数据（seed 不在迁移里）', countOf(db, 'channel') === 0);
   expect('foreign_keys 已开启', (db.prepare('PRAGMA foreign_keys').get() as unknown as { foreign_keys: number }).foreign_keys === 1);
 

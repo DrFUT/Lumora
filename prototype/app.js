@@ -310,7 +310,7 @@ async function playWork(workId, triggerEl, episodeId) {
     if (loadingSeq !== playSeq) return;
     playFeedbackRender(PLAY_STATE.START_FAILED, title);
     playFeedbackScheduleClear(PLAY_TTL_FAIL);
-  }, PLAY_LOADING_TIMEOUT);
+  }, Math.max(PLAY_LOADING_TIMEOUT, 60000));
 
   let launched = false;
   try {
@@ -320,17 +320,24 @@ async function playWork(workId, triggerEl, episodeId) {
       throw new Error('LUMORA API unavailable');
     }
     const selection = episodeId ? {episodeId:Number(episodeId)} : {};
-    const res = await api.invokeSafe('play_launch', { workId, ...selection });
+    const res = await api.invokeSafe('play_launch', { workId, ...selection }, { timeoutMs: 60000 });
     clearTimeout(loadingTimeout);
     if (loadingSeq !== playSeq) return;    // 期间已被新一次播放覆盖 ⇒ 让新状态接管
     if (res && res.ok) {
       launched = true;
+      if (res.data?.backend === 'lumora-player' && res.data.playback) {
+        window.dispatchEvent(new CustomEvent('lumora-playback-opened', {detail:res.data.playback}));
+      }
       /* ⑤ 播放已启动后记录本次会话；记录失败不否认已启动，但必须反馈给用户。 */
-      let historySaved = false;
-      try {
-        const history = await api.invokeSafe('playback_update', { workId, posSec: 1, durSec: null, ...selection });
-        historySaved = !!(history && history.ok);
-      } catch (_e) { /* 播放器已经启动，记录失败单独反馈 */ }
+      let historySaved = res.data?.historySaved === true;
+      // Rust already submitted the frozen launch event. A lost/failed database
+      // response retries the SAME event; never resolve the primary again.
+      if (!historySaved && res.data?.historyEvent) {
+        try {
+          const history = await api.invokeSafe('playback_update', { event: res.data.historyEvent });
+          historySaved = !!(history && history.ok);
+        } catch (_e) { /* 播放器已经启动，记录失败单独反馈 */ }
+      }
       if (!historySaved) {
         toast('播放器已启动，但最近播放记录保存失败');
       } else if (typeof state !== 'undefined' && state.view === 'home' && typeof homeRealRails === 'function') {
@@ -3623,6 +3630,7 @@ function bindSettings() {
   const pop = $('#settingsPage');
   const menu = $('#userMenu');
   const btn = $('#avatarBtn');
+  bindUpdater();
 
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -3707,6 +3715,84 @@ function bindSettings() {
       }
     }
   });
+}
+
+let updaterRelease = null;
+let updaterBusy = false;
+let updaterChecking = false;
+function updaterInvoke(cmd, args, options) {
+  try { return window.LUMORA?.invokeSafe ? window.LUMORA.invokeSafe(cmd, args || {}, options) : Promise.reject(new Error('updater unavailable')); }
+  catch (e) { return Promise.reject(e); }
+}
+async function updaterResult(cmd, args, options) {
+  const result = await updaterInvoke(cmd, args, options);
+  if (!result || result.ok !== true) {
+    const detail = result?.error?.message || result?.error?.detail || '更新服务不可用';
+    throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
+  }
+  return result.data;
+}
+function updaterSetMessage(text, error = false) {
+  const el = document.querySelector('[data-updater-message]'); if (!el) return;
+  el.textContent = text || ''; el.style.color = error ? '#ef9a9a' : '';
+}
+function updaterRenderRelease(info) {
+  updaterRelease = info;
+  const box = document.querySelector('[data-updater-release]'); if (!box) return;
+  box.hidden = !info;
+  if (info) {
+    document.querySelector('[data-updater-title]').textContent = `Lumora ${info.version} 已发布`;
+    document.querySelector('[data-updater-notes]').textContent = info.notes || '修复问题，并改善稳定性。';
+    updaterSetMessage('');
+  }
+}
+async function updaterCheck(silent = false) {
+  if (updaterBusy || updaterChecking) return null;
+  updaterChecking = true;
+  const button = document.querySelector('[data-updater-check]'); if (button) button.disabled = true;
+  updaterRenderRelease(null);
+  if (!silent) updaterSetMessage('正在检查更新……');
+  try {
+    const info = await updaterResult('updater_check', {}, { timeoutMs: Infinity });
+    updaterRenderRelease(info || null);
+    if (!info && !silent) updaterSetMessage('当前已是最新版本。');
+    return info;
+  } catch (e) { if (!silent) updaterSetMessage('暂时无法检查更新，请稍后重试。', true); return null; }
+  finally { updaterChecking = false; if (button && !updaterBusy) button.disabled = false; }
+}
+async function updaterInstall() {
+  if (!updaterRelease || updaterBusy) return;
+  updaterBusy = true;
+  const checkButton = document.querySelector('[data-updater-check]'); if (checkButton) checkButton.disabled = true;
+  const release = document.querySelector('[data-updater-release]'), progress = document.querySelector('[data-updater-progress]');
+  release.hidden = true; progress.hidden = false;
+  updaterSetMessage('');
+  const status = document.querySelector('[data-updater-status]'), bar = document.querySelector('[data-updater-progress-bar]'), percent = document.querySelector('[data-updater-percent]');
+  const poll = setInterval(async () => {
+    try { const p = await updaterResult('updater_progress'); const pct = p.total ? Math.min(100, Math.round(p.downloaded * 100 / p.total)) : 0; bar.style.width = pct + '%'; percent.textContent = pct + '%'; status.textContent = p.state === 'installing' ? '正在安装更新……' : '正在下载更新……'; if (p.state === 'failed') { clearInterval(poll); progress.hidden = true; updaterSetMessage(p.error || '更新失败，当前版本保持不变。', true); } } catch (_) {}
+  }, 250);
+  /* 包体在 4 Mbps 下可下载约一分钟；桥接默认 15 秒超时会让 UI 假报失败，
+     但 Rust 更新任务仍继续。安装命令必须等待其真实完成或启动安装器退出进程。 */
+  try { await updaterResult('updater_install', {}, { timeoutMs: Infinity }); clearInterval(poll); }
+  catch (e) {
+    clearInterval(poll); progress.hidden = true;
+    updaterSetMessage('更新失败，当前版本保持不变。', true);
+    updaterBusy = false;
+    if (checkButton) checkButton.disabled = false;
+  }
+}
+function bindUpdater() {
+  const check = document.querySelector('[data-updater-check]'); if (!check) return;
+  check.addEventListener('click', () => updaterCheck(false));
+  document.querySelector('[data-updater-install]')?.addEventListener('click', updaterInstall);
+  document.querySelector('[data-updater-later]')?.addEventListener('click', () => { updaterRenderRelease(null); updaterSetMessage(''); });
+  const current = document.querySelector('[data-updater-current]');
+  if (current) {
+    current.textContent = '当前版本读取中……';
+    updaterResult('updater_version').then((version) => {
+      if (version) current.textContent = `当前版本 ${version}`;
+    }).catch(() => { current.textContent = '当前版本'; });
+  }
 }
 
 /* ---------------- 媒体入库面板（S-6 · ME-2 数据源 / 媒体库 就地展开） ----------------
@@ -5781,6 +5867,11 @@ function init() {
   startRotate();
   renderHome();
   bindSettings();
+  /* 仅在真实 Tauri 运行时后台检查。静态浏览器预览和 UI 套件没有 updater IPC，
+     也不应向测试注入额外的 updater_* 调用。设置页仍可手动检查。 */
+  if (typeof window !== 'undefined' && window.__TAURI_INTERNALS__) {
+    setTimeout(() => updaterCheck(true), 1200);
+  }
   bindProfileAndMessages();
   bindChannelManager();
   bindSectionManager();
@@ -5800,6 +5891,11 @@ function init() {
 
   /* 入场：等首帧背景就绪再揭幕，避免 FOUC */
   revealWhenReady();
+  if (window.__TAURI_INTERNALS__) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      updaterResult('updater_health_ready', {}, { timeoutMs: Infinity }).catch(() => {});
+    }));
+  }
   /* Hero 其余大图在空闲时串行预热（不抢首屏带宽） */
   heroWarmRest();
 

@@ -2,10 +2,10 @@ import { readFileSync, mkdirSync, writeFileSync, renameSync, unlinkSync } from '
 import { dirname, join } from 'node:path';
 import type { Db } from '../repository/db.ts';
 import * as A from './adapter.ts';
-import { TmdbClient, TmdbError, project, type TmdbConfig, type TmdbCandidate } from './tmdb_client.ts';
+import { TmdbClient, TmdbError, project, type TmdbConfig, type TmdbCandidate, type TmdbProvider } from './tmdb_client.ts';
 
 const emptyPresentation = { cast:[], stills:[], related:[], seasons:[], episodes:[], presentationCached:true };
-function externalWork(c: TmdbCandidate, kind: 'movie'|'tv', client: TmdbClient) {
+function externalWork(c: TmdbCandidate, kind: 'movie'|'tv', client: TmdbProvider) {
   return { id:`tmdb:${kind}:${c.tmdbId}`, external:true, tmdbId:c.tmdbId, kind:kind==='tv'?'series':'movie',
     title:c.title, original:c.originalTitle, year:c.year, releaseDate:c.releaseDate, overview:c.overview,
     rating:c.voteAverage, runtime:c.runtimeMin, genres:c.genres, scrapeState:'confirmed',
@@ -34,7 +34,7 @@ async function cached<T>(root:string|undefined,key:string,ttl:number,fetcher:()=
   }
 }
 
-export async function browseCatalog(db:Db, request:Record<string,unknown>, cfg:TmdbConfig|null, dbPath?:string) {
+export async function browseCatalog(db:Db, request:Record<string,unknown>, cfg:TmdbConfig|TmdbProvider|null, dbPath?:string) {
   if(request.action==='recommendations') {
     const seeds=[...A.continueWorks(db,30),...A.albums(db).flatMap(a=>a.works)];
     const weights=new Map<string,number>();for(const w of seeds)for(const g of w.genres)weights.set(g,(weights.get(g)||0)+1);
@@ -50,11 +50,15 @@ export async function browseCatalog(db:Db, request:Record<string,unknown>, cfg:T
   if(action!=='trending' && (!Number.isSafeInteger(id)||id<=0))throw new TypeError('无效的 TMDB ID');
   if(action==='work' && kind!=='movie'&&kind!=='tv')throw new TypeError('无效的作品类型');
   if(action==='work') {const local=localId(db,kind as 'movie'|'tv',id);if(local)return {work:A.getWork(db,local),source:'library'};}
-  const client=new TmdbClient(cfg??{apiKey:''});
+  const client: TmdbProvider = cfg && typeof (cfg as TmdbProvider).searchMovie === 'function'
+    ? cfg as TmdbProvider : new TmdbClient(cfg ?? { apiKey: '' });
   const root=dbPath&&dbPath!==':memory:'?dirname(dbPath):undefined;
   const key=action==='trending'?'trending-movie-week':`${action}-${action==='work'?kind+'-':''}${id}`;
   const result=await cached<any>(root,key,action==='trending'?3600000:86400000,async()=>{
-    if(!client.hasApiKey())throw new TmdbError('no_api_key','请在设置中配置 TMDB，以获取实时热门和在线资料');
+    if(!client.isConfigured()) {
+      throw new TmdbError(client.source === 'cloud' ? 'provider_not_configured' : 'no_api_key',
+        client.source === 'cloud' ? '请先配置 Cloud TMDB 地址或登录 Cloud' : '请在设置中配置 TMDB，以获取实时热门和在线资料');
+    }
     if(action==='trending') {
       const raw=await client.catalog('trending/movie/week');
       if(!Array.isArray(raw.results))throw new TmdbError('bad_response','热门榜单响应无效');

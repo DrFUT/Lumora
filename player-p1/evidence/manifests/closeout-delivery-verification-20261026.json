@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "scope": "Integrity and report references only; not a playback PASS",
+  "status": "PASS",
+  "artifact_hashes_checked": 43,
+  "report_links_checked": 72,
+  "errors": [],
+  "manifest_sha256": "91ddd4cc1ce012453d52500e3df16ab059e94f5a784f90ff1bb11d7d18829c51"
+}

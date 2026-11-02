@@ -261,11 +261,12 @@ const { readFileSync } = await import('node:fs');
 const tcPath = fileURLToPath(new URL('../service/tmdb_credentials.ts', import.meta.url));
 const tcCode = readFileSync(tcPath, 'utf8');
 
-/** ★ 与 `media_entry_s1_check.mjs` 的 `sha12` **同算法**（SHA-256 前 12 位） */
+/** ★ 与 `media_entry_s1_check.mjs` 的 `sha12` **同算法**（SHA-256 前 12 位）。
+ * 本次已授权变更增加 Cloud Provider 解析，故同步更新登记指纹。 */
 const tcSha = createHash('sha256').update(readFileSync(tcPath)).digest('hex').slice(0, 12);
 
 ok('D1 ★ 新增文件 `service/tmdb_credentials.ts` 已登记指纹（⛔ 未经授权不得再变）',
-  tcSha === '4aec7c4139f9', tcSha);
+  tcSha === '4e373ac759a4', tcSha);
 ok('D2 ★★ 复用**单一**凭据入口（`resolveCredential`）⇒ ⛔ 不新建第二套读取机制',
   /import\s*\{\s*resolveCredential\s*\}\s*from\s*'\.\/source_credentials\.ts'/.test(tcCode)
   && !/readFileSync\s*\(\s*process\.env/.test(tcCode));
@@ -278,9 +279,10 @@ ok('D4 ★ `resolveTmdbConfig` ⛔ **不接受** `apiKey` 覆盖（防调用方�
   /Omit<TmdbConfig,\s*'apiKey'>/.test(tcCode));
 ok('D5 ★ 未配置 / 空 Key ⇒ `null`（⛔ 不抛、⛔ 不回退空 Key）',
   /key\.length\s*>\s*0\s*\?\s*key\s*:\s*null/.test(tcCode));
-ok('D6 ★★ 未引入**新**环境变量入口（只认既有 `LUMORA_SECRET_FILE` / `LUMORA_SECRET_ALLOW_ENV`）',
-  (tcCode.match(/process\.env\.[A-Z_]+/g) || []).length === 0,
-  tcCode.match(/process\.env\.[A-Z_]+/g) || []);
+const providerEnvRefs = tcCode.match(/process\.env\.[A-Z_]+/g) || [];
+ok('D6 ★★ Cloud 选择只允许显式的非秘密配置入口，不读取 TMDB key/token 环境变量',
+  providerEnvRefs.every(ref => ['process.env.LUMORA_TMDB_PROVIDER', 'process.env.LUMORA_TMDB_CLOUD_URL'].includes(ref)),
+  providerEnvRefs);
 ok('D7 ★ 保留 ref 唯一且为 `mycinema:tmdb`（⛔ 不得与 `mycinema:source:*` 混用）',
   /TMDB_SECRET_REF\s*=\s*'mycinema:tmdb'/.test(tcCode));
 

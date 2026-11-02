@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "identifier": "com.mycinema.app",
   "build": {
-    "frontendDist": "../prototype"
+    "frontendDist": "../prototype",
+    "beforeBuildCommand": "node tools/prepare_player_runtime.mjs"
   },
   "app": {
     "windows": [
@@ -21,9 +22,22 @@
       "csp": null
     }
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IENENUUwRjgxMEZDRTU2RjgKUldUNFZzNFBnUTllemVPVDUyVFFUS0RWS1krRVRQL0JoNkw3aGFYK09uZWxJQ2IwbE4va0V1WVUK",
+      "endpoints": ["https://your-update-server.example.com/update/latest.json"]
+    }
+  },
   "bundle": {
     "active": true,
+    "createUpdaterArtifacts": true,
     "targets": ["nsis"],
+    "windows": {
+      "allowDowngrades": false,
+      "nsis": {
+        "template": "nsis/installer.nsi"
+      }
+    },
     "resources": {
       "../service": "service",
       "../service/package.json": "service/package.json",
@@ -32,6 +46,16 @@
       "../scanner": "scanner",
       "../scanner/package.json": "scanner/package.json",
       "../runtime": "runtime",
+      "../staging/player-runtime/player": "player",
+      "../staging/player-runtime/player-p1/core": "player-p1/core",
+      "../staging/player-runtime/player-p1/events/event-service.mjs": "player-p1/events/event-service.mjs",
+      "../staging/player-runtime/player-p0/contracts": "player-p0/contracts",
+      "../staging/player-runtime/player-p0/deps/mpv-dev/libmpv-2.dll": "player-p0/deps/mpv-dev/libmpv-2.dll",
+      "../staging/player-runtime/runtime/python": "runtime/python",
+      "../staging/player-runtime/player-runtime-manifest.json": "player-runtime-manifest.json",
+      "../staging/player-runtime/player-p1/host/tauri-window/interactive-engine.py": "player-p1/host/tauri-window/interactive-engine.py",
+      "../staging/player-runtime/player-p1/host/tauri-window/mpv_event_helper.py": "player-p1/host/tauri-window/mpv_event_helper.py",
+      "../staging/player-runtime/player-p1/host/tauri-window/track_selection.py": "player-p1/host/tauri-window/track_selection.py",
       "migrations": "migrations"
     },
     "icon": [

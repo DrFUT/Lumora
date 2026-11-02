@@ -1,0 +1,31 @@
+✔ open contract accepts Lumora context and rejects credentials/resume (1.1439ms)
+✔ commands are session-scoped and bounded (0.181ms)
+✔ events are contiguous, deduplicated and terminal (2.3761ms)
+✔ event validator rejects unsafe error and invalid ordering data (0.1692ms)
+✔ core owns state transitions and records started once (6.8757ms)
+✔ core rejects invalid transition and keeps session isolation (0.2765ms)
+✔ reopening after a terminal state records started for the new session (0.8324ms)
+✔ open failure disposes engine, emits sanitized error, and leaves no active playback (7.257ms)
+✔ close is idempotent and does not dispose twice (0.34ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.7231
+✔ PlayerCore events traverse EventBridge and persist in isolated SQLite (35.6168ms)
+✔ event bridge persists receipts and deduplicates across restart and processes (135.2661ms)
+✔ event bridge rejects conflicting IDs, sequence gaps, and isolates sessions (22.635ms)
+✔ started event maps to real Lumora schema and survives reopen; duplicate event is ignored (68.3635ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 371.1008
+   Compiling lumora-player-p1-tauri v0.0.1 (D:\MyCinema\player-p1\host\tauri-window)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.25s

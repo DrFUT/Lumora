@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-27",
+  "status": "PARTIAL",
+  "scope": "D:\\MyCinema\\player-p1 only; no P3 integration; distribution NOT CLEARED",
+  "report": {
+    "path": "reports/21-p1-targeted-admission-results.md",
+    "sha256": "F45EB4161C8804445A334B0BD340BAEDC6E66C2139822EE18A3C67301C2B4ACA"
+  },
+  "plan": {
+    "path": "reports/20-targeted-verification-plan.md",
+    "sha256": "32BAD7DD662B38D85693F861B632DD8AFA0B18E158387EE127F043F8B496BB2E"
+  },
+  "results": [
+    { "status": "PASS", "evidence": "evidence/local/interactive-lifecycle-20261027T071820-d205d2/host-result.json", "sha256": "04B1C08EE68FA564CC1CFEAE6FA7B8E12A41A1430F98CE0FD4CD52A7DDD1780C", "covers": "minimize/restore, hide/show, resize, fullscreen, controls, reopen" },
+    { "status": "PASS", "evidence": "evidence/local/interactive-cycles-20261027T131654-822889/host-result.json", "sha256": "B66706A698C6759AA3880A8ABF122D367376B54E974B3022E1A5D3AF7E97B98B", "covers": "20 real sessions, playback/stop, history, replay and resource release" },
+    { "status": "PASS", "evidence": "evidence/local/interactive-missing-20261027T132349-242937/host-result.json", "sha256": "92EEBE970CF2FA9A76CDC7D697DE01640FC32663CDE1A1F69CB8B6245F4C7F10", "covers": "local resource missing and visible playback error" },
+    { "status": "PASS", "evidence": "evidence/local/interactive-history-failure-20261027T132602-31ae56/host-result.json", "sha256": "4F9EF9E07CEB67666F74D350CAA3CAF98353F641507275D9B9518C6343CF237E", "covers": "isolated SQLite history insertion failure and rollback" },
+    { "status": "PASS", "evidence": "evidence/local/interactive-bridge-crash-20261027T133216-d15c0d/host-result.json", "sha256": "44D06DB030026CD48DF9A13CAC32A0097E804C131C7D35361BC50845AB26E6DD", "covers": "bridge forced exit, UI error, engine/resource shutdown" },
+    { "status": "PASS", "evidence": "evidence/local/interactive-journal-failure-20261027T133719-357d24/host-result.json", "sha256": "3087CD47F17E5695E93525828CCC0C8E27533AD19D92556B452B32607B850637", "covers": "journal failure exposed after history transaction committed" },
+    { "status": "PASS", "evidence": "evidence/local/exact-history-contract-2c1695ad-783a-42c3-a91e-1bf7958a1ed8/result.json", "sha256": "17159C7F932ED4BCE67F735B7CEC24A92ADA7A4440EA8D493531852AE5DE75FE", "covers": "isolated real Lumora schema, exact media/time, duplicate and conflict behavior" },
+    { "status": "PASS", "evidence": "evidence/local/remote-acceptance-2026-10-27T13-39-44-448Z/result.json", "sha256": "94B02F26FB855D35236EF5CC3B3360A568AE615D675EC17B425A313FE00105D3", "covers": "real AList range, new Tauri UI path, disconnect/reopen, 401 and 404; account expiry/human remote media observation pending" },
+    { "status": "FAIL", "evidence": "evidence/local/interactive-soak-20261027T134326-a4d147/host-result.json", "sha256": "2C53CFC680DE5AD72CE01535D2CC2ED7C5026167F2E9DA166EC898759DF39B94", "covers": "approximately 232 seconds playing, then CDP timeout and test-driver close; 1800-second criterion not met" },
+    { "status": "FAIL", "evidence": "evidence/local/interactive-soak-20261027T063003-749fab/host-result.json", "sha256": "967F2BD8E08E7EB850967581EBB227C995CF8458B90EC4A8D40379CC6CE6C5C1", "covers": "historical concurrent-window interference" },
+    { "status": "FAIL", "evidence": "evidence/local/interactive-soak-20261027T130123-27ad3f/host-result.json", "sha256": "974D48A3A5E78A031D0042CD617266984C341AE79A6EFB5FAE8F83655695BE69", "covers": "open action did not start playback" },
+    { "status": "FAIL", "evidence": "evidence/local/interactive-soak-20261027T130340-e25b64/host-result.json", "sha256": "DBC1AF178769F1C3EDE346E398FD859138A30A88482D2EEFC2FE38FEE8189F0B", "covers": "input-coordinate validation did not match Windows cursor behavior" }
+  ],
+  "automatedTests": {
+    "command": "node --test tests/*.test.mjs",
+    "result": "11 passed, 0 failed",
+    "scope": "isolated workspace; temporary files under evidence/local"
+  },
+  "code": [
+    { "path": "tests/exact-history-projection.test.mjs", "sha256": "5AB4A3BFD64B7C7F5C51F15A5A6D910230681F72017F8FD62C6E98D8FAE7B88E" },
+    { "path": "probes/native-ui-input.ps1", "sha256": "B9341920953ADAD025F709AF2F5522B754E19DD72474176F8A797A0BA8993BC5" }
+  ],
+  "unverified": [
+    "HDR actual display output",
+    "full subtitle/audio track switching",
+    "human-observed remote video/audio",
+    "server-side credential revocation or expiry",
+    "1800-second soak and 2-hour soak",
+    "window destroy/recreate while main app remains alive",
+    "bridge hang, long network stall, cross-monitor mixed DPI",
+    "production IPC precise history mapping"
+  ],
+  "distribution": "NOT CLEARED",
+  "integration": "NOT AUTHORIZED; P3 NOT STARTED"
+}

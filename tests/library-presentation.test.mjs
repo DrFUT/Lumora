@@ -115,6 +115,32 @@ test('429 preserves the pending item and enforces persistent global Retry-After'
     const lock=f.store.lock('tmdb');assert.ok(lock);lock();
   } finally {f.db.close();}
 });
+test('network failure cools down, then retries the same item after recovery',async()=>{
+  const f=fixture();let requests=0, recovered=false;
+  try {
+    const id=f.add('Interstellar');startMetadataBatch(f.db,f.store);
+    const healthy=tmdbFixture([]);
+    const cfg={apiKey:'FIXTURE',fetchImpl:async url=>{
+      requests++;
+      if(!recovered) throw new Error('simulated network outage');
+      return healthy.fetchImpl(url);
+    }};
+    const base=1_700_000_000_000;
+    const failed=await runMetadataBatch(f.db,f.store,cfg,base);
+    assert.equal(failed.outcome,'network_failed');
+    assert.equal(failed.processed,0);assert.equal(failed.remaining,1);
+    assert.equal(requests,1);
+    const retryAt=f.store.read('metadata-batch',null).nextAt;
+    assert.equal(retryAt,base+5*60000);
+    assert.equal(f.store.read('tmdb-throttle',{}).nextAt,retryAt);
+    const during=await runMetadataBatch(f.db,f.store,cfg,retryAt-1);
+    assert.equal(during.outcome,'network_failed');assert.equal(requests,1);
+    recovered=true;
+    const resumed=await runMetadataBatch(f.db,f.store,cfg,retryAt+1);
+    assert.equal(resumed.state,'complete');assert.equal(resumed.matched,1);
+    assert.equal(requests,5);assert.equal(getWork(f.db,id).tmdb_id,157336);
+  } finally {f.db.close();}
+});
 test('ambiguous or unrecognizable titles are counted for manual review without endlessly retrying',async()=>{
   const f=fixture();let requests=0;
   try {

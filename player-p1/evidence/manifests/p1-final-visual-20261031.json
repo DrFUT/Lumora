@@ -1,0 +1,817 @@
+{
+  "schemaVersion": 1,
+  "recorded_at_utc": "2026-10-31T13:37:49.883Z",
+  "branch": "feature/lumora-tv-mode",
+  "head": "7a0e0f58527986e3c9146bf8561b8032e3ede738",
+  "p1_status": "PARTIAL",
+  "report": "reports/29-final-visual-acceptance-20261031.md",
+  "binary": {
+    "path": "player-p1/out/recovery-reviewed-20261031/debug/lumora-player-p1-tauri.exe",
+    "sha256": "0dc39e91f98ecbf5e53d2133a1a93ad48cd1a8ddc6dd358fd441a3d8f4f25c3d",
+    "rebuilt": false
+  },
+  "verdicts": {
+    "subtitle_visual_comparison": "BLOCKED / NOT VERIFIED",
+    "visible_video_after_recovery": "BLOCKED / NOT VERIFIED",
+    "single_movie_image": "Verified identity-gated frame at 600 sec; no subtitle visible; not comparison or recovery PASS",
+    "audio": "BLOCKED / NOT VERIFIED (frozen)",
+    "spontaneous_crash": "NOT VERIFIED",
+    "p3": "NOT AUTHORIZED",
+    "distribution": "NOT CLEARED"
+  },
+  "evidence_categories": {
+    "code_tests": "Historical PASS from report27, NOT RERUN",
+    "real_gui_track_state": "Historical PASS from report27; this run captures metadata only",
+    "controlled_fault_injection": "Historical PASS from report27, NOT RERUN",
+    "real_visual": "One inspected target-window movie frame, comparison and recovered frame incomplete"
+  },
+  "historical_references": [
+    {
+      "path": "evidence/manifests/p1-track-recovery-20261031.json",
+      "sha256": "3b0f471655064d4ebdedd46084935bd6a328a23677ce7e3dac9b915e3a425d52"
+    },
+    {
+      "path": "evidence/manifests/p1-visual-closeout-20261031.json",
+      "sha256": "82a7cc0ed5af54b9c8f9c5e7796a6d28ef34a5c8d47725e0e002eb4961847c5d"
+    }
+  ],
+  "historical_document_hashes": "PLAN/README in older manifests are prior snapshots; current hashes below",
+  "runs": [
+    {
+      "folder": "evidence/local/final-visual-hdr-SUXkJR",
+      "run_id": "cea1ff9b-e16a-4b51-a0f5-3d4696eddace",
+      "status": "BLOCKED",
+      "driver_exit_code": 0,
+      "host_exit_code": 0,
+      "git_status_unchanged": true,
+      "controlled_fault_injection": "NOT EXECUTED",
+      "error": "Error: SCREENSHOT_GATE_REFUSED: TARGET_NOT_FOREGROUND:34280\r\n����λ�� D:\\MyCinema\\.rc-runtime\\capture-p1-window.ps1:40 �ַ�: 46\r\n+ ...  [uint32]$TargetProcessId){throw \"TARGET_NOT_FOREGROUND:$foreground\"}\r\n+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : OperationStopped: (TARGET_NOT_FOREGROUND:34280:String) [], RuntimeException\r\n    + FullyQualifiedErrorId : TARGET_NOT_FOREGROUND:34280\r\n \r\n",
+      "screenshots": [
+        {
+          "label": "subtitle-sid-1",
+          "at_utc": "2026-10-31T13:16:59.054Z",
+          "media": "C:\\Users\\Dr.FUT\\Videos\\测试视频\\流浪地球2[HDR+杜比视界双版本][国英多音轨+中英字幕].The.Wandering.Earth.II.2023.BluRay.2160p.DTS-HD.MA.5.1.DoVi.HDR-DreamHD\\The.Wandering.Earth.II.2023.BluRay.2160p.DTS-HD.MA.5.1.DoVi.HDR-DreamHD.mkv",
+          "media_sha256_from_baseline": "3b7c034ee9afcaad4e9d94f345e9b6b6184cd532b20d55e3a34271b51b47e347",
+          "context": {
+            "work_id": 101,
+            "work_kind": "movie",
+            "media_file_id": 202,
+            "episode_id": null
+          },
+          "session_id": "0cf2d952-3bcb-4ceb-936c-e41934efa950",
+          "requested_position_sec": 600,
+          "before_position_sec": 600,
+          "after_position_sec": 600,
+          "subtitle_id": 1,
+          "engine_sid": "1",
+          "engine_selected_subtitle_ids": [
+            1
+          ],
+          "ui_subtitle_value": "1",
+          "window": {
+            "at_utc": "2026-10-31T13:16:57.4202259Z",
+            "target_pid": 37908,
+            "target_created_at": "2026-10-31T13:16:51.0869843Z",
+            "target_path": "D:\\MyCinema\\player-p1\\out\\recovery-reviewed-20261031\\debug\\lumora-player-p1-tauri.exe",
+            "target_sha256": "0dc39e91f98ecbf5e53d2133a1a93ad48cd1a8ddc6dd358fd441a3d8f4f25c3d",
+            "window_hwnd": 7931302,
+            "window_title": "Lumora Player P1",
+            "window_class": "Tauri Window",
+            "visible": true,
+            "video_hwnd": 9308710,
+            "video_pid": 36860,
+            "foreground_before_hwnd": 7931302,
+            "foreground_before_pid": 37908,
+            "standard_activation_attempted": false,
+            "standard_activation_result": null,
+            "foreground_after_hwnd": 7931302,
+            "foreground_after_pid": 37908,
+            "passed": true
+          },
+          "helper": {
+            "created_at": "2026-10-31T13:16:52.8661230Z",
+            "path": "C:\\Users\\Dr.FUT\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+            "pid": 36860,
+            "parent_pid": 37908,
+            "command_line": "\"C:\\Users\\Dr.FUT\\AppData\\Local\\Programs\\Python\\Python314\\python.exe\" D:\\MyCinema\\player-p1\\host\\tauri-window\\interactive-engine.py --parent-hwnd 1379516 --host-hwnd 7931302 --media file:///C:/Users/Dr.FUT/Videos/%E6%B5%8B%E8%AF%95%E8%A7%86%E9%A2%91/%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%832[HDR+%E6%9D%9C%E6%AF%94%E8%A7%86%E7%95%8C%E5%8F%8C%E7%89%88%E6%9C%AC][%E5%9B%BD%E8%8B%B1%E5%A4%9A%E9%9F%B3%E8%BD%A8+%E4%B8%AD%E8%8B%B1%E5%AD%97%E5%B9%95].The.Wandering.Earth.II.2023.BluRay.2160p.DTS-HD.MA.5.1.DoVi.HDR-DreamHD/The.Wandering.Earth.II.2023.BluRay.2160p.DTS-HD.MA.5.1.DoVi.HDR-DreamHD.mkv"
+          },
+          "image": "subtitle-sid-1.png",
+          "image_sha256": "0cc8d892e68e37b75a9c1dc624817b6c66437b6800ae69505ce4b5e3197c7acb",
+          "status": "NOT VERIFIED",
+          "note": "Identity/position gates passed; visual content review still required"
+        }
+      ],
+      "files": [
+        {
+          "file": "baseline-reference.json",
+          "sha256": "4a9cbef50a75ee4d8550e420a8ba26c5e44e6dc9dd6b15e5ca7eca9e765b574e"
+        },
+        {
+          "file": "bridge-result-0cf2d952-3bcb-4ceb-936c-e41934efa950.json",
+          "sha256": "d679e7b1505b88459a1d803fb8335f9241662e45755afd47f0e115013e8b709d"
+        },
+        {
+          "file": "bridge-result.json",
+          "sha256": "d679e7b1505b88459a1d803fb8335f9241662e45755afd47f0e115013e8b709d"
+        },
+        {
+          "file": "database-before.json",
+          "sha256": "aa107910e095dceac61be9c6558511f315ff42cfb8bc11dc52f1382aa3aa7f33"
+        },
+        {
+          "file": "driver-execution.json",
+          "sha256": "d1fe6151dcdc100ac5edf9cd0acd1f8ba5d753ffd5642f32dabbd0d66db2d25b"
+        },
+        {
+          "file": "engine-result-36860.json",
+          "sha256": "139f2033a1fc62c961b631ed79f73a06088f00d8b1303b092c55a24bf29b59df"
+        },
+        {
+          "file": "engine-result.json",
+          "sha256": "139f2033a1fc62c961b631ed79f73a06088f00d8b1303b092c55a24bf29b59df"
+        },
+        {
+          "file": "events.db",
+          "sha256": "2b1200687449690ce7fcb7c9c1dae95d1d2d8a0fa05f7e47e739de48bab91bc6"
+        },
+        {
+          "file": "events.ndjson",
+          "sha256": "e4e11ca269f76c8c3b3fdf5cb40be60b76e194f132dca92426b22fcf9bd7a17f"
+        },
+        {
+          "file": "frontend-result.json",
+          "sha256": "9c6776a95d98cc7d1e470c98bd7d3d383940bdc124528cd5c10d25949c66b1a2"
+        },
+        {
+          "file": "initial-helper-identity.json",
+          "sha256": "bb946c3f16207dcd820dbd218aab121af25bacba1e61a88e634c7e0427e990c6"
+        },
+        {
+          "file": "launch.json",
+          "sha256": "2b7c5e3de92ff1fd0d215bffd8458dff01f72d27509df6b90939d713aeef945c"
+        },
+        {
+          "file": "open-result.json",
+          "sha256": "57fb5c85fe1950cffa24849f23f93cbb38532baf78b95624101ee18050c8be15"
+        },
+        {
+          "file": "preflight-window.json",
+          "sha256": "8e24ea09d3ea3a685233bb3899a3cfbe2f9f170f70e92a7f2b1ce4b3cb045aef"
+        },
+        {
+          "file": "request.json",
+          "sha256": "a4757aa7cd49172d6cc442574a2acfda332062cb3cd2cd60455959f70111027c"
+        },
+        {
+          "file": "result.json",
+          "sha256": "5c5a59562075fe24dbda433a95c471c59794c17706351feb8d9bae9bf135a9ae"
+        },
+        {
+          "file": "seed.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "seed.stdout.log",
+          "sha256": "0f36f640041a698a3f92b82527f9091423ba8025bf4e3180385b0e45f193ffb8"
+        },
+        {
+          "file": "setup.log",
+          "sha256": "43b1e97477b98a4c148d17e6e53cdac52af4dcd025ab360c57d32366e0632d67"
+        },
+        {
+          "file": "source-hashes.json",
+          "sha256": "5dd0501c38a68e65c7c8cb0b7d7623fb9411158d8c85245c1db70c018279427b"
+        },
+        {
+          "file": "subtitle-sid-1-after-window.json",
+          "sha256": "3e3e99eda878fafb2760c9791df5813224d1eeeb6fe45a6fab2a743880844552"
+        },
+        {
+          "file": "subtitle-sid-1-capture.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "subtitle-sid-1-evidence.json",
+          "sha256": "6139de69436be8a974b745ac093422337944523eabba116fccdc4a38de8382ae"
+        },
+        {
+          "file": "subtitle-sid-1-window.json",
+          "sha256": "9afd40083d39fd34a0ea9861b0eb5660406181324ac1a4b13653a7574e8e44b8"
+        },
+        {
+          "file": "subtitle-sid-1.png",
+          "sha256": "0cc8d892e68e37b75a9c1dc624817b6c66437b6800ae69505ce4b5e3197c7acb"
+        },
+        {
+          "file": "subtitle-sid-2-capture.log",
+          "sha256": "42184e8df4c858bb7b616949eeb1bc30f21cdfde0f21e659da6dcf83667ba053"
+        },
+        {
+          "file": "subtitle-sid-2-window.json",
+          "sha256": "6ed6fae0a6529f12150bcf6566567c7e677638e3e89107dc1e60abed13a30503"
+        },
+        {
+          "file": "visual-review.json",
+          "sha256": "ccf873822ca1b24b7954c9ba3f3e35181b17dfc4a652cd2494b90c08e578f49a"
+        }
+      ]
+    },
+    {
+      "folder": "evidence/local/final-visual-confirmed-cue-hdr-RNP45i",
+      "run_id": "c4c42884-73e7-42aa-85c1-83ed4701536c",
+      "status": "BLOCKED",
+      "driver_exit_code": 0,
+      "host_exit_code": 0,
+      "git_status_unchanged": true,
+      "controlled_fault_injection": "NOT EXECUTED",
+      "error": "Error: MANUAL_FOREGROUND_NOT_AVAILABLE: no capture/playback performed",
+      "screenshots": [],
+      "files": [
+        {
+          "file": "baseline-reference.json",
+          "sha256": "4a9cbef50a75ee4d8550e420a8ba26c5e44e6dc9dd6b15e5ca7eca9e765b574e"
+        },
+        {
+          "file": "cue-selection.json",
+          "sha256": "e5f3850e1b936cd7a4cf41da5b90edb90ec03bdcdab402b7b8049a79665a11d0"
+        },
+        {
+          "file": "database-before.json",
+          "sha256": "aa107910e095dceac61be9c6558511f315ff42cfb8bc11dc52f1382aa3aa7f33"
+        },
+        {
+          "file": "driver-execution.json",
+          "sha256": "aaec4cc7e62ca893301470c895c8460eb076bc20cbc794521d7a9704721ed25e"
+        },
+        {
+          "file": "events.db",
+          "sha256": "56dc564fff79d0117ec193eb6dd1f3e293294c46f497b5711e4845772a525f61"
+        },
+        {
+          "file": "events.db-shm",
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        {
+          "file": "events.db-wal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "launch.json",
+          "sha256": "8ebb4519165bb23120666c1bf7e109b3171e24cd68d5b1e5cae7c1e3aea85509"
+        },
+        {
+          "file": "manual-foreground-1-window.json",
+          "sha256": "fd370c76a965274dd290a6a6759a6efb6a7aa6b2020be0bf75111f6b68ded8ae"
+        },
+        {
+          "file": "manual-foreground-10-window.json",
+          "sha256": "e871b800a7c382eb9236aee5f91951efc66be52919f6abf5d5f5228f7d2cfe82"
+        },
+        {
+          "file": "manual-foreground-11-window.json",
+          "sha256": "4f8c967f29c47e462a2244b78d022133e6c3c869e864b6d02a4cc0d04bc427e3"
+        },
+        {
+          "file": "manual-foreground-12-window.json",
+          "sha256": "efc79677d2a1647598b041842a7e8b6ddec2767fd37964130bd0a9eeaeecdfb9"
+        },
+        {
+          "file": "manual-foreground-13-window.json",
+          "sha256": "30e0da04609e259e56e5f260e9ffaac9ef81b0a68beb1717ab051563f088426c"
+        },
+        {
+          "file": "manual-foreground-14-window.json",
+          "sha256": "f969cc714a4a600ad6ae4bddbbc1268c6e8189df14046bac7c6ce816d82f52ca"
+        },
+        {
+          "file": "manual-foreground-15-window.json",
+          "sha256": "989286eb51d12bc5a544b9147405d0d7f834ccd0bf4a1ebd9d5f8f6f6296445c"
+        },
+        {
+          "file": "manual-foreground-16-window.json",
+          "sha256": "bfcb7c5fd46df29b1cacb8a70539c639983915097fda4d69be581280e5cc311a"
+        },
+        {
+          "file": "manual-foreground-17-window.json",
+          "sha256": "e4483995246e40bd0d4a93a58b60a5043c791b63297729042bc6687cfe27a956"
+        },
+        {
+          "file": "manual-foreground-18-window.json",
+          "sha256": "10b8dd53b1fb1bd3e2caa0590804de6a6b4756729e3cc87a4b5adbf13f330c8f"
+        },
+        {
+          "file": "manual-foreground-19-window.json",
+          "sha256": "5cbf3977c5ced6382a17d0fbf284c368997252c15a39d44e78eafd894666eef0"
+        },
+        {
+          "file": "manual-foreground-2-window.json",
+          "sha256": "9fb2e99450d827f3794f16a4bdd6bd8d43f5b59acda001bbcf4807715b27829a"
+        },
+        {
+          "file": "manual-foreground-20-window.json",
+          "sha256": "e269727c594423849fa9bab078a79a4d7d6f89a8484e5328444a83bc8ba2cae6"
+        },
+        {
+          "file": "manual-foreground-21-window.json",
+          "sha256": "96424953c5320acbcf616db0e3ba79d05c47dfe504f49a98d8278cdf485143b6"
+        },
+        {
+          "file": "manual-foreground-22-window.json",
+          "sha256": "28efc14af82f62392784e04927d1a0f483032b61d21678304aee7965e2bbbc5f"
+        },
+        {
+          "file": "manual-foreground-23-window.json",
+          "sha256": "4e01ce9e8a452472e88e25afe0991abca82e71258c856bd0975c0dfbe3a24496"
+        },
+        {
+          "file": "manual-foreground-24-window.json",
+          "sha256": "6051055b5718e351752b0ed1683ef0ff6ae91d511f24ad2853d5b943cadc3af9"
+        },
+        {
+          "file": "manual-foreground-25-window.json",
+          "sha256": "73b0f7de6b1e711f8ee47b5e499e8ecc3c954087c0e85bedb2710c396b558350"
+        },
+        {
+          "file": "manual-foreground-26-window.json",
+          "sha256": "fc507ee8bb18a120c2af30384ba034f1c5952fdad1d09bde1cf6a7cdece2f89e"
+        },
+        {
+          "file": "manual-foreground-27-window.json",
+          "sha256": "5bd1a121feaaf0feee2f5c78f40e158ad46a124486423b411e754dd7dbfa8ad5"
+        },
+        {
+          "file": "manual-foreground-28-window.json",
+          "sha256": "d47eb35a23a3f7307c3e03e03aff49c1ec0d4d29b8f7dd639baf38f8cfd7afee"
+        },
+        {
+          "file": "manual-foreground-29-window.json",
+          "sha256": "392130fce4062e0ff50214c2a12eaf54bd5893f88e61cde11d5c3e9bf880ca96"
+        },
+        {
+          "file": "manual-foreground-3-window.json",
+          "sha256": "80539e5b5ee02379fffccfa6e4e82cbb94fee35ad5929e653c2d69abdfd6043b"
+        },
+        {
+          "file": "manual-foreground-30-window.json",
+          "sha256": "1e2532a29ffd46bc6fcc2f6e42c502370d6f5a021193400c94289517af0eff7e"
+        },
+        {
+          "file": "manual-foreground-31-window.json",
+          "sha256": "60781fb10498373dc96006a305cae043e48d8efa1b516466855c264d3bd580f6"
+        },
+        {
+          "file": "manual-foreground-32-window.json",
+          "sha256": "2762d69946ef3dbccfab28f803cfbe61ed0d4f9003ebba68af2377c832b90e3a"
+        },
+        {
+          "file": "manual-foreground-33-window.json",
+          "sha256": "ffd3c82f90f834610d079f17f7ad9ae22dad678a9b3054b7c6d007f15c2aca3c"
+        },
+        {
+          "file": "manual-foreground-34-window.json",
+          "sha256": "6036daad893debc8219f66f066ceccb6fdce25ac5b42977022880ed506c393d2"
+        },
+        {
+          "file": "manual-foreground-35-window.json",
+          "sha256": "5803ddaf1950a8110ca070497da2d6c4a166455aaab67a0b833206a7bd43decb"
+        },
+        {
+          "file": "manual-foreground-36-window.json",
+          "sha256": "d8dd826943e6b446f5e1ba8191071c25a5424f9498067830b51e72a7fbd19ed1"
+        },
+        {
+          "file": "manual-foreground-37-window.json",
+          "sha256": "a6f0dfabee2ae9c7181d7dcec281e0d63e9b48385dc5ff02633ef351ec32f844"
+        },
+        {
+          "file": "manual-foreground-38-window.json",
+          "sha256": "391d578e6ec4dbfd79fe28a8883cdc537a97ef56cee03fa20188f25e9cb6a24a"
+        },
+        {
+          "file": "manual-foreground-39-window.json",
+          "sha256": "46b59ce753dd822fbcda223116707681333eb1ce3016bfc071eeb6371e3d77c0"
+        },
+        {
+          "file": "manual-foreground-4-window.json",
+          "sha256": "da3e0dbe47af53a68d1b9b9865f6eaef699ebde3e5a8d1bae0df59097e7985dc"
+        },
+        {
+          "file": "manual-foreground-40-window.json",
+          "sha256": "84c060fe075db92fbd804cd7c92bf778193f8e95a32ad4d9e2b3ea83ce821eb4"
+        },
+        {
+          "file": "manual-foreground-41-window.json",
+          "sha256": "e8997cb9b5711096356153ffc2f55fbdfe5884f1bbed74b1ea979e1195f606ab"
+        },
+        {
+          "file": "manual-foreground-42-window.json",
+          "sha256": "dd73eb570e98137907fc719a01faad47572db604b8c99bd85b9ccd1d3c641893"
+        },
+        {
+          "file": "manual-foreground-43-window.json",
+          "sha256": "122ff9f101a794c47090c3dfe25fd5b32514f8dbda797a56f126928fb67077cf"
+        },
+        {
+          "file": "manual-foreground-44-window.json",
+          "sha256": "f9b91ac9fe385a22e731574183c0e3297f9aa8680b81b1fda7dcbc104324e289"
+        },
+        {
+          "file": "manual-foreground-45-window.json",
+          "sha256": "350c4204491447a06568e430ec313e3feef2ffc97ab2fe4e9d210de7d6bdafdf"
+        },
+        {
+          "file": "manual-foreground-46-window.json",
+          "sha256": "a9d46904569983eb19b07885e9f9f7cc8ca5fa8dc85a52ff46e9a5d0a6ddeab0"
+        },
+        {
+          "file": "manual-foreground-47-window.json",
+          "sha256": "382e6da6a4ddd83ccaeb6944d69ce8ad674041838c28d707da9a709ef4449ada"
+        },
+        {
+          "file": "manual-foreground-48-window.json",
+          "sha256": "af35f6b8c1a4f668d03be5d644e647cbe1960bfb0291bedc0aa108877185381e"
+        },
+        {
+          "file": "manual-foreground-49-window.json",
+          "sha256": "668a17e10858fb22dc783d6b618a792c3f47f162d736134c3342d3dead2d8ee6"
+        },
+        {
+          "file": "manual-foreground-5-window.json",
+          "sha256": "96a5d59bc88f08f7fa323930a919a6b3c8dfc92cc60212b78b4bf832cbaa1e69"
+        },
+        {
+          "file": "manual-foreground-50-window.json",
+          "sha256": "532a5f83755f617553ad9e031acbcd0d93abb8829de4f74827f37473df09b1fa"
+        },
+        {
+          "file": "manual-foreground-51-window.json",
+          "sha256": "482baeb09c3f911b9e0078e50435c78fc3baaa6f55fcb0c5586432d7b2bdcc0b"
+        },
+        {
+          "file": "manual-foreground-52-window.json",
+          "sha256": "ad0b7a8d9833537e01cce37dca96dca1553f9d890f52287f10ae8547d8f17546"
+        },
+        {
+          "file": "manual-foreground-53-window.json",
+          "sha256": "0f26ee2e807e0e42153d2af95992c96b4cf13a313d6fe0a86197fde8a89f3b41"
+        },
+        {
+          "file": "manual-foreground-54-window.json",
+          "sha256": "5ca92bf84032f40d56c381fea278127f312ca497c5c4972b1b974e5a6391f0b7"
+        },
+        {
+          "file": "manual-foreground-55-window.json",
+          "sha256": "b9ac1bfef2ba1dc180f7a47ee655acd5a9e20035ad16e10394a35d2fbe7a8979"
+        },
+        {
+          "file": "manual-foreground-56-window.json",
+          "sha256": "82d93cc4f8edb13e45fd79c7fea79d53544c06f763d0b105b76b1bd8ee7ceaf1"
+        },
+        {
+          "file": "manual-foreground-57-window.json",
+          "sha256": "886ff4673d71504c53ea10592a32fdf187f5171f6b797495436aa7b3c04834f1"
+        },
+        {
+          "file": "manual-foreground-58-window.json",
+          "sha256": "82dd03cbbdc5b7a6cfaadcffd4da2a2b62fc2e88109934fb0ec231563c43bbfe"
+        },
+        {
+          "file": "manual-foreground-59-window.json",
+          "sha256": "15c663a979c302272eb0763ae1fecca58fdb2f34f456358ad2b2853fa102dbe9"
+        },
+        {
+          "file": "manual-foreground-6-window.json",
+          "sha256": "03f25859240a4efdce3309c048a529ba2cf711202acf9c44ae8b2618ad2435f7"
+        },
+        {
+          "file": "manual-foreground-60-window.json",
+          "sha256": "95d68e39be9125c17054d76797c4512d0559dcb185f698f4c4ab780cc6c40f84"
+        },
+        {
+          "file": "manual-foreground-61-window.json",
+          "sha256": "53e91694b1d2d16b845722b6f40c9ad8367b378d6d9479aa5ef6a8e6aaa956fa"
+        },
+        {
+          "file": "manual-foreground-62-window.json",
+          "sha256": "4d72b2f6e93077968cbf761c496ba00aca5d6454dfa4af6f1b35c59920f24802"
+        },
+        {
+          "file": "manual-foreground-63-window.json",
+          "sha256": "b80ff0b5ebe99c9adf77a7c0828624b2355a5d61d61d55724747e37124377b8c"
+        },
+        {
+          "file": "manual-foreground-64-window.json",
+          "sha256": "c458a6c554a9204d5759fc1ea05df630398f80dd87f0b11a0507361c12e54e71"
+        },
+        {
+          "file": "manual-foreground-65-window.json",
+          "sha256": "eb1ddd6271964612a8d7f7214ed1f1bb8948eb09b3aadefb21e6573d0b675a88"
+        },
+        {
+          "file": "manual-foreground-66-window.json",
+          "sha256": "bf505849448fc4fb6fe801d7378a29bc7831f5a78a4713cab8c388302c05276e"
+        },
+        {
+          "file": "manual-foreground-67-window.json",
+          "sha256": "83d91f5d478a977e603856a174cc9b1955fbced47af000a1617473e4b8f0574e"
+        },
+        {
+          "file": "manual-foreground-68-window.json",
+          "sha256": "f4e53df4bd8697719a990f7f38a639dda2c0c057e7ed67f0b91aa74323fbb209"
+        },
+        {
+          "file": "manual-foreground-69-window.json",
+          "sha256": "d2e02fab42d80090153a589a457fba760e0258c25ea436d39bdcdfa132e603e9"
+        },
+        {
+          "file": "manual-foreground-7-window.json",
+          "sha256": "ec92b7b35767824bd474e0ff91dbde10ba4eaad8c696cca821b7935a47139bed"
+        },
+        {
+          "file": "manual-foreground-70-window.json",
+          "sha256": "6ed52ea222dedc9de2340a6f0ae9ee815b48401bdcaa5d2ab57a11f3adcaaa6c"
+        },
+        {
+          "file": "manual-foreground-71-window.json",
+          "sha256": "3407f118dcec4918f2fdee0783bc0b25d8e7502ecb1578aabf0c16a528013757"
+        },
+        {
+          "file": "manual-foreground-72-window.json",
+          "sha256": "aa7c32270cd21150bb866f580f9de629fc99fa63dbb9e71683f0473afc196c23"
+        },
+        {
+          "file": "manual-foreground-73-window.json",
+          "sha256": "ca20e553e3d8f3047da70c700b09e6667ee4e1fda1538a3509e32c3a43f3069f"
+        },
+        {
+          "file": "manual-foreground-74-window.json",
+          "sha256": "6361be8d4cb802dc9a19438cbdf1e89adab6629d7aad602641e96c8b35e348ec"
+        },
+        {
+          "file": "manual-foreground-75-window.json",
+          "sha256": "fb5b2853f7e2ca445a55b4161918f0c78d3f9572d09080ae87245e093b315a35"
+        },
+        {
+          "file": "manual-foreground-76-window.json",
+          "sha256": "2f50e60ad78cce7941d3b3e7fc0785a266f9020856a697a7de900cc54e947163"
+        },
+        {
+          "file": "manual-foreground-77-window.json",
+          "sha256": "37772c179b54fb1234849ee07162d40752d8d4b1628ce334400b8be2de267522"
+        },
+        {
+          "file": "manual-foreground-78-window.json",
+          "sha256": "b30d5e2dd62eab4da29a84c4ff7494629bbe022d322372ea2b50de528d0f1b6a"
+        },
+        {
+          "file": "manual-foreground-79-window.json",
+          "sha256": "d8ef6879f257da974029148e07636c913e9efdf5212197f203a095456c454fcf"
+        },
+        {
+          "file": "manual-foreground-8-window.json",
+          "sha256": "ee31892cfab5c5feda6436182f7c63baed48d45151e152d60831434369b75f06"
+        },
+        {
+          "file": "manual-foreground-80-window.json",
+          "sha256": "342a414ce6eb2067d993844b8b62dbee5ee92be692d81db27c1ae9c6bad980b8"
+        },
+        {
+          "file": "manual-foreground-81-window.json",
+          "sha256": "3150be2af49462ac35aafc9bedccc0242e86be2983c64a14dbefd060d5967a74"
+        },
+        {
+          "file": "manual-foreground-82-window.json",
+          "sha256": "5d54c8075d6e50756187967863d204624850f578b529dac264c743ee9324eb8b"
+        },
+        {
+          "file": "manual-foreground-83-window.json",
+          "sha256": "9f3d212a42c9c23ae315943e9e662a869220c2c6bcf537be936416d9cafc70c0"
+        },
+        {
+          "file": "manual-foreground-84-window.json",
+          "sha256": "d544130feee5d7d59044dab78918cf32c0cc1f9073e445e34348bcb9882a65f9"
+        },
+        {
+          "file": "manual-foreground-85-window.json",
+          "sha256": "b438964f31bd98d2e349f402546b33b4aa43b3884c108960f0c8fe1b62429fe8"
+        },
+        {
+          "file": "manual-foreground-86-window.json",
+          "sha256": "71f741a73584b76b2ac4b16e3503fc93477933f1253e0c3b8ebddab74353c214"
+        },
+        {
+          "file": "manual-foreground-87-window.json",
+          "sha256": "81b2956e1294337a443c3e29ce674c68d03bd337c96dd0209a91549c2c49c8a5"
+        },
+        {
+          "file": "manual-foreground-9-window.json",
+          "sha256": "0558c845150d7d2d87d91a6236034ab35ef974981a8110a694727174bcc08664"
+        },
+        {
+          "file": "manual-foreground-paused.json",
+          "sha256": "9e0ca03a83d6d00d36d17e45694cde66362baebae05cceb654f4ee7a7278491a"
+        },
+        {
+          "file": "preflight-window.json",
+          "sha256": "4c207515c4c4f90b0caba36b149e7322488f28a7ae58be16c78c6e3ec4486538"
+        },
+        {
+          "file": "request.json",
+          "sha256": "ec1564ef58e6db3ce97dff39297bd834c9a44519ddc630df117f21f145bbed77"
+        },
+        {
+          "file": "result.json",
+          "sha256": "24bd53c51bb3bc416438145f923e847efd9bddcdb2c03dfcfcc80a346b873144"
+        },
+        {
+          "file": "seed.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "seed.stdout.log",
+          "sha256": "0f36f640041a698a3f92b82527f9091423ba8025bf4e3180385b0e45f193ffb8"
+        },
+        {
+          "file": "setup.log",
+          "sha256": "e79583b84ed34dffddc5966463d223b69ee7708b2d0a05fdd0bbdf09c82393ab"
+        },
+        {
+          "file": "source-hashes.json",
+          "sha256": "5dd0501c38a68e65c7c8cb0b7d7623fb9411158d8c85245c1db70c018279427b"
+        }
+      ]
+    }
+  ],
+  "source_comparison": [
+    {
+      "path": "player-p0/contracts/protocol.mjs",
+      "previous_sha256": "b3b683c811ed4de467a2ce7a89ccb4e787cbeb2095d2814875fde22f97c312b9",
+      "current_sha256": "b3b683c811ed4de467a2ce7a89ccb4e787cbeb2095d2814875fde22f97c312b9",
+      "matches": true
+    },
+    {
+      "path": "player-p0/contracts/protocol.ts",
+      "previous_sha256": "50bfd3d7841e8c35714de28d58530118ca8441f4d116757d3bfefdc78c4321b0",
+      "current_sha256": "50bfd3d7841e8c35714de28d58530118ca8441f4d116757d3bfefdc78c4321b0",
+      "matches": true
+    },
+    {
+      "path": "player-p0/contracts/protocol.test.mjs",
+      "previous_sha256": "3baf93490abceecbf2e528c141af87970bc1cb74471435796c4e92bd084325ae",
+      "current_sha256": "3baf93490abceecbf2e528c141af87970bc1cb74471435796c4e92bd084325ae",
+      "matches": true
+    },
+    {
+      "path": "player-p1/core/player-core.mjs",
+      "previous_sha256": "419a37346a713d02a1b1a0c701486fa837da562b84e828da6a6e3cfd1ce8fef8",
+      "current_sha256": "419a37346a713d02a1b1a0c701486fa837da562b84e828da6a6e3cfd1ce8fef8",
+      "matches": true
+    },
+    {
+      "path": "player-p1/tests/core.test.mjs",
+      "previous_sha256": "e2398e2081cfc0dbfafa6d234e73f6e31cb49d30150b301a58bd30572c4a104c",
+      "current_sha256": "e2398e2081cfc0dbfafa6d234e73f6e31cb49d30150b301a58bd30572c4a104c",
+      "matches": true
+    },
+    {
+      "path": "player-p1/tests/history.integration.test.mjs",
+      "previous_sha256": "a684be5cd8f0132f4494555bcb07cbe52424a1b7b8cf1c8fe92b8328a51cd1fb",
+      "current_sha256": "a684be5cd8f0132f4494555bcb07cbe52424a1b7b8cf1c8fe92b8328a51cd1fb",
+      "matches": true
+    },
+    {
+      "path": "player-p1/integration/lumora-history-port.mjs",
+      "previous_sha256": "c251ecfa488dcf8486e47b0ca1d010edc20e2d2d10f38c39985a64eff2401f11",
+      "current_sha256": "c251ecfa488dcf8486e47b0ca1d010edc20e2d2d10f38c39985a64eff2401f11",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/src/interactive.rs",
+      "previous_sha256": "f585a83340ea0a52c6d998f14ef65aa46b1807a698a66e9636f8cef3b9ad4ce8",
+      "current_sha256": "f585a83340ea0a52c6d998f14ef65aa46b1807a698a66e9636f8cef3b9ad4ce8",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/interactive-engine.py",
+      "previous_sha256": "ec2c0a737202d25e883d5c79ee50a802f3be7894c175c801316714978029ada8",
+      "current_sha256": "ec2c0a737202d25e883d5c79ee50a802f3be7894c175c801316714978029ada8",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/interactive-bridge.mjs",
+      "previous_sha256": "5a181a7fb6603524c58a9c0cd597637139b6d83dcdad7b699faa4ef32a99ef8b",
+      "current_sha256": "5a181a7fb6603524c58a9c0cd597637139b6d83dcdad7b699faa4ef32a99ef8b",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/track_selection.py",
+      "previous_sha256": "0d93bc4733af16bbe63382e20746d606903ab708f80715a402e68ca15dc18a03",
+      "current_sha256": "0d93bc4733af16bbe63382e20746d606903ab708f80715a402e68ca15dc18a03",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/track_selection_test.py",
+      "previous_sha256": "84cb5c0a73b33e8cd894a57ccce4eb485bc92889d66f87d0b32d6529592339f6",
+      "current_sha256": "84cb5c0a73b33e8cd894a57ccce4eb485bc92889d66f87d0b32d6529592339f6",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/ui/player.mjs",
+      "previous_sha256": "88df59fcd38f5e26efda04e8244d74fc20eccec8670482b6ec8ae60fd3d60530",
+      "current_sha256": "88df59fcd38f5e26efda04e8244d74fc20eccec8670482b6ec8ae60fd3d60530",
+      "matches": true
+    },
+    {
+      "path": "player-p1/host/tauri-window/ui/track-select-model.mjs",
+      "previous_sha256": "38c9dba31719ce020ea6bbe81b66077980be7ac92c06add3ae2933b43419d969",
+      "current_sha256": "38c9dba31719ce020ea6bbe81b66077980be7ac92c06add3ae2933b43419d969",
+      "matches": true
+    },
+    {
+      "path": "player-p1/tests/track-select-model.test.mjs",
+      "previous_sha256": "a313b38e387cda78fb381f952456080b1c06cbf649ea41d2b010438a447ed925",
+      "current_sha256": "a313b38e387cda78fb381f952456080b1c06cbf649ea41d2b010438a447ed925",
+      "matches": true
+    },
+    {
+      "path": "player-p1/probes/track-recovery-acceptance.mjs",
+      "previous_sha256": "281fa9eebeeee66875b5fd36f583278b09897bd95f5aec00c2e389addba931d4",
+      "current_sha256": "281fa9eebeeee66875b5fd36f583278b09897bd95f5aec00c2e389addba931d4",
+      "matches": true
+    },
+    {
+      "path": "player-p1/PLAN.md",
+      "previous_sha256": "ed8f02c4cd617c737042204215d7321d736c460828dbe051f827e457560f09e6",
+      "current_sha256": "319f217447ea8d8812509a52647621deccc59fee27683cebdd34ca5ab01dbec4",
+      "matches": false
+    },
+    {
+      "path": "player-p1/README.md",
+      "previous_sha256": "a5702f099e76742561b4b408b68d497013c650d3c72eba999b65d7d38c8c0d14",
+      "current_sha256": "4e91b538d151ef5f6b0c7a52e8d6a426066f3633c0b39f14ef8b4bc0497640d9",
+      "matches": false
+    },
+    {
+      "path": "player-p1/reports/26-track-selection-implementation-20261031.md",
+      "previous_sha256": "ad9b224801e6c649d6cdf4556af9bde3e8860316b22e384939a0dcaec0167fcf",
+      "current_sha256": "ad9b224801e6c649d6cdf4556af9bde3e8860316b22e384939a0dcaec0167fcf",
+      "matches": true
+    },
+    {
+      "path": "player-p1/reports/27-real-tracks-and-engine-recovery-20261031.md",
+      "previous_sha256": "0bededab1f3d2c4951c385da37002665bf8cb64fa5b5164f4997d83cc861c5cc",
+      "current_sha256": "0bededab1f3d2c4951c385da37002665bf8cb64fa5b5164f4997d83cc861c5cc",
+      "matches": true
+    },
+    {
+      "path": ".rc-runtime/capture-p1-window.ps1",
+      "previous_sha256": "6d702911acd1766832ac81e65dbea97a3ced93c05fbb747960aa1fc1e0254898",
+      "current_sha256": "6d702911acd1766832ac81e65dbea97a3ced93c05fbb747960aa1fc1e0254898",
+      "matches": true
+    }
+  ],
+  "files": [
+    {
+      "path": "player-p1/PLAN.md",
+      "sha256": "319f217447ea8d8812509a52647621deccc59fee27683cebdd34ca5ab01dbec4"
+    },
+    {
+      "path": "player-p1/README.md",
+      "sha256": "4e91b538d151ef5f6b0c7a52e8d6a426066f3633c0b39f14ef8b4bc0497640d9"
+    },
+    {
+      "path": "player-p1/reports/29-final-visual-acceptance-20261031.md",
+      "sha256": "327685005220bb268b727f6c46ba58ec9be2aa49a002b878466c3aa261d1c014"
+    },
+    {
+      "path": ".rc-runtime/p1-final-visual-20261031.mjs",
+      "sha256": "c9844f636a4924da74ffa1d6e81b0bb1e2c26e006c5fd45d81101ba3286fa76d"
+    },
+    {
+      "path": ".rc-runtime/p1-final-visual-20261031-r2.mjs",
+      "sha256": "062fddbc8355474f0fcc5a38a33e48fc4fe155c208ae486edb5098fb670b3e49"
+    },
+    {
+      "path": ".rc-runtime/p1-visual-preflight-20261031-r2.ps1",
+      "sha256": "c3de9f567e16eaae7752240273614bbc3d266b4f6123ec925cc07ac8d441c28c"
+    },
+    {
+      "path": ".rc-runtime/capture-p1-window.ps1",
+      "sha256": "6d702911acd1766832ac81e65dbea97a3ced93c05fbb747960aa1fc1e0254898"
+    }
+  ],
+  "protection": {
+    "git_status_unchanged_in_both_runs": true,
+    "old_binary_and_evidence_preserved": true,
+    "staged_paths": [
+      ".gitignore",
+      "docs/adr/ADR-0035-lumora-cloud-boundaries.md"
+    ],
+    "no_name_based_kill": true,
+    "final_process_query_matching_count": 0,
+    "ignored": [
+      "P0/P1: .git/info/exclude:2 /*",
+      ".rc-runtime: .gitignore:23 /.rc-runtime/"
+    ]
+  }
+}

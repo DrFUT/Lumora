@@ -1,0 +1,17 @@
+✔ open contract accepts Lumora context and rejects credentials/resume (2.3083ms)
+✔ commands are session-scoped and bounded (0.1908ms)
+✔ events are contiguous, deduplicated and terminal (2.3357ms)
+✔ event validator rejects unsafe error and invalid ordering data (0.1821ms)
+✔ core owns state transitions and records started once (8.0643ms)
+✔ core rejects invalid transition and keeps session isolation (0.7547ms)
+✔ reopening after a terminal state records started for the new session (0.266ms)
+✔ open failure disposes engine, emits sanitized error, and leaves no active playback (6.7117ms)
+✔ close is idempotent and does not dispose twice (0.3057ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.996

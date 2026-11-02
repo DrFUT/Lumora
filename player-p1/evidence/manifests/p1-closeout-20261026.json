@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "generated_at_utc": "2026-10-26T05:19:47.252250+00:00",
+  "overall_status": "PARTIAL",
+  "p3_started": false,
+  "release_clearance": "NOT CLEARED",
+  "scope": "Final reports and lab evidence only; no Core/main-project/PotPlayer change, no app rebuild/version increment/package/archive/old-file cleanup",
+  "basic_ui": {
+    "status": "MISSING",
+    "evidence": "evidence/manifests/closeout-source-audit-20261026.json"
+  },
+  "audibility": {
+    "status": "PASS (human-confirmed audible on this run only)",
+    "device_model": "NOT CONFIRMED",
+    "channel_correctness": "NOT VERIFIED",
+    "language_switch_correctness": "NOT VERIFIED"
+  },
+  "visible_video": {
+    "status": "FAIL",
+    "image_review": "frame-01.png and frame-06.png show WebView harness text, not movie video",
+    "root_cause": "NOT ESTABLISHED; sibling/child composition or z-order is a hypothesis only"
+  },
+  "subtitle_visibility": {
+    "status": "BLOCKED / NOT VERIFIED",
+    "condition": "Visible video surface is absent; selected sid does not establish rendered subtitles"
+  },
+  "hdr_actual_display": {
+    "status": "BLOCKED / NOT VERIFIED",
+    "condition": "No visible video; two active EDID monitors, mapping of playback window to HDR output and actual swapchain/metadata unverified"
+  },
+  "automated_harness": {
+    "status": "PASS",
+    "acceptance_scope": "IPC/engine notifications/session/SQLite/replay/shutdown only; no visible video assertion",
+    "checks": {
+      "ordinary_exit": true,
+      "frontend_ipc": true,
+      "request_session_correlation": true,
+      "terminal": true,
+      "independent_replay": true,
+      "engine": true,
+      "history": true,
+      "sequence": true,
+      "context_and_sqlite": true,
+      "terminal_boundary": true,
+      "child_exit": true
+    },
+    "host_exit_code": 0,
+    "session_id": "1699ff84-9e01-4b1c-b816-1dfb58750c00"
+  },
+  "prior_results": "p1-targeted-20261026.json retained unchanged; prior playback PASS does not establish visible video or complete frontend controls",
+  "license_metadata": {
+    "locked_packages": 418,
+    "cached_metadata_missing": 133,
+    "target_linked_packages": "NOT DETERMINED; lock includes non-Windows/build/test entries",
+    "final_notice_bundle": "MISSING",
+    "exact_corresponding_source_bundle": "MISSING"
+  },
+  "remaining": [
+    "Visible Tauri video surface fails actual observation.",
+    "No complete frontend control panel or wired Core.control-to-real-engine route.",
+    "Subtitle visibility, actual HDR, audio device/channel/language correctness unverified.",
+    "Host/bridge external kill, long-run and long-stall tests still unverified.",
+    "401/404 remain generic ENGINE_PLAYBACK_FAILED; recovery explicit new session from start.",
+    "Distribution license/source/NOTICE/runtime obligations unclosed."
+  ],
+  "artifacts": [
+    {
+      "path": "reports\\16-p1-final-scope-review.md",
+      "bytes": 15754,
+      "sha256": "7c04c864a6361a3257a562e1668f7d74211ed51227dd3f585e5bddc1aaa6acd3"
+    },
+    {
+      "path": "reports\\17-distribution-obligations.md",
+      "bytes": 8483,
+      "sha256": "e9c9f452d74a4d967f280b61e7858552b5afeaee2f5a1d5293e3b37b2dcc20dd"
+    },
+    {
+      "path": "evidence\\manifests\\closeout-source-audit-20261026.json",
+      "bytes": 1843,
+      "sha256": "91434c80ae2d7080ee42a23c26db9540ea37bee48802704471b15ae8ae98262c"
+    },
+    {
+      "path": "evidence\\manifests\\p1-targeted-20261026.json",
+      "bytes": 42683,
+      "sha256": "7207f3f2b752e4c5b82806e66974516613ffe46c2a3b3c9f4f2ef5f95348bb18"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\human-and-image-review.json",
+      "bytes": 1707,
+      "sha256": "e76be418bf05fe9e2aa79cbef72fb4141a35bd5f271f63c23775da9754a30eaf"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\result.json",
+      "bytes": 4231,
+      "sha256": "68ee1d894a4f3526f54378d9eb3c6c4d4da6087af806c0a9d2ae459b53cb1660"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\runner.stdout.log",
+      "bytes": 1045,
+      "sha256": "7055d4ffb8baae84e2e4627de4a9b73baca42386fc4d42d5e4d7d4616ed44ce2"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\runner.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\frame-00.png",
+      "bytes": 24564,
+      "sha256": "847efd029a1e04e23694b81dbc1e3239aa40732e0da7fa10ca4926125d31dfe1"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\frame-01.png",
+      "bytes": 20302,
+      "sha256": "db70ab6df4fbd1245f7ff26665eef50fd90d8222602f110a1dc8a540f17887d9"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\frame-02.png",
+      "bytes": 20302,
+      "sha256": "db70ab6df4fbd1245f7ff26665eef50fd90d8222602f110a1dc8a540f17887d9"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\frame-03.png",
+      "bytes": 20302,
+      "sha256": "db70ab6df4fbd1245f7ff26665eef50fd90d8222602f110a1dc8a540f17887d9"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\frame-04.png",
+      "bytes": 20302,
+      "sha256": "db70ab6df4fbd1245f7ff26665eef50fd90d8222602f110a1dc8a540f17887d9"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\frame-05.png",
+      "bytes": 20302,
+      "sha256": "db70ab6df4fbd1245f7ff26665eef50fd90d8222602f110a1dc8a540f17887d9"
+    },
+    {
+      "path": "evidence\\local\\av-observation-20261026T050229096\\frame-06.png",
+      "bytes": 34440,
+      "sha256": "1fa7b020123b4c1dd51cfc46185fdc83a99e88dd939b5037a8c3780f5c004411"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\request.json",
+      "bytes": 661,
+      "sha256": "a719873c4a0c9f2c93859062db03c8b481685b9b0296bb73bf84a8cc43825827"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\frontend-result.json",
+      "bytes": 800,
+      "sha256": "bdf38c6c61ec6cb04b2a95fdd7b8e36e85d06ad61ee01e43d94a2f65f899cfc2"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\open-result.json",
+      "bytes": 207,
+      "sha256": "726b4a51b775154747e7bc04ca80a842dde67763e3d798a608629f143f019f82"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\engine-result.json",
+      "bytes": 93481,
+      "sha256": "c0d00f1406aa1506f1cba1801f13ef959d9f2c8e51342cfd2ef9b6d3042512b9"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\bridge-result.json",
+      "bytes": 7169,
+      "sha256": "d4ac0306581d6bb7ed29df770e2aa4a3e6de2ce8abe7005e060945c26171b371"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\run-result.json",
+      "bytes": 110551,
+      "sha256": "646b22137f0f7b6e8ec05bab828e0b4a1f9804c4f419e5758dc6d582677499ab"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\events.ndjson",
+      "bytes": 15721,
+      "sha256": "93b4ba1afb6a70dc68136f9a5396769c83c2033517994c0176b1e201f2d45bc9"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\setup.log",
+      "bytes": 2792,
+      "sha256": "bdd28abde50b961e89e2d5603d72540842b310d641a57beac26b09b7e4d56f0a"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence\\local\\tauri-bridge-capabilities-20261026T050230-c05861\\events.db",
+      "bytes": 53248,
+      "sha256": "6acb993f713794c61cb33f7c0b9f9103e1088b1507e047289e99f34fef5113ef"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\ffmpeg-legal.html",
+      "bytes": 10686,
+      "sha256": "cd51dc25f9e3200b1e3953aee036f499ed51f01f7ba30563873186cb3f870eda"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\result.json",
+      "bytes": 254146,
+      "sha256": "ee95d746506358bc04b4b1da79ff5476dc048cdb468a6375934552144ee08751"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\tao-0.37.1-LICENSE",
+      "bytes": 11323,
+      "sha256": "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\tao-0.37.1-LICENSE.spdx",
+      "bytes": 793,
+      "sha256": "02b6448337b757772d90e5f31caaa0f9e6afaad2221c01771d0a3deaa4d4196c"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\tauri-2.12.0-LICENSE-APACHE-2.0",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\tauri-2.12.0-LICENSE-MIT",
+      "bytes": 1090,
+      "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\tauri-runtime-wry-2.12.0-LICENSE-APACHE-2.0",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\tauri-runtime-wry-2.12.0-LICENSE-MIT",
+      "bytes": 1090,
+      "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\vc-runtime-distribution.html",
+      "bytes": 60515,
+      "sha256": "9b9b98dc924bc042cb9148065bc5ef09001645894c0d16810baa4cb225f4425f"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\webview2-distribution.html",
+      "bytes": 91523,
+      "sha256": "167620a25170d50b20b33ad69a6e582141127e0fb5a86fcd064fa2fa554d1f14"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\wry-0.57.0-LICENSE-APACHE",
+      "bytes": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\wry-0.57.0-LICENSE-MIT",
+      "bytes": 1121,
+      "sha256": "ef88893533af22ffbb68ceef0724ba1389518df26165a34f3c99ad30b884df4f"
+    },
+    {
+      "path": "evidence\\local\\license-review-20261026T050653\\wry-0.57.0-LICENSE.spdx",
+      "bytes": 833,
+      "sha256": "26235c41e314fb0da35b33b2bb5bcbc4dd523839f8eeca52efcd43586f441fb5"
+    },
+    {
+      "path": "evidence\\local\\license-reference-retry-20261026\\ffmpeg-LICENSE.txt",
+      "bytes": 4352,
+      "sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8"
+    },
+    {
+      "path": "evidence\\local\\license-reference-retry-20261026\\mpv-Copyright.txt",
+      "bytes": 4096,
+      "sha256": "bfe9ee4cceabcb8ecbfadf208d04156f73d801e6a57369a5606bb8341e204a23"
+    },
+    {
+      "path": "evidence\\local\\license-reference-retry-20261026\\result.json",
+      "bytes": 803,
+      "sha256": "4709594f1d0e8f99769fd7aa716dc2414410df9101c58925cbb586f7e9d4bcf3"
+    },
+    {
+      "path": "evidence\\local\\license-texts-20261026\\result.json",
+      "bytes": 713,
+      "sha256": "cc10df05cef6a217f01dbb6f4f2dddcfdddc944173e37c819073fa26aecba694"
+    }
+  ]
+}

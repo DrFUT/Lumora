@@ -1,0 +1,12 @@
+✔ PlayerCore events traverse EventBridge and persist in isolated SQLite (33.0539ms)
+✔ event bridge persists receipts and deduplicates across restart and processes (136.6868ms)
+✔ event bridge rejects conflicting IDs, sequence gaps, and isolates sessions (26.5929ms)
+✔ started event maps to real Lumora schema and survives reopen; duplicate event is ignored (69.8783ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 369.8888

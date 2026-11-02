@@ -90,4 +90,16 @@ impl PlayerAdapter {
             PlayerAdapter::PotPlayer => PotPlayerAdapter::launch(exe, uri),
         }
     }
+
+    pub(crate) fn launch_args(&self, uri: &str) -> Result<Vec<String>, String> {
+        match self {
+            PlayerAdapter::PotPlayer => PotPlayerAdapter::launch_args(uri),
+        }
+    }
+
+    pub(crate) fn launch_with_args(&self, exe: &Path, args: &[String]) -> Launch {
+        match self {
+            PlayerAdapter::PotPlayer => PotPlayerAdapter::launch_with_args(exe, args),
+        }
+    }
 }

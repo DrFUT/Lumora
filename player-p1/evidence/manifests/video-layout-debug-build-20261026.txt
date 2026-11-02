@@ -1,0 +1,4 @@
+   Compiling tauri-runtime-wry v2.12.0
+   Compiling tauri v2.12.0
+   Compiling lumora-player-p1-tauri v0.0.1 (D:\MyCinema\player-p1\host\tauri-window)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 29.89s

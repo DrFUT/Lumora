@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-updater-version"
+description = "Enables the updater_version command without any pre-configured scope."
+commands.allow = ["updater_version"]
+
+[[permission]]
+identifier = "deny-updater-version"
+description = "Denies the updater_version command without any pre-configured scope."
+commands.deny = ["updater_version"]

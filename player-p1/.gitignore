@@ -1,0 +1,10 @@
+/deps/
+/out/
+/\.cargo-target-ipc-closure/
+/evidence/local/
+*.db
+*.db-*
+*.log
+config/*-local.json
+config/*.secrets.json
+evidence/manifests/*-local.json

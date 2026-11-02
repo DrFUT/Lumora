@@ -1,0 +1,19 @@
+✔ PlayerCore events traverse EventBridge and persist in isolated SQLite (56.0534ms)
+✔ core owns state transitions and records started once (6.9865ms)
+✔ core rejects invalid transition and keeps session isolation (0.4242ms)
+✔ reopening after a terminal state records started for the new session (0.4428ms)
+✔ event bridge persists receipts and deduplicates across restart and processes (204.1655ms)
+✔ event bridge rejects conflicting IDs, sequence gaps, and isolates sessions (27.3728ms)
+✔ exact history projection is atomic, session-idempotent and maps selected non-primary media (310.2215ms)
+✔ started event maps to real Lumora schema and survives reopen; duplicate event is ignored (70.4979ms)
+✔ IPC replay checks its event while another process receives live progress (173.1866ms)
+✔ open failure disposes engine, emits sanitized error, and leaves no active playback (4.605ms)
+✔ close is idempotent and does not dispose twice (0.4532ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 492.2252

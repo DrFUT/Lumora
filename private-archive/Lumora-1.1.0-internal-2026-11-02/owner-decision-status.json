@@ -1,0 +1,15 @@
+{
+  "status": "DEFERRED",
+  "scope": "Three first-party Python files in owner-decision-DRAFT.md",
+  "allRightsReserved": "RETAINED",
+  "gplGrantAdded": false,
+  "publicDistribution": "BLOCKED_PENDING_REVIEW",
+  "privateRepositoryBackup": "ALLOWED_FOR_INTERNAL_USE",
+  "reopenBefore": [
+    "public release",
+    "providing files to third parties",
+    "expanded distribution"
+  ],
+  "sha256Inventory": "owner-decision-DRAFT.md",
+  "thirdPartyObligations": "RETAINED_AND_REQUIRED"
+}

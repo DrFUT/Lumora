@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 1,
+  "generated_at": "2026-10-26T04:30:02.072331+00:00",
+  "scope": "player-p1 isolated debug harness; no production integration",
+  "runs": [
+    {
+      "scenario": "normal",
+      "status": "PASS",
+      "evidence": "evidence\\local\\tauri-bridge-normal-20261025T045746-5369c1\\run-result.json",
+      "sha256": "a94c7281f02a9c91562fbea900e1c7ced2de54cf14b34a9f448496b3bcfbcb0c",
+      "exit_code": 0,
+      "timed_out": false,
+      "checks": {
+        "ordinary_exit": true,
+        "frontend_ipc": true,
+        "request_session_correlation": true,
+        "terminal": true,
+        "independent_replay": true,
+        "engine": true,
+        "history": true,
+        "sequence": true,
+        "child_exit": true
+      },
+      "session_id": "bb8fd9b3-3436-4537-962c-7fe52e02d8de",
+      "event_types": [
+        "stateChanged",
+        "stateChanged",
+        "started",
+        "stateChanged",
+        "progress",
+        "stateChanged",
+        "progress",
+        "stateChanged",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "stopped"
+      ],
+      "database_receipt_count": 21,
+      "history_count": 1
+    },
+    {
+      "scenario": "restart",
+      "status": "PASS",
+      "evidence": "evidence\\local\\tauri-bridge-normal-20261025T050405-f307de\\run-result.json",
+      "sha256": "8ee88114e5c9d5a97ebec2112311d703bd95a6b4552eb7b4bc66e59d4b102b9f",
+      "exit_code": 0,
+      "timed_out": false,
+      "checks": {
+        "ordinary_exit": true,
+        "frontend_ipc": true,
+        "request_session_correlation": true,
+        "terminal": true,
+        "independent_replay": true,
+        "engine": true,
+        "history": true,
+        "sequence": true,
+        "child_exit": true
+      },
+      "session_id": "ad1896e9-baf1-4280-bd88-e9bf11f6b394",
+      "event_types": [
+        "stateChanged",
+        "stateChanged",
+        "started",
+        "stateChanged",
+        "progress",
+        "stateChanged",
+        "progress",
+        "stateChanged",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "stopped"
+      ],
+      "database_receipt_count": 42,
+      "history_count": 2
+    },
+    {
+      "scenario": "eof",
+      "status": "PASS",
+      "evidence": "evidence\\local\\tauri-bridge-eof-20261025T050415-947476\\run-result.json",
+      "sha256": "8b9776c93a1178b710acb49ea57c48de49acd4475779c161a4773057e2172ca5",
+      "exit_code": 0,
+      "timed_out": false,
+      "checks": {
+        "ordinary_exit": true,
+        "frontend_ipc": true,
+        "request_session_correlation": true,
+        "terminal": true,
+        "independent_replay": true,
+        "engine": true,
+        "history": true,
+        "sequence": true,
+        "child_exit": true
+      },
+      "session_id": "7b79027a-b33c-4e72-9599-94aab6ae3d28",
+      "event_types": [
+        "stateChanged",
+        "stateChanged",
+        "started",
+        "progress",
+        "stateChanged",
+        "progress",
+        "ended"
+      ],
+      "database_receipt_count": 7,
+      "history_count": 1
+    },
+    {
+      "scenario": "missing",
+      "status": "PASS",
+      "evidence": "evidence\\local\\tauri-bridge-missing-20261025T050418-c671af\\run-result.json",
+      "sha256": "2737f2ca6e3f08dfc340f9958c6a510a6676562a00825d54289725c39289deeb",
+      "exit_code": 0,
+      "timed_out": false,
+      "checks": {
+        "ordinary_exit": true,
+        "frontend_ipc": true,
+        "request_session_correlation": true,
+        "terminal": true,
+        "independent_replay": true,
+        "engine": true,
+        "history": true,
+        "sequence": true,
+        "child_exit": true
+      },
+      "session_id": "267ed698-63b8-4480-9585-d4b30560957c",
+      "event_types": [
+        "stateChanged",
+        "error"
+      ],
+      "database_receipt_count": 2,
+      "history_count": 0
+    },
+    {
+      "scenario": "crash",
+      "status": "PASS",
+      "evidence": "evidence\\local\\tauri-bridge-crash-20261025T050420-65738c\\run-result.json",
+      "sha256": "f6137d26bad602162b9c5b2d487a837f7b15197dbb6acdb88fe4fb5012cf522c",
+      "exit_code": 0,
+      "timed_out": false,
+      "checks": {
+        "ordinary_exit": true,
+        "frontend_ipc": true,
+        "request_session_correlation": true,
+        "terminal": true,
+        "independent_replay": true,
+        "engine": true,
+        "history": true,
+        "sequence": true,
+        "child_exit": true
+      },
+      "session_id": "c6e9d2d1-b876-48d1-a2f3-4a8cf0f73236",
+      "event_types": [
+        "stateChanged",
+        "stateChanged",
+        "started",
+        "stateChanged",
+        "progress",
+        "stateChanged",
+        "progress",
+        "stateChanged",
+        "progress",
+        "progress",
+        "progress",
+        "error"
+      ],
+      "database_receipt_count": 12,
+      "history_count": 1
+    }
+  ],
+  "local_media": {
+    "sample_id": "local-4k-hevc-01",
+    "decoder_logs": [
+      {
+        "prefix": "vo/gpu/d3d11",
+        "level": "v",
+        "text": "Device Name: NVIDIA GeForce RTX 5070 Laptop GPU"
+      },
+      {
+        "prefix": "vd",
+        "level": "v",
+        "text": "Looking at hwdec hevc-d3d11va..."
+      },
+      {
+        "prefix": "vo/gpu",
+        "level": "v",
+        "text": "Loading hwdec driver 'd3d11va'"
+      },
+      {
+        "prefix": "vd",
+        "level": "v",
+        "text": "Trying hardware decoding via hevc-d3d11va."
+      },
+      {
+        "prefix": "vd",
+        "level": "v",
+        "text": "Pixel formats supported by decoder: dxva2_vld d3d11va_vld d3d11 d3d12 vaapi cuda cuarray vulkan yuv420p"
+      },
+      {
+        "prefix": "vd",
+        "level": "info",
+        "text": "Using hardware decoding (d3d11va)."
+      }
+    ],
+    "runtime_samples": [
+      {
+        "elapsed_sec": 0.7841801999602467,
+        "time-pos": "0.041667",
+        "pause": "yes",
+        "hwdec-current": "d3d11va",
+        "video-format": "hevc",
+        "video-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":1.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"bt.709\",\"colorlevels\":\"limited\",\"primaries\":\"bt.709\",\"gamma\":\"bt.1886\",\"sig-peak\":0.000000,\"light\":\"display\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-dec-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":0.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"auto\",\"colorlevels\":\"limited\",\"primaries\":\"auto\",\"gamma\":\"auto\",\"sig-peak\":0.000000,\"light\":\"auto\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-frame-info": "{\"picture-type\":\"B\",\"interlaced\":false,\"tff\":false,\"repeat\":false,\"estimated-smpte-timecode\":\"00:00:00;01\"}",
+        "frame-drop-count": "0",
+        "decoder-frame-drop-count": "0",
+        "current-ao": "wasapi",
+        "audio-params": "{\"samplerate\":44100,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"floatp\"}",
+        "audio-out-params": "{\"samplerate\":48000,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"float\"}",
+        "aid": "1",
+        "sid": "no"
+      },
+      {
+        "elapsed_sec": 1.8232325999997556,
+        "time-pos": "10.500000",
+        "pause": "no",
+        "hwdec-current": "d3d11va",
+        "video-format": "hevc",
+        "video-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":1.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"bt.709\",\"colorlevels\":\"limited\",\"primaries\":\"bt.709\",\"gamma\":\"bt.1886\",\"sig-peak\":0.000000,\"light\":\"display\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-dec-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":0.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"auto\",\"colorlevels\":\"limited\",\"primaries\":\"auto\",\"gamma\":\"auto\",\"sig-peak\":0.000000,\"light\":\"auto\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-frame-info": "{\"picture-type\":\"B\",\"interlaced\":false,\"tff\":false,\"repeat\":false,\"estimated-smpte-timecode\":\"00:00:10;12\"}",
+        "frame-drop-count": "0",
+        "decoder-frame-drop-count": "0",
+        "current-ao": "wasapi",
+        "audio-params": "{\"samplerate\":44100,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"floatp\"}",
+        "audio-out-params": "{\"samplerate\":48000,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"float\"}",
+        "aid": "1",
+        "sid": "no"
+      },
+      {
+        "elapsed_sec": 2.867284300038591,
+        "time-pos": "11.541667",
+        "pause": "no",
+        "hwdec-current": "d3d11va",
+        "video-format": "hevc",
+        "video-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":1.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"bt.709\",\"colorlevels\":\"limited\",\"primaries\":\"bt.709\",\"gamma\":\"bt.1886\",\"sig-peak\":0.000000,\"light\":\"display\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-dec-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":0.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"auto\",\"colorlevels\":\"limited\",\"primaries\":\"auto\",\"gamma\":\"auto\",\"sig-peak\":0.000000,\"light\":\"auto\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-frame-info": "{\"picture-type\":\"B\",\"interlaced\":false,\"tff\":false,\"repeat\":false,\"estimated-smpte-timecode\":\"00:00:11;13\"}",
+        "frame-drop-count": "0",
+        "decoder-frame-drop-count": "0",
+        "current-ao": "wasapi",
+        "audio-params": "{\"samplerate\":44100,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"floatp\"}",
+        "audio-out-params": "{\"samplerate\":48000,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"float\"}",
+        "aid": "1",
+        "sid": "no"
+      },
+      {
+        "elapsed_sec": 3.908170699956827,
+        "time-pos": "12.583333",
+        "pause": "no",
+        "hwdec-current": "d3d11va",
+        "video-format": "hevc",
+        "video-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":1.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"bt.709\",\"colorlevels\":\"limited\",\"primaries\":\"bt.709\",\"gamma\":\"bt.1886\",\"sig-peak\":0.000000,\"light\":\"display\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-dec-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":0.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"auto\",\"colorlevels\":\"limited\",\"primaries\":\"auto\",\"gamma\":\"auto\",\"sig-peak\":0.000000,\"light\":\"auto\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-frame-info": "{\"picture-type\":\"B\",\"interlaced\":false,\"tff\":false,\"repeat\":false,\"estimated-smpte-timecode\":\"00:00:12;14\"}",
+        "frame-drop-count": "0",
+        "decoder-frame-drop-count": "0",
+        "current-ao": "wasapi",
+        "audio-params": "{\"samplerate\":44100,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"floatp\"}",
+        "audio-out-params": "{\"samplerate\":48000,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"float\"}",
+        "aid": "1",
+        "sid": "no"
+      },
+      {
+        "elapsed_sec": 4.948185799992643,
+        "time-pos": "13.625000",
+        "pause": "no",
+        "hwdec-current": "d3d11va",
+        "video-format": "hevc",
+        "video-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":1.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"bt.709\",\"colorlevels\":\"limited\",\"primaries\":\"bt.709\",\"gamma\":\"bt.1886\",\"sig-peak\":0.000000,\"light\":\"display\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-dec-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":0.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"auto\",\"colorlevels\":\"limited\",\"primaries\":\"auto\",\"gamma\":\"auto\",\"sig-peak\":0.000000,\"light\":\"auto\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-frame-info": "{\"picture-type\":\"B\",\"interlaced\":false,\"tff\":false,\"repeat\":false,\"estimated-smpte-timecode\":\"00:00:13;15\"}",
+        "frame-drop-count": "0",
+        "decoder-frame-drop-count": "0",
+        "current-ao": "wasapi",
+        "audio-params": "{\"samplerate\":44100,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"floatp\"}",
+        "audio-out-params": "{\"samplerate\":48000,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"float\"}",
+        "aid": "1",
+        "sid": "no"
+      },
+      {
+        "elapsed_sec": 5.9889306999975815,
+        "time-pos": "14.666667",
+        "pause": "no",
+        "hwdec-current": "d3d11va",
+        "video-format": "hevc",
+        "video-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":1.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"bt.709\",\"colorlevels\":\"limited\",\"primaries\":\"bt.709\",\"gamma\":\"bt.1886\",\"sig-peak\":0.000000,\"light\":\"display\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-dec-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":0.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"auto\",\"colorlevels\":\"limited\",\"primaries\":\"auto\",\"gamma\":\"auto\",\"sig-peak\":0.000000,\"light\":\"auto\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-frame-info": "{\"picture-type\":\"B\",\"interlaced\":false,\"tff\":false,\"repeat\":false,\"estimated-smpte-timecode\":\"00:00:14;16\"}",
+        "frame-drop-count": "0",
+        "decoder-frame-drop-count": "0",
+        "current-ao": "wasapi",
+        "audio-params": "{\"samplerate\":44100,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"floatp\"}",
+        "audio-out-params": "{\"samplerate\":48000,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"float\"}",
+        "aid": "1",
+        "sid": "no"
+      },
+      {
+        "elapsed_sec": 7.030109100043774,
+        "time-pos": "15.708333",
+        "pause": "no",
+        "hwdec-current": "d3d11va",
+        "video-format": "hevc",
+        "video-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":1.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"bt.709\",\"colorlevels\":\"limited\",\"primaries\":\"bt.709\",\"gamma\":\"bt.1886\",\"sig-peak\":0.000000,\"light\":\"display\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-dec-params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":0.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"auto\",\"colorlevels\":\"limited\",\"primaries\":\"auto\",\"gamma\":\"auto\",\"sig-peak\":0.000000,\"light\":\"auto\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+        "video-frame-info": "{\"picture-type\":\"B\",\"interlaced\":false,\"tff\":false,\"repeat\":false,\"estimated-smpte-timecode\":\"00:00:15;17\"}",
+        "frame-drop-count": "0",
+        "decoder-frame-drop-count": "0",
+        "current-ao": "wasapi",
+        "audio-params": "{\"samplerate\":44100,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"floatp\"}",
+        "audio-out-params": "{\"samplerate\":48000,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"float\"}",
+        "aid": "1",
+        "sid": "no"
+      }
+    ],
+    "audio_actual_audibility": "NOT_VERIFIED",
+    "hdr_display": "NOT_VERIFIED",
+    "subtitle_switch": "Selection changes observed on another real sample; visual result NOT VERIFIED",
+    "multi_audio_switch": "Selection changes observed on two real samples; audibility NOT VERIFIED",
+    "windows_hdr_enabled": "user confirmed; HDR content/display effect not verified"
+  },
+  "remote": {
+    "status": "PARTIAL: listed scenarios passed; server-side expiry and human media acceptance pending",
+    "endpoint": "http://127.0.0.1:5244/dav/",
+    "service_version": "AList v3.63.0",
+    "source_id": 4,
+    "library_id": 4,
+    "work_id": 8,
+    "media_file_id": 13,
+    "evidence": {
+      "path": "evidence\\local\\remote-acceptance-2026-10-25T06-41-57-780Z\\result.json",
+      "sha256": "a20261c4d7b43b17a22d40e52e02409bc0eed721cf598a10ca29c99a26818910"
+    },
+    "http_checks": {
+      "ranges": true,
+      "invalid_auth": true,
+      "missing": true
+    },
+    "http": {
+      "start": {
+        "http_status": 206,
+        "range": "bytes=0-65535",
+        "content_range": "bytes 0-65535/2592204942",
+        "content_length": 65536,
+        "sampled_bytes": 65536,
+        "sha256": "01d213dbbaaf479f7fcae7369bed8faa4fde3d356055ca681de41383a0c26918",
+        "elapsed_ms": 1330,
+        "invalid_credentials": false
+      },
+      "middle": {
+        "http_status": 206,
+        "range": "bytes=1296102471-1296168006",
+        "content_range": "bytes 1296102471-1296168006/2592204942",
+        "content_length": 65536,
+        "sampled_bytes": 65536,
+        "sha256": "dac0966096d34c02bfc1b0aad2aada60b903e030b38ffa35adc86dd60a070b4e",
+        "elapsed_ms": 256,
+        "invalid_credentials": false
+      },
+      "tail": {
+        "http_status": 206,
+        "range": "bytes=2592139406-2592204941",
+        "content_range": "bytes 2592139406-2592204941/2592204942",
+        "content_length": 65536,
+        "sampled_bytes": 65536,
+        "sha256": "52bb88bba8d68d72d0569f4dd726f4bdd17b6c3bfce752dde48b0adf22ab7de5",
+        "elapsed_ms": 236,
+        "invalid_credentials": false
+      },
+      "invalid_credentials": {
+        "http_status": 401,
+        "range": "bytes=0-65535",
+        "content_range": null,
+        "content_length": null,
+        "sampled_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "elapsed_ms": 1,
+        "invalid_credentials": true
+      },
+      "missing": {
+        "http_status": 404,
+        "range": "bytes=0-65535",
+        "content_range": null,
+        "content_length": 9,
+        "sampled_bytes": 9,
+        "sha256": "0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5",
+        "elapsed_ms": 1,
+        "invalid_credentials": false
+      }
+    },
+    "runs": [
+      {
+        "scenario": "remote",
+        "role": "remote",
+        "status": "PASS",
+        "checks": {
+          "ordinary_exit": true,
+          "frontend_ipc": true,
+          "request_session_correlation": true,
+          "terminal": true,
+          "independent_replay": true,
+          "engine": true,
+          "history": true,
+          "sequence": true,
+          "context_and_sqlite": true,
+          "terminal_boundary": true,
+          "child_exit": true
+        },
+        "session_id": "9b469c70-bd74-421f-96d6-d69d3a3ac34e",
+        "history_count": 1,
+        "receipt_count": 73,
+        "seek_results": [
+          {
+            "fraction": 0.13,
+            "target_sec": 834.6986230699999,
+            "issued_monotonic": 772279.8240059,
+            "code": 0,
+            "verified": true,
+            "playback_restart": true,
+            "first_position_sec": 834.75,
+            "actual_sec": 835.291667,
+            "elapsed_ms": 1464.745600009337
+          },
+          {
+            "fraction": 0.51,
+            "target_sec": 3274.58690589,
+            "issued_monotonic": 772286.8188346,
+            "code": 0,
+            "verified": true,
+            "playback_restart": true,
+            "first_position_sec": 3274.625,
+            "actual_sec": 3275.166667,
+            "elapsed_ms": 1157.8219999792054
+          },
+          {
+            "fraction": 0.89,
+            "target_sec": 5714.47518871,
+            "issued_monotonic": 772293.8180851,
+            "code": 0,
+            "verified": true,
+            "playback_restart": true,
+            "first_position_sec": 5714.541667,
+            "actual_sec": 5715.083333,
+            "elapsed_ms": 967.2077000141144
+          }
+        ],
+        "stream_truncated": null,
+        "evidence": [
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-20261025T064200-d991a2\\run-result.json",
+            "sha256": "bde55e7ddc1bc52a7055621550539d0272a034609aee0fb7ba56c21b7e0b6073"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-20261025T064200-d991a2\\engine-result.json",
+            "sha256": "8f9cf6a1aee3911c22260356f284b798beeb7fa7dfa5de43e2b74e2d669806b3"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-20261025T064200-d991a2\\events.ndjson",
+            "sha256": "f1c6b586078c3d585245a322827eb484be5ae003723b43828f34b3b6b0d3543d"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-20261025T064200-d991a2\\frontend-result.json",
+            "sha256": "7e95f00c4aa383003a04b488d1d81ce4a981d0dc3ca8d963b24fdbe90475edd4"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-20261025T064200-d991a2\\setup.log",
+            "sha256": "afd9d248de52d26d4a5af4d3b160fdb72ce0d6a757f323920a0bc77c0ea643df"
+          }
+        ]
+      },
+      {
+        "scenario": "remote-disconnect",
+        "role": "remote-disconnect",
+        "status": "PASS",
+        "checks": {
+          "ordinary_exit": true,
+          "frontend_ipc": true,
+          "request_session_correlation": true,
+          "terminal": true,
+          "independent_replay": true,
+          "engine": true,
+          "history": true,
+          "sequence": true,
+          "context_and_sqlite": true,
+          "terminal_boundary": true,
+          "child_exit": true
+        },
+        "session_id": "a8068ba6-8886-429c-9587-6586f618f389",
+        "history_count": 1,
+        "receipt_count": 14,
+        "seek_results": [
+          {
+            "fraction": 0.13,
+            "target_sec": 834.6986230699999,
+            "issued_monotonic": 772319.088012,
+            "code": 0,
+            "verified": false,
+            "playback_restart": true
+          }
+        ],
+        "stream_truncated": true,
+        "evidence": [
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-disconnect-20261025T064238-63110f\\run-result.json",
+            "sha256": "f3aeb49afac034d561a7ab4ab19cfcd19eaf9d2bd04176845d185db58de88f6d"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-disconnect-20261025T064238-63110f\\engine-result.json",
+            "sha256": "bf0dff7c884956383b1b8abfdf19d0730de7186b95c4a512a5eab2fc4a75e656"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-disconnect-20261025T064238-63110f\\events.ndjson",
+            "sha256": "12fb99ab3f5659a3225362e46ae78f36580c4ce3ff7913f44857669bfa33b32f"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-disconnect-20261025T064238-63110f\\frontend-result.json",
+            "sha256": "39a4bb602265fe4daa14ae5f703605dd802b719f3ea0051cd3dd24dbdf4032e5"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-disconnect-20261025T064238-63110f\\setup.log",
+            "sha256": "f4fbaa16dd07282ce6daec95b1f1e0dd839f20025b4ca87cec4e92b4a4d7c91a"
+          }
+        ]
+      },
+      {
+        "scenario": "remote",
+        "role": "explicit_reopen",
+        "status": "PASS",
+        "checks": {
+          "ordinary_exit": true,
+          "frontend_ipc": true,
+          "request_session_correlation": true,
+          "terminal": true,
+          "independent_replay": true,
+          "engine": true,
+          "history": true,
+          "sequence": true,
+          "context_and_sqlite": true,
+          "terminal_boundary": true,
+          "child_exit": true
+        },
+        "session_id": "285d8c2b-e236-4f84-93c3-7b1df12108c3",
+        "history_count": 2,
+        "receipt_count": 143,
+        "seek_results": [
+          {
+            "fraction": 0.13,
+            "target_sec": 834.6986230699999,
+            "issued_monotonic": 772328.6949523,
+            "code": 0,
+            "verified": true,
+            "playback_restart": true,
+            "first_position_sec": 834.75,
+            "actual_sec": 835.291667,
+            "elapsed_ms": 1001.9857999868691
+          },
+          {
+            "fraction": 0.51,
+            "target_sec": 3274.58690589,
+            "issued_monotonic": 772335.6988529,
+            "code": 0,
+            "verified": true,
+            "playback_restart": true,
+            "first_position_sec": 3274.583333,
+            "actual_sec": 3275.125,
+            "elapsed_ms": 1693.3370000915602
+          },
+          {
+            "fraction": 0.89,
+            "target_sec": 5714.47518871,
+            "issued_monotonic": 772342.7259146,
+            "code": 0,
+            "verified": true,
+            "playback_restart": true,
+            "first_position_sec": 5714.541667,
+            "actual_sec": 5715.083333,
+            "elapsed_ms": 939.1693000216037
+          }
+        ],
+        "stream_truncated": null,
+        "evidence": [
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-20261025T064248-7be936\\run-result.json",
+            "sha256": "27652afd728f4d8a4edb96b0aaf7d767193bc59b7bab8b1424e16376c70c3854"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-20261025T064248-7be936\\engine-result.json",
+            "sha256": "d98c0472d6740bc1b17e89b9f93d55d313cb8ae122b0d63747496e2875be01af"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-20261025T064248-7be936\\events.ndjson",
+            "sha256": "4c04008cc4351002401e39739b6e4d590420755ba4d8577854396686f2318d69"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-20261025T064248-7be936\\frontend-result.json",
+            "sha256": "114f50c9b75c708d350e8d62b3f4432a462d92d6e094d2c21ab97c5625699f53"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-20261025T064248-7be936\\setup.log",
+            "sha256": "7c515f223d9bca7130b5252d47da2decb20809e781fde857983f510e94701b7f"
+          }
+        ]
+      },
+      {
+        "scenario": "remote-permission",
+        "role": "remote-permission",
+        "status": "PASS",
+        "checks": {
+          "ordinary_exit": true,
+          "frontend_ipc": true,
+          "request_session_correlation": true,
+          "terminal": true,
+          "independent_replay": true,
+          "engine": true,
+          "history": true,
+          "sequence": true,
+          "context_and_sqlite": true,
+          "terminal_boundary": true,
+          "child_exit": true
+        },
+        "session_id": "347415ec-a2a5-4332-9666-09a12436be21",
+        "history_count": 1,
+        "receipt_count": 14,
+        "seek_results": [
+          {
+            "fraction": 0.13,
+            "target_sec": 834.6986230699999,
+            "issued_monotonic": 772366.8495533,
+            "code": 0,
+            "verified": false,
+            "playback_restart": true
+          }
+        ],
+        "stream_truncated": true,
+        "evidence": [
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-permission-20261025T064326-67e93d\\run-result.json",
+            "sha256": "a1cf36f1619a3c8b5665d31572855050180fc3e6942e41e2fe91eb74f600ebe2"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-permission-20261025T064326-67e93d\\engine-result.json",
+            "sha256": "bfecf96b2927eecca95de69f15464556cf33ad63bc452386a88ae77820b326f4"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-permission-20261025T064326-67e93d\\events.ndjson",
+            "sha256": "094ed9354baff79c904481a24a1f07f0cdcef524e3e3e35e9a300ccedacfb3d1"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-permission-20261025T064326-67e93d\\frontend-result.json",
+            "sha256": "c49f798f188792bfab094d566477587588b5dc6102b0309ab66ee3039fc773c5"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-permission-20261025T064326-67e93d\\setup.log",
+            "sha256": "b27a70bf90de5b41ea83ec8fc1a97541ce09f83b50e000b3278eebd55a329af4"
+          }
+        ]
+      },
+      {
+        "scenario": "remote-missing",
+        "role": "remote-missing",
+        "status": "PASS",
+        "checks": {
+          "ordinary_exit": true,
+          "frontend_ipc": true,
+          "request_session_correlation": true,
+          "terminal": true,
+          "independent_replay": true,
+          "engine": true,
+          "history": true,
+          "sequence": true,
+          "context_and_sqlite": true,
+          "terminal_boundary": true,
+          "child_exit": true
+        },
+        "session_id": "b7f0ca59-f10a-40e7-a690-bfbacda9cf4f",
+        "history_count": 0,
+        "receipt_count": 2,
+        "seek_results": [],
+        "stream_truncated": false,
+        "evidence": [
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-missing-20261025T064335-0655aa\\run-result.json",
+            "sha256": "6addc6af5b01e8093dff8e7ad57709dfd359996337cb8c85f24356fe5352d3a8"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-missing-20261025T064335-0655aa\\engine-result.json",
+            "sha256": "ce324b25980a16f73cebde3b14d1ad8f565d7b8ec7db20ad1e108c695b9fc135"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-missing-20261025T064335-0655aa\\events.ndjson",
+            "sha256": "0cf21004893f9ecb4635765ab12ecc1ff52a142ead97ea243dbf99e7dba2b8da"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-missing-20261025T064335-0655aa\\frontend-result.json",
+            "sha256": "a669037c6076715d928a7ce04c568eb300bb4571a705e68e78df09aaa44b84d2"
+          },
+          {
+            "path": "evidence\\local\\tauri-bridge-remote-missing-20261025T064335-0655aa\\setup.log",
+            "sha256": "a3242525c0bcd1a8e839d38555ce8ba929cf54012fd41c556bacd028697eed11"
+          }
+        ]
+      }
+    ],
+    "server_side_credential_expiry": "NOT VERIFIED",
+    "automatic_same_session_recovery": "NOT VERIFIED",
+    "permission_error_classification": "generic ENGINE_PLAYBACK_FAILED only; no HTTP-specific business code"
+  },
+  "capabilities": [
+    {
+      "sample": "hdr-multi-track",
+      "harness_status": "PASS",
+      "media_sha256": "3b7c034ee9afcaad4e9d94f345e9b6b6184cd532b20d55e3a34271b51b47e347",
+      "media_bytes": 20898346521,
+      "track_selection_observed": true,
+      "switches": [
+        {
+          "property": "aid",
+          "target_id": "2",
+          "selected_before": "1",
+          "position_before": "600.208000",
+          "code": 0,
+          "elapsed_sec": 1.4302562000229955,
+          "selected_after": "2",
+          "position_after": "601.250000",
+          "audio_output": "{\"samplerate\":44100,\"channel-count\":6,\"channels\":\"5.1(side)\",\"hr-channels\":\"5.1(side)\",\"format\":\"float\"}",
+          "observed_selection": true
+        },
+        {
+          "property": "aid",
+          "target_id": "1",
+          "selected_before": "2",
+          "position_before": "603.208000",
+          "code": 0,
+          "elapsed_sec": 4.45767610007897,
+          "selected_after": "1",
+          "position_after": "604.250000",
+          "audio_output": "{\"samplerate\":44100,\"channel-count\":6,\"channels\":\"5.1(side)\",\"hr-channels\":\"5.1(side)\",\"format\":\"float\"}",
+          "observed_selection": true
+        },
+        {
+          "property": "sid",
+          "target_id": "1",
+          "selected_before": "2",
+          "position_before": "606.292000",
+          "code": 0,
+          "elapsed_sec": 7.5028485000366345,
+          "selected_after": "1",
+          "position_after": "607.292000",
+          "audio_output": "{\"samplerate\":44100,\"channel-count\":6,\"channels\":\"5.1(side)\",\"hr-channels\":\"5.1(side)\",\"format\":\"float\"}",
+          "observed_selection": true
+        },
+        {
+          "property": "sid",
+          "target_id": "2",
+          "selected_before": "1",
+          "position_before": "609.333000",
+          "code": 0,
+          "elapsed_sec": 10.538663699990138,
+          "selected_after": "2",
+          "position_after": "610.375000",
+          "audio_output": "{\"samplerate\":44100,\"channel-count\":6,\"channels\":\"5.1(side)\",\"hr-channels\":\"5.1(side)\",\"format\":\"float\"}",
+          "observed_selection": true
+        }
+      ],
+      "actual_audibility": "NOT VERIFIED",
+      "actual_hdr_display": "NOT VERIFIED",
+      "subtitle_visual_result": "NOT VERIFIED",
+      "video_params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"p010\",\"average-bpp\":24,\"w\":3840,\"h\":1608,\"dw\":3840,\"dh\":1608,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1608,\"aspect\":2.388060,\"aspect-name\":\"Panavision\",\"par\":1.000000,\"sar\":2.388060,\"sar-name\":\"Panavision\",\"colormatrix\":\"dolbyvision\",\"colorlevels\":\"limited\",\"primaries\":\"bt.2020\",\"gamma\":\"pq\",\"sig-peak\":4.929080,\"light\":\"display\",\"chroma-location\":\"uhd\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\",\"min-luma\":0.000104,\"max-luma\":1000.603271,\"max-cll\":0.000000,\"max-fall\":0.000000,\"max-pq-y\":0.696703,\"avg-pq-y\":0.272039}",
+      "evidence": [
+        {
+          "path": "evidence\\local\\local-capabilities-20261025T064725\\result.json",
+          "sha256": "3c92fd68bad5064bdc3e6c8a6ea16547fd660511b37dd884ccd39dc7da9ca3a9"
+        },
+        {
+          "path": "evidence\\local\\tauri-bridge-capabilities-20261025T064812-6aba3c\\engine-result.json",
+          "sha256": "e1edea061a1ebe52aa4e9c14716dc576438f80708e77171618a63efd002a3653"
+        },
+        {
+          "path": "evidence\\local\\tauri-bridge-capabilities-20261025T064812-6aba3c\\run-result.json",
+          "sha256": "64ac1f57c6fbdfa29e6adc02ea7cee6aad8701b90d17fddb0886d6532e0e1e43"
+        }
+      ]
+    },
+    {
+      "sample": "two-audio",
+      "harness_status": "PASS",
+      "media_sha256": "5217af25d62530114c7a1625d15eb2254951ce830ac4747dcee40b37ee12d820",
+      "media_bytes": 1838441071,
+      "track_selection_observed": true,
+      "switches": [
+        {
+          "property": "aid",
+          "target_id": "2",
+          "selected_before": "1",
+          "position_before": "600.292000",
+          "code": 0,
+          "elapsed_sec": 1.9305596000049263,
+          "selected_after": "2",
+          "position_after": "601.333000",
+          "audio_output": "{\"samplerate\":44100,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"float\"}",
+          "observed_selection": true
+        },
+        {
+          "property": "aid",
+          "target_id": "1",
+          "selected_before": "2",
+          "position_before": "603.292000",
+          "code": 0,
+          "elapsed_sec": 4.955551699968055,
+          "selected_after": "1",
+          "position_after": "604.292000",
+          "audio_output": "{\"samplerate\":44100,\"channel-count\":2,\"channels\":\"stereo\",\"hr-channels\":\"stereo\",\"format\":\"float\"}",
+          "observed_selection": true
+        }
+      ],
+      "actual_audibility": "NOT VERIFIED",
+      "actual_hdr_display": "NOT VERIFIED",
+      "subtitle_visual_result": "NOT VERIFIED",
+      "video_params": "{\"pixelformat\":\"d3d11\",\"hw-pixelformat\":\"nv12\",\"average-bpp\":12,\"w\":3840,\"h\":1600,\"dw\":3840,\"dh\":1600,\"crop-x\":0,\"crop-y\":0,\"crop-w\":3840,\"crop-h\":1600,\"aspect\":2.400000,\"aspect-name\":\"Panavision\",\"par\":1.000000,\"sar\":2.400000,\"sar-name\":\"Panavision\",\"colormatrix\":\"bt.709\",\"colorlevels\":\"limited\",\"primaries\":\"bt.709\",\"gamma\":\"bt.1886\",\"sig-peak\":0.000000,\"light\":\"display\",\"chroma-location\":\"mpeg2/4/h264\",\"stereo-in\":\"mono\",\"rotate\":0,\"alpha\":\"none\"}",
+      "evidence": [
+        {
+          "path": "evidence\\local\\local-capabilities-20261025T065717\\result.json",
+          "sha256": "6b0e2e5cc8f7be2630e9467f89cdbc87928fe4a71a64b2827bbaa4eb829b0c43"
+        },
+        {
+          "path": "evidence\\local\\tauri-bridge-capabilities-20261025T065720-ce3127\\engine-result.json",
+          "sha256": "76decd31797cd0abacaae1617679cdc23906f4c0ad0ef73970e0a4c8d64d4f0b"
+        },
+        {
+          "path": "evidence\\local\\tauri-bridge-capabilities-20261025T065720-ce3127\\run-result.json",
+          "sha256": "123e168d825f34964c6ae5d0c627bfdf0d6135e3f88a050044e6fb1a5836d302"
+        }
+      ]
+    }
+  ],
+  "dependency_inventory": {
+    "path": "evidence\\manifests\\dependency-inventory-20261025.json",
+    "sha256": "f0f8037cef4a4fec49d52684814aa0e60b23847e0f9a6510ce25dfc0182ef7a3"
+  },
+  "regression": {
+    "unit": {
+      "passed": 9,
+      "evidence": {
+        "path": "evidence\\manifests\\remote-followup-unit-20261025.txt",
+        "sha256": "7d7bed9c014e61f9e5ec3e47628ac1d121dc8fdd24caf7392a64de601439a183"
+      }
+    },
+    "integration": {
+      "passed": 5,
+      "evidence": {
+        "path": "evidence\\manifests\\remote-followup-integration-20261025.txt",
+        "sha256": "489e0fc0e31d0065a2afadf85b2751bd9de9254c6d6606d6531d636e7ba29308"
+      }
+    },
+    "debug_rebuild": {
+      "version": "0.0.1",
+      "type": "isolated dev only; no release/bundle",
+      "evidence": {
+        "path": "evidence\\manifests\\targeted-debug-rebuild-20261025.txt",
+        "sha256": "11c11f90ce0e5690116d0ce36f171b142308ab27e1c180675e882b1d4ebf4248"
+      }
+    }
+  },
+  "limitations": [
+    "Ordinary Windows desktop only; restricted desktop remains blocked.",
+    "Known-duration truncated EOF guard lives in lab helper only; no Core or production integration changed.",
+    "No server permission revocation or true credential expiry tested.",
+    "No same-session automatic reconnect, long-duration playback, subjective audio/HDR/subtitle or distribution clearance.",
+    "First two-audio run closed early; exact reason unresolved, retained as FAIL."
+  ]
+}

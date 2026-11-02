@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "meaning": "Selected evidence/source hashes, report links and recorded run outcomes; not new playback/HDR/distribution acceptance",
+  "source_count": 20,
+  "evidence_file_count": 242,
+  "report_links_checked": 62,
+  "missing_links": [],
+  "unchanged_source_checks": [
+    {
+      "path": "host/tauri-window/bridge-host.mjs",
+      "prior_sha256": "c42cca493cddd79943eaddaca6996f9609c4e080d59a9c3727ca351e853d079d",
+      "current_sha256": "c42cca493cddd79943eaddaca6996f9609c4e080d59a9c3727ca351e853d079d",
+      "status": "PASS"
+    },
+    {
+      "path": "core/player-core.mjs",
+      "prior_sha256": "f7b2a14d5579011d5121c7e0f374b0656e350497a0134c2d4c7dd45a7d45c886",
+      "current_sha256": "f7b2a14d5579011d5121c7e0f374b0656e350497a0134c2d4c7dd45a7d45c886",
+      "status": "PASS"
+    },
+    {
+      "path": "integration/event-receipt-store.mjs",
+      "prior_sha256": "4c9954f483d3d595612a29379e4060e9c5593e03b3bafd0577142a6b2b4730ae",
+      "current_sha256": "4c9954f483d3d595612a29379e4060e9c5593e03b3bafd0577142a6b2b4730ae",
+      "status": "PASS"
+    }
+  ],
+  "current_binary_matches_final_run": true,
+  "manifest_sha256": "eadd774147c1b9a4f6f1e6ee24412936ac0282b1929a83419dcc0531256c94e9"
+}
