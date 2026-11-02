@@ -1,0 +1,33 @@
+{
+  "repository": "DrFUT/Lumora",
+  "visibility": "private",
+  "releaseTag": "private-archive-2026-11-02",
+  "releaseUrl": "https://github.com/DrFUT/Lumora/releases/tag/private-archive-2026-11-02",
+  "backupBranch": "backup/private-archive-20261102",
+  "backupCommit": "19a264b997672a5965bad662700ff79b41c08cf5",
+  "publicV110Release": "not created",
+  "apiAssetMetadata": {
+    "installer": {
+      "bytes": 50970308,
+      "sha256": "781941b238edbfad75f3204b0f09ddeeab36c557181d8fc078ba363a6d84d9ed",
+      "state": "uploaded"
+    },
+    "sourceZip": {
+      "bytes": 281701278,
+      "sha256": "60c9eea4960d5d15ee1df21378b8c59c7cf5e7db00b50b78f0ed1034904e5310",
+      "state": "uploaded"
+    },
+    "notices": "uploaded",
+    "ownerDecisionDraft": "uploaded"
+  },
+  "downloadVerification": {
+    "smallAssets": "PASS",
+    "largeAssets": "NOT_COMPLETED_NETWORK_DOWNLOAD",
+    "reason": "GitHub CLI download connection remained open with zero/partial bytes; partial files were removed",
+    "remoteAPIHashSize": "RECORDED_AND_MATCHING_LOCAL_METADATA"
+  },
+  "cleanup": {
+    "deletedBytes": 0,
+    "oldArtifacts": "retained_pending_future_policy"
+  }
+}
