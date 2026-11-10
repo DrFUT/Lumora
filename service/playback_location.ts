@@ -45,7 +45,8 @@ import { pathToFileURL } from 'node:url';
 import { statSync } from 'node:fs';
 import type { Db } from '../repository/db.ts';
 import { getLibrary, getSource } from '../repository/library.ts';
-import { getPrimaryFile, getPlaybackFile } from '../repository/media_file.ts';
+import { getPrimaryFile, getPlaybackFile, getMediaFile } from '../repository/media_file.ts';
+import { assertPlaybackIdentity } from '../repository/playback_event.ts';
 import { parseWorkId } from './adapter.ts';
 import type { PlayableLocation } from './adapter.ts';
 import { absOf } from '../scanner/provider.ts';
@@ -84,6 +85,7 @@ export type ResolveResult =
       ok: true;
       location: PlayableLocation;
       workId: number;
+      context: {work_id:number;work_kind:string;media_file_id:number;episode_id:number|null};
       /** Rust-only playback handoff; never returned through a public UI command. */
       gateway?: {
         url: string;
@@ -119,6 +121,7 @@ function prepare(
   db: Db,
   workId: string,
   episodeId?: number | null,
+  mediaFileId?: number | null,
 ): { ok: true; work: { id: number; kind: string }; file: NonNullable<ReturnType<typeof getPrimaryFile>>; library: NonNullable<ReturnType<typeof getLibrary>>; source: NonNullable<ReturnType<typeof getSource>> }
   | { ok: false; failure: ResolveFailure } {
   const parsed = parseWorkId(workId);
@@ -133,8 +136,12 @@ function prepare(
   }
 
   /* ② 取主文件（`I-3`：`is_primary DESC, id` 取首条 ⇒ 全 0 时天然取第一条） */
-  const file = getPlaybackFile(db, work.id, episodeId);
+  const file = mediaFileId == null ? getPlaybackFile(db, work.id, episodeId) : getMediaFile(db, mediaFileId);
   if (!file) return { ok: false, failure: { reason: 'no_media_file' } };
+  if (file.missing_since != null || (episodeId != null && file.episode_id !== episodeId)) {
+    return {ok:false,failure:{reason:'no_media_file'}};
+  }
+  assertPlaybackIdentity(db,work.id,file.id,file.episode_id,work.kind);
 
   /* ③ 取 library（拿 root_path） */
   if (file.library_id === null) return { ok: false, failure: { reason: 'no_library' } };
@@ -149,8 +156,8 @@ function prepare(
   return { ok: true, work, file, library, source };
 }
 
-export function resolvePlayableLocation(db: Db, workId: string, episodeId?: number | null): ResolveResult {
-  const p = prepare(db, workId, episodeId);
+export function resolvePlayableLocation(db: Db, workId: string, episodeId?: number | null, mediaFileId?: number | null): ResolveResult {
+  const p = prepare(db, workId, episodeId, mediaFileId);
   if (!p.ok) return { ok: false, failure: p.failure };
   const { work, file, library, source } = p;
 
@@ -162,6 +169,7 @@ export function resolvePlayableLocation(db: Db, workId: string, episodeId?: numb
     return {
       ok: true,
       workId: work.id,
+      context: {work_id:work.id,work_kind:work.kind,media_file_id:file.id,episode_id:file.episode_id},
       location: { uri: safeLocalUri(library.root_path, file.rel_path), type: 'unknown' },
     };
   }
@@ -169,6 +177,7 @@ export function resolvePlayableLocation(db: Db, workId: string, episodeId?: numb
   return {
     ok: true,
     workId: work.id,
+    context: {work_id:work.id,work_kind:work.kind,media_file_id:file.id,episode_id:file.episode_id},
     location: { uri: safeLocalUri(library.root_path, file.rel_path), type: provider.locationType() },
   };
 }
@@ -200,8 +209,8 @@ export function resolvePlayableLocation(db: Db, workId: string, episodeId?: numb
  *    ① 扫描/探测（`library_scan`）② 真正播放（PotPlayer 拿到 URL 后 401）
  *    两处暴露。⛔ 不得把「成功产出 URL」宣传为「凭据已验证」。
  */
-export async function resolvePlayableLocationAsync(db: Db, workId: string, episodeId?: number | null): Promise<ResolveResult> {
-  const p = prepare(db, workId, episodeId);
+export async function resolvePlayableLocationAsync(db: Db, workId: string, episodeId?: number | null, mediaFileId?: number | null): Promise<ResolveResult> {
+  const p = prepare(db, workId, episodeId, mediaFileId);
   if (!p.ok) return { ok: false, failure: p.failure };
   const { work, file, library, source } = p;
 
@@ -214,6 +223,7 @@ export async function resolvePlayableLocationAsync(db: Db, workId: string, episo
     return {
       ok: true,
       workId: work.id,
+      context: {work_id:work.id,work_kind:work.kind,media_file_id:file.id,episode_id:file.episode_id},
       location: { uri: safeLocalUri(library.root_path, file.rel_path), type: 'unknown' },
     };
   }
@@ -233,6 +243,7 @@ export async function resolvePlayableLocationAsync(db: Db, workId: string, episo
     return {
       ok: true,
       workId: work.id,
+      context: {work_id:work.id,work_kind:work.kind,media_file_id:file.id,episode_id:file.episode_id},
       location: { uri, type },
     };
   }
@@ -247,11 +258,12 @@ export async function resolvePlayableLocationAsync(db: Db, workId: string, episo
   /* ⛔ `resolveUrl()` 返回空串 ⇒ **不得**回退成本地路径（会造成 type/uri 矛盾）
      ⇒ 如实降级为 `unknown` ＋ 空 uri（上层按「产不出定位」处理）。 */
   if (!uri) {
-    return { ok: true, workId: work.id, location: { uri: '', type: 'unknown' } };
+    return { ok: true, workId: work.id, context:{work_id:work.id,work_kind:work.kind,media_file_id:file.id,episode_id:file.episode_id}, location: { uri: '', type: 'unknown' } };
   }
   return {
     ok: true,
     workId: work.id,
+    context: {work_id:work.id,work_kind:work.kind,media_file_id:file.id,episode_id:file.episode_id},
     location: { uri, type },
     ...(type === 'webdav'
       ? { gateway: { url: uri, auth: providerConfig?.auth ?? null, headers: providerConfig?.headers ?? null } }

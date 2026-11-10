@@ -1,0 +1,277 @@
+/* Lumora Cinema UI V2 — presentation-only layer.
+ * The native window, state machine and existing element IDs stay unchanged. */
+:root {
+  --lumora-black: #000;
+  --lumora-graphite: #0b0d12;
+  --lumora-surface: rgba(10, 12, 17, .88);
+  --lumora-surface-strong: rgba(8, 10, 14, .96);
+  --lumora-ink: #f5f7fc;
+  --lumora-muted: #a7afbd;
+  --lumora-dim: #737d8c;
+  --lumora-blue: #8bafff;
+  --lumora-line: rgba(245, 247, 252, .13);
+  --lumora-line-soft: rgba(245, 247, 252, .08);
+  --lumora-radius: 10px;
+  --lumora-ease: cubic-bezier(.22, .7, .25, 1);
+}
+
+html, body {
+  background: transparent;
+  color: var(--lumora-ink);
+  font-family: "Segoe UI Variable", "Segoe UI", sans-serif;
+  letter-spacing: .005em;
+}
+
+#cinema {
+  background: transparent;
+  isolation: isolate;
+}
+
+/* The video remains the canvas. Rails are overlays and never affect layout. */
+.cinema-top,
+.cinema-bottom {
+  z-index: 3;
+  pointer-events: auto;
+  transition: opacity 180ms var(--lumora-ease), transform 180ms var(--lumora-ease);
+}
+
+.cinema-top {
+  min-height: 68px;
+  padding: 14px 20px 24px;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .74), rgba(0, 0, 0, 0));
+}
+
+.cinema-top .cinema-brand {
+  color: rgba(245, 247, 252, .72);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .2em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .8);
+}
+
+.cinema-top #mediaTitle {
+  max-width: min(54vw, 680px);
+  min-width: 0;
+  color: var(--lumora-ink);
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1.3;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .9);
+}
+
+.cinema-top #cinemaStatus {
+  margin-left: auto;
+  color: var(--lumora-muted);
+  font-size: 11px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .9);
+}
+
+.cinema-window-actions { gap: 3px; }
+.cinema-window-actions .cinema-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--lumora-muted);
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.cinema-window-actions .cinema-icon:hover:enabled {
+  color: var(--lumora-ink);
+  background: rgba(245, 247, 252, .10);
+  border-color: transparent;
+}
+.cinema-window-actions #cinemaClose:hover:enabled { background: rgba(196, 43, 28, .72); }
+
+.cinema-bottom {
+  padding: 74px 26px 22px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, .20) 18%, rgba(0, 0, 0, .90) 100%);
+}
+
+.cinema-hidden .cinema-top,
+.cinema-hidden .cinema-bottom {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+.cinema-row {
+  align-items: center;
+  gap: 7px;
+}
+
+.cinema-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--lumora-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--lumora-radius);
+  transition: color 150ms var(--lumora-ease), background 150ms var(--lumora-ease), border-color 150ms var(--lumora-ease), transform 150ms var(--lumora-ease);
+}
+.cinema-icon:hover:enabled {
+  color: var(--lumora-ink);
+  background: rgba(139, 175, 255, .12);
+  border-color: rgba(139, 175, 255, .22);
+}
+.cinema-icon:active:enabled { transform: scale(.95); }
+.cinema-icon.play {
+  width: 44px;
+  height: 44px;
+  color: var(--lumora-ink);
+  background: rgba(139, 175, 255, .17);
+  border-color: rgba(139, 175, 255, .36);
+  border-radius: 12px;
+}
+.cinema-icon.play:hover:enabled { background: rgba(139, 175, 255, .30); }
+.cinema-icon svg { width: 19px; height: 19px; stroke-width: 1.65; }
+.cinema-icon.play svg { width: 20px; height: 20px; }
+.cinema-status {
+  margin-left: 5px;
+  color: var(--lumora-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cinema-bottom #cinemaSeek {
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--lumora-blue);
+  cursor: pointer;
+}
+.cinema-bottom #cinemaSeek::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: rgba(245, 247, 252, .22); }
+.cinema-bottom #cinemaSeek::-webkit-slider-thumb { margin-top: -5px; width: 13px; height: 13px; }
+.cinema-bottom #cinemaVolume {
+  width: 0;
+  max-width: 104px;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 180ms var(--lumora-ease), opacity 180ms var(--lumora-ease);
+}
+.cinema-bottom:hover #cinemaVolume,
+.cinema-bottom #cinemaVolume:focus-visible {
+  width: 96px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Shared surface for menus and the info sheet. */
+.cinema-popup,
+#cinemaInfoPanelV2 {
+  background: var(--lumora-surface-strong);
+  border: 1px solid var(--lumora-line);
+  border-radius: 12px;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, .48);
+  backdrop-filter: blur(14px) saturate(1.05);
+}
+.cinema-popup {
+  min-width: 178px;
+  padding: 7px;
+  color: var(--lumora-ink);
+  line-height: 1.5;
+}
+.cinema-popup button {
+  min-height: 34px;
+  padding: 8px 10px;
+  color: var(--lumora-muted);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  transition: color 150ms ease, background 150ms ease;
+}
+.cinema-popup button:hover:enabled,
+.cinema-popup button[aria-checked="true"] {
+  color: var(--lumora-ink);
+  background: rgba(139, 175, 255, .13);
+}
+.cinema-popup button[aria-checked="true"] { box-shadow: inset 2px 0 0 var(--lumora-blue); }
+
+#cinemaInfoPanelV2 {
+  z-index: 5;
+  top: 76px;
+  right: 22px;
+  left: auto;
+  width: min(438px, calc(100% - 44px));
+  max-height: min(72vh, 590px);
+  padding: 19px 20px;
+  color: var(--lumora-ink);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 247, 252, .24) transparent;
+}
+#cinemaInfoPanelV2[aria-hidden="true"] { transform: translateY(-8px); }
+.cinema-info-v2-heading {
+  position: static;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 0;
+  background: transparent;
+}
+.cinema-info-v2-kicker {
+  margin-bottom: 7px;
+  color: var(--lumora-blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.cinema-info-v2-filename { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.cinema-info-v2-timeline { color: var(--lumora-muted); font-size: 11px; }
+.cinema-info-v2-section-title {
+  margin: 0 0 8px;
+  color: var(--lumora-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.cinema-info-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-bottom: 12px; }
+.cinema-info-v2-item { padding: 8px 0; }
+.cinema-info-v2-label { color: var(--lumora-dim); font-size: 10px; }
+.cinema-info-v2-value { color: var(--lumora-ink); font-size: 13px; }
+.cinema-info-performance { margin-top: 8px; padding-top: 0; border-top: 1px solid var(--lumora-line-soft); }
+.cinema-info-v2-advanced summary {
+  padding: 13px 0 8px;
+  color: var(--lumora-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cinema-info-v2-advanced summary::after { color: var(--lumora-dim); }
+.cinema-info-performance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px; padding: 4px 0 12px; }
+.cinema-info-metric-value { color: var(--lumora-ink); font-size: 15px; font-weight: 620; }
+.cinema-info-metric-label { color: var(--lumora-dim); font-size: 10px; }
+.cinema-info-decoder-line { margin: 4px 0 8px; padding-top: 12px; border-top: 1px solid var(--lumora-line-soft); }
+.cinema-info-v2-note { margin-top: 12px; color: var(--lumora-dim); font-size: 10px; line-height: 1.5; }
+
+#cinemaBoost {
+  top: 18%;
+  padding: 8px 13px;
+  color: var(--lumora-blue);
+  font-size: 12px;
+  background: rgba(8, 10, 14, .76);
+  border: 1px solid rgba(139, 175, 255, .18);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--lumora-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .cinema-top { padding-left: 12px; padding-right: 12px; }
+  .cinema-top #mediaTitle { max-width: 44vw; }
+  .cinema-bottom { padding-right: 14px; padding-left: 14px; }
+  #cinemaInfoPanelV2 { right: 12px; width: calc(100% - 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}

@@ -1849,6 +1849,15 @@ body.is-settings .hero-ui, body.is-settings .hero-fg { visibility: hidden; point
 .settings-body .pop-card-desc, .settings-body .pop-note { font-size: 13px; line-height: 1.7; }
 .settings-body .pop-group-title { font-size: 12px; margin-bottom: 16px; }
 .settings-body .pop-line { padding-top: 12px; padding-bottom: 12px; }
+.updater-card .pop-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
+.updater-release { margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,.08); }
+.updater-release strong { font-size:15px; font-weight:500; }
+.updater-actions { display:flex; gap:10px; margin-top:16px; }
+.updater-progress { margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,.08); }
+.updater-progress-track { height:5px; border-radius:999px; background:rgba(255,255,255,.1); overflow:hidden; margin:12px 0 7px; }
+.updater-progress-track span { display:block; width:0; height:100%; background:var(--accent); transition:width 180ms ease; }
+.updater-progress small { color:rgba(255,255,255,.6); }
+.updater-message { min-height:1.4em; margin-top:12px; }
 .settings-body input { max-width: 100%; min-width: 0; }
 .settings-body .pop-stat-v { white-space: normal; overflow-wrap: anywhere; }
 [data-home-rail] { scroll-margin-top: calc(var(--nav-h) + 24px); }

@@ -26,7 +26,7 @@
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
-use std::sync::{mpsc, Arc, Mutex};
+use std::sync::{Arc, Mutex, mpsc};
 use std::time::Duration;
 
 use crate::player_adapter::{Discover, Launch};
@@ -98,8 +98,8 @@ impl WebDavGatewayManager {
             .map_err(|_| "无法启动 WebDAV 播放网关".to_string())?;
 
         let result = (|| {
-            let input = serde_json::to_vec(config)
-                .map_err(|_| "WebDAV 播放网关配置无效".to_string())?;
+            let input =
+                serde_json::to_vec(config).map_err(|_| "WebDAV 播放网关配置无效".to_string())?;
             let mut stdin = child
                 .stdin
                 .take()
@@ -136,7 +136,12 @@ impl WebDavGatewayManager {
         match result {
             Ok(url) => {
                 if let Ok(mut children) = self.children.lock() {
-                    children.retain_mut(|(_, child)| child.try_wait().map(|status| status.is_none()).unwrap_or(true));
+                    children.retain_mut(|(_, child)| {
+                        child
+                            .try_wait()
+                            .map(|status| status.is_none())
+                            .unwrap_or(true)
+                    });
                     children.push((url.clone(), child));
                 } else {
                     let _ = child.kill();
@@ -196,25 +201,38 @@ impl PotPlayerAdapter {
     /// ★ `dirs` = 第 ③ 级的候选目录集；`use_registry` = 是否走第 ② 级。
     /// ⛔ 生产路径（`discover`）恒传真实常量 ⇒ **行为零变化**；
     ///   本方法的存在只为让 `PLAYBACK_PLAYER_NOT_FOUND` 的判定分支**可被测试**。
-    pub fn discover_with_parts(manual: Option<&Path>, dirs: &[&str], use_registry: bool) -> Discover {
+    pub fn discover_with_parts(
+        manual: Option<&Path>,
+        dirs: &[&str],
+        use_registry: bool,
+    ) -> Discover {
         // ① 手动配置 —— 优先级最高（`V-2`）
         //
         // ⛔ 配置指向不存在的路径时**不回落**到更低级别去"猜"：真实语义是"用户指定了就用它"，
         //   若它不存在 ⇒ 视为**配置无效**，继续走 ②→③。
         if let Some(p) = manual {
             if exe_ok(p) {
-                return Discover::Found { path: p.to_path_buf(), via: "manual" };
+                return Discover::Found {
+                    path: p.to_path_buf(),
+                    via: "manual",
+                };
             }
         }
         // ② 卸载信息
         if use_registry {
             if let Some(p) = discover_registry() {
-                return Discover::Found { path: p, via: "registry" };
+                return Discover::Found {
+                    path: p,
+                    via: "registry",
+                };
             }
         }
         // ③ 路径扫描
         if let Some(p) = discover_scan_in(dirs) {
-            return Discover::Found { path: p, via: "scan" };
+            return Discover::Found {
+                path: p,
+                via: "scan",
+            };
         }
         Discover::NotFound
     }
@@ -227,12 +245,25 @@ impl PotPlayerAdapter {
     /// ★ `std::process::Command`（`Q-B3`）；用 `spawn` 而非 `output` —— 播放器是**长驻进程**，
     ///   等它退出会把宿主拖死。
     pub fn launch(exe: &Path, uri: &str) -> Launch {
+        let args = match Self::launch_args(uri) {
+            Ok(args) => args,
+            Err(message) => return Launch::Failed(message),
+        };
+        Self::launch_with_args(exe, &args)
+    }
+
+    /// Share the exact argv between the default launcher and strict audit records.
+    pub(crate) fn launch_args(uri: &str) -> Result<Vec<String>, String> {
         let target = match local_file_uri_to_path(uri) {
             Ok(Some(path)) => path,
             Ok(None) => uri.to_string(),
-            Err(()) => return Launch::Failed("本地媒体 URI 格式无效".into()),
+            Err(()) => return Err("本地媒体 URI 格式无效".into()),
         };
-        match Command::new(exe).arg(target).arg("/new").spawn() {
+        Ok(vec![target, "/new".into()])
+    }
+
+    pub(crate) fn launch_with_args(exe: &Path, args: &[String]) -> Launch {
+        match Command::new(exe).args(args).spawn() {
             Ok(child) => Launch::Started(child),
             Err(e) => Launch::Failed(format!("无法启动 PotPlayer（{}）：{e}", exe.display())),
         }
@@ -318,9 +349,14 @@ fn exe_in_dir(dir: &Path) -> Option<PathBuf> {
 /// ⚠ 这是**只读**查询：用 `reg.exe query` 而非新增 winreg 依赖（`Q-B3`：⛔ 不改 `Cargo.toml`）。
 #[cfg(windows)]
 fn discover_registry() -> Option<PathBuf> {
-    for root in ["HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
-                 "HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall"] {
-        let out = Command::new("reg").args(["query", root, "/s", "/f", "PotPlayer"]).output().ok()?;
+    for root in [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+        "HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall",
+    ] {
+        let out = Command::new("reg")
+            .args(["query", root, "/s", "/f", "PotPlayer"])
+            .output()
+            .ok()?;
         let text = String::from_utf8_lossy(&out.stdout);
         // 在同一段块里找 InstallLocation（`reg query /s /f` 会给出键 + 值）
         for line in text.lines() {
@@ -396,7 +432,11 @@ pub fn save_config(config_path: &Path, cfg: &PlayerConfig) -> Result<(), String>
     if let Some(parent) = config_path.parent() {
         std::fs::create_dir_all(parent).map_err(|e| format!("无法创建配置目录：{e}"))?;
     }
-    let body = serde_json::to_string_pretty(cfg).map_err(|e| format!("配置序列化失败：{e}"))?;
+    let mut document = std::fs::read_to_string(config_path).ok()
+        .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
+        .filter(serde_json::Value::is_object).unwrap_or_else(|| serde_json::json!({}));
+    document["potplayerPath"] = serde_json::json!(cfg.potplayer_path);
+    let body = serde_json::to_string_pretty(&document).map_err(|e| format!("配置序列化失败：{e}"))?;
     std::fs::write(config_path, body).map_err(|e| format!("写入配置失败：{e}"))
 }
 
@@ -433,7 +473,10 @@ mod tests {
         if let Some(p) = found {
             assert!(p.is_file(), "扫描结果必须是真实文件：{}", p.display());
             let name = p.file_name().unwrap().to_string_lossy().to_string();
-            assert!(name == POT_EXE_64 || name == POT_EXE_32, "文件名不合 PotPlayer 主程序：{name}");
+            assert!(
+                name == POT_EXE_64 || name == POT_EXE_32,
+                "文件名不合 PotPlayer 主程序：{name}"
+            );
         }
     }
 
@@ -465,9 +508,11 @@ mod tests {
     #[test]
     fn unc_file_uri_keeps_server_and_share_as_windows_path() {
         assert_eq!(
-            local_file_uri_to_path("file://media-server/share/%E9%AD%94%E6%96%B9%20%E5%B0%8F%E5%A7%90.mp4")
-                .unwrap()
-                .as_deref(),
+            local_file_uri_to_path(
+                "file://media-server/share/%E9%AD%94%E6%96%B9%20%E5%B0%8F%E5%A7%90.mp4"
+            )
+            .unwrap()
+            .as_deref(),
             Some("\\\\media-server\\share\\魔方 小姐.mp4"),
         );
     }
@@ -482,24 +527,37 @@ mod tests {
         if Command::new("node").arg("--version").output().is_err() {
             return;
         }
-        let script = Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../service/webdav_gateway.mjs"));
+        let script = Path::new(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../service/webdav_gateway.mjs"
+        ));
         let manager = WebDavGatewayManager::default();
         let config = serde_json::json!({ "url": "http://127.0.0.1:1/media.mp4" });
         let url = manager
             .start(Path::new("node"), script, &config)
             .expect("gateway should start");
-        assert!(url.starts_with("http://127.0.0.1:"), "gateway must bind loopback only");
+        assert!(
+            url.starts_with("http://127.0.0.1:"),
+            "gateway must bind loopback only"
+        );
         manager.shutdown();
         assert!(manager.children.lock().unwrap().is_empty());
     }
 
     #[test]
     fn player_exit_releases_only_its_gateway() {
-        let script = Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../service/webdav_gateway.mjs"));
+        let script = Path::new(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../service/webdav_gateway.mjs"
+        ));
         let manager = WebDavGatewayManager::default();
         let config = serde_json::json!({ "url": "http://127.0.0.1:1/media.mp4" });
-        let first = manager.start(Path::new("node"), script, &config).expect("first gateway");
-        let second = manager.start(Path::new("node"), script, &config).expect("second gateway");
+        let first = manager
+            .start(Path::new("node"), script, &config)
+            .expect("first gateway");
+        let second = manager
+            .start(Path::new("node"), script, &config)
+            .expect("second gateway");
         let mut command = Command::new("node");
         command.args(["-e", "setTimeout(() => process.exit(0), 100)"]);
         #[cfg(windows)]
@@ -510,7 +568,9 @@ mod tests {
         manager.watch_player(first.clone(), command.spawn().expect("test player"));
         let deadline = std::time::Instant::now() + Duration::from_secs(5);
         while std::time::Instant::now() < deadline {
-            if manager.children.lock().unwrap().len() == 1 { break; }
+            if manager.children.lock().unwrap().len() == 1 {
+                break;
+            }
             std::thread::sleep(Duration::from_millis(25));
         }
         {
@@ -555,11 +615,21 @@ mod tests {
         let cfg = load_config(&missing);
         assert!(cfg.potplayer_path.is_none(), "缺失文件应回默认值");
 
-        let written = PlayerConfig { potplayer_path: Some("C:\\x\\PotPlayerMini64.exe".into()) };
+        std::fs::write(&path, r#"{"backend":"potplayer","lumoraPlayerPath":"custom-player.exe","pythonPath":"custom-python.exe"}"#).unwrap();
+        let written = PlayerConfig {
+            potplayer_path: Some("C:\\x\\PotPlayerMini64.exe".into()),
+        };
         save_config(&path, &written).expect("save_config");
         let read = load_config(&path);
-        assert_eq!(read.potplayer_path.as_deref(), Some("C:\\x\\PotPlayerMini64.exe"));
+        assert_eq!(
+            read.potplayer_path.as_deref(),
+            Some("C:\\x\\PotPlayerMini64.exe")
+        );
 
+        let document: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+        assert_eq!(document["backend"], "potplayer");
+        assert_eq!(document["lumoraPlayerPath"], "custom-player.exe");
+        assert_eq!(document["pythonPath"], "custom-python.exe");
         let _ = std::fs::remove_file(&path);
     }
 }

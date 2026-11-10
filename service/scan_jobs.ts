@@ -7,9 +7,8 @@ import type { Db } from '../repository/db.ts';
 import type { LibraryRow, SourceRow } from '../repository/types.ts';
 import type { DavScanCursor } from '../scanner/provider.ts';
 import { getLibrary, getSource, updateLibrary } from '../repository/library.ts';
-import { matchWork, parseLocked } from './metadata_service.ts';
-import { resolveTmdbConfig } from './tmdb_credentials.ts';
-import type { TmdbConfig } from './tmdb_client.ts';
+import { matchWork, parseLocked, type TmdbClientLike } from './metadata_service.ts';
+import { resolveTmdbProvider } from './tmdb_credentials.ts';
 
 export const DEFAULT_SCAN_POLICY = { batchSize: 50, maxDirectories: 5, requestDelayMs: 2000 };
 export interface ScanPolicy { batchSize: number; maxDirectories: number; requestDelayMs: number }
@@ -23,6 +22,16 @@ export interface ScanJob {
   lastError?: string;
 }
 const memory = new WeakMap<Db, Map<string, unknown>>();
+function providerConfigured(provider: TmdbClientLike | null): boolean {
+  if (!provider) return false;
+  return typeof (provider as { isConfigured?: unknown }).isConfigured === 'function'
+    ? (provider as { isConfigured: () => boolean }).isConfigured()
+    : Boolean((provider as { apiKey?: string }).apiKey?.trim());
+}
+function missingProviderOutcome(provider: TmdbClientLike | null): 'no_key' | 'cloud_not_configured' {
+  return provider && typeof (provider as { source?: unknown }).source === 'string' && (provider as { source: string }).source === 'cloud'
+    ? 'cloud_not_configured' : 'no_key';
+}
 export class ScanJobStore {
   private folder: string | null;
   private values: Map<string, unknown>;
@@ -149,7 +158,7 @@ export function pauseMetadataBatch(store: ScanJobStore) {
   } finally { unlock(); }
 }
 export async function runMetadataBatch(db: Db, store: ScanJobStore,
-  cfg: TmdbConfig | null = resolveTmdbConfig({ timeoutMs: 5000 }), clock = Date.now()) {
+  cfg: TmdbClientLike | null = resolveTmdbProvider({ timeoutMs: 5000 }), clock = Date.now()) {
   const control = store.lock('metadata-batch-control');
   if (!control) return metadataBatchStatus(store);
   let unlock: (() => void) | null = null;
@@ -160,7 +169,7 @@ export async function runMetadataBatch(db: Db, store: ScanJobStore,
     if (!unlock) return metadataBatchStatus(store);
     const throttle = store.read('tmdb-throttle', { nextAt: 0 });
     if (throttle.nextAt > clock) { job.nextAt = throttle.nextAt; job.outcome = 'cooldown'; }
-    else if (!cfg) { job.state = 'paused'; job.outcome = 'no_key'; }
+    else if (!providerConfigured(cfg)) { job.state = 'paused'; job.outcome = missingProviderOutcome(cfg); }
     else {
       for (let n = 0; n < 10 && job.index < job.workIds.length; n++) {
         const id = job.workIds[job.index];
@@ -176,7 +185,7 @@ export async function runMetadataBatch(db: Db, store: ScanJobStore,
         else if (r.outcome === 'conflict' || r.outcome === 'not_found') job.review++;
         else if (r.outcome === 'locked' || r.outcome === 'skipped_kind') job.skipped++;
         else {
-          job.nextAt = Date.now() + Math.max((r.errorStatus === 429 || r.outcome === 'auth_failed' ? 30 : 5) * 60000, r.errorRetryAfterMs ?? 0);
+          job.nextAt = clock + Math.max((r.errorStatus === 429 || r.outcome === 'auth_failed' ? 30 : 5) * 60000, r.errorRetryAfterMs ?? 0);
           store.write('tmdb-throttle', { nextAt: job.nextAt });
           store.write('metadata-batch', job); // Keep this item for retry after cooldown.
           return metadataBatchStatus(store);
@@ -194,7 +203,7 @@ export async function runMetadataBatch(db: Db, store: ScanJobStore,
 }
 
 export async function scrapeImported(db: Db, libraryId: number, store: ScanJobStore,
-  cfg: TmdbConfig | null = resolveTmdbConfig({ timeoutMs: 5000 }), clock = Date.now()) {
+  cfg: TmdbClientLike | null = resolveTmdbProvider({ timeoutMs: 5000 }), clock = Date.now()) {
   const job = store.read<ScanJob>('library-' + libraryId, {});
   const summary = { matched: 0, review: 0, failed: 0, remaining: 0, outcome: 'complete' };
   const queue = () => db.prepare(`SELECT DISTINCT w.id FROM work w JOIN media_file m ON m.work_id=w.id
@@ -208,7 +217,7 @@ export async function scrapeImported(db: Db, libraryId: number, store: ScanJobSt
   const unlock = store.lock('tmdb');
   if (!unlock) { summary.outcome = 'busy'; store.write('library-' + libraryId, job); return summary; }
   try {
-    if (!cfg) { summary.outcome = 'no_key'; job.metadataNextAt = clock + 15 * 60000; }
+    if (!providerConfigured(cfg)) { summary.outcome = missingProviderOutcome(cfg); job.metadataNextAt = clock + 15 * 60000; }
     else {
       // Global pacing also applies when two libraries import simultaneously.
       const throttle = store.read('tmdb-throttle', { nextAt: 0 });
@@ -219,7 +228,7 @@ export async function scrapeImported(db: Db, libraryId: number, store: ScanJobSt
         else if (r.outcome === 'conflict' || r.outcome === 'not_found') summary.review++;
         else if (r.outcome !== 'locked' && r.outcome !== 'skipped_kind') {
           summary.failed++; summary.outcome = r.outcome;
-          const nextAt = Date.now() + Math.max((r.errorStatus === 429 || r.outcome === 'auth_failed' ? 30 : 5) * 60000, r.errorRetryAfterMs ?? 0);
+          const nextAt = clock + Math.max((r.errorStatus === 429 || r.outcome === 'auth_failed' ? 30 : 5) * 60000, r.errorRetryAfterMs ?? 0);
           job.metadataNextAt = nextAt; store.write('tmdb-throttle', { nextAt });
           break;
         }
@@ -228,7 +237,7 @@ export async function scrapeImported(db: Db, libraryId: number, store: ScanJobSt
     }
     summary.remaining = queue().length;
     job.metadataQueued = summary.remaining > 0;
-    job.metadataNextAt = Math.max(job.metadataNextAt ?? 0, Date.now() + 60000);
+    job.metadataNextAt = Math.max(job.metadataNextAt ?? 0, clock + 60000);
     const latestJob = store.read<ScanJob>('library-' + libraryId, {});
     Object.assign(latestJob, { metadataQueued: job.metadataQueued, metadataNextAt: job.metadataNextAt });
     if (latestJob.lastResult && typeof latestJob.lastResult === 'object') latestJob.lastResult = { ...latestJob.lastResult, metadata: summary };

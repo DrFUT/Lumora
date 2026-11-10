@@ -37,6 +37,8 @@ const BRIDGE_INIT_SCRIPT: &str = concat!(
     include_str!("../../bridge/query-core.js"),
     "\n;\n",
     include_str!("../../bridge/bootstrap.js"),
+    "\n;\n",
+    include_str!("../../bridge/playback-business.js"),
     "\n} catch (e) { window.__LUMORA_INIT_ERROR__ = String((e && (e.stack || e.message || e)) || e); }\n",
 );
 
@@ -58,18 +60,30 @@ const BRIDGE_INIT_SCRIPT: &str = concat!(
 //    §4.2 的写命令在 T2 阶段**一律不注册**。
 // ==========================================================================
 
+use base64::Engine;
 use serde::Serialize;
-use std::process::Command as SysCommand;
+use sha2::{Digest, Sha256};
 #[cfg(windows)]
 use std::os::windows::process::CommandExt;
+use std::process::Command as SysCommand;
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicU8, Ordering};
 use tauri::{Manager, Window};
+use tauri_plugin_updater::{Update, UpdaterExt};
 
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x08000000;
 
+pub mod launcher;
+#[cfg(debug_assertions)]
+mod acceptance_play;
+mod playback_history;
+mod lumora_player;
+mod native_player;
 /// ★ T3.3 播放一期：播放器发现 / 启动 / 配置（Rust 侧）。
 mod player;
 mod player_adapter;
+mod player_policy;
 mod scan_scheduler;
 
 /// 契约 §1.3 的 `AppError` 形状：**复用既有 7 个码，不新增**（Backlog B-2）。
@@ -79,9 +93,435 @@ struct AppErrorPayload {
     message: String,
 }
 
+#[derive(Clone, Serialize)]
+struct UpdaterProgress {
+    state: String,
+    downloaded: u64,
+    total: Option<u64>,
+    error: Option<String>,
+}
+
+#[derive(Clone)]
+struct PendingUpdate {
+    update: Update,
+    sha256: String,
+}
+
+struct UpdaterState {
+    pending: Mutex<Option<PendingUpdate>>,
+    progress: Mutex<UpdaterProgress>,
+    operation: AtomicU8,
+}
+
+const UPDATER_IDLE: u8 = 0;
+const UPDATER_CHECKING: u8 = 1;
+const UPDATER_INSTALLING: u8 = 2;
+
+struct UpdaterOperationGuard<'a>(&'a AtomicU8);
+
+impl<'a> UpdaterOperationGuard<'a> {
+    fn acquire(operation: &'a AtomicU8, next: u8) -> Option<Self> {
+        operation
+            .compare_exchange(UPDATER_IDLE, next, Ordering::Acquire, Ordering::Relaxed)
+            .ok()
+            .map(|_| Self(operation))
+    }
+}
+
+impl Drop for UpdaterOperationGuard<'_> {
+    fn drop(&mut self) {
+        self.0.store(UPDATER_IDLE, Ordering::Release);
+    }
+}
+
+fn updater_error(message: impl Into<String>) -> AppErrorPayload {
+    AppErrorPayload::internal(message)
+}
+
+fn set_updater_progress(state: &UpdaterState, progress: UpdaterProgress) {
+    if let Ok(mut current) = state.progress.lock() {
+        *current = progress;
+    }
+}
+
+fn signed_comment_matches_version(trusted_comment: &str, release_version: &str) -> bool {
+    let versions: Vec<_> = trusted_comment
+        .split('\t')
+        .filter_map(|field| field.strip_prefix("version:"))
+        .collect();
+    versions.as_slice() == [release_version]
+}
+
+fn parse_manifest_sha256(raw: &serde_json::Value) -> Result<String, String> {
+    let sha256 = raw
+        .get("sha256")
+        .and_then(|value| value.as_str())
+        .ok_or_else(|| "更新清单缺少 sha256".to_string())?
+        .trim()
+        .to_ascii_lowercase();
+    if sha256.len() != 64 || !sha256.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+        return Err("更新清单中的 sha256 格式无效".into());
+    }
+    Ok(sha256)
+}
+
+fn payload_sha256_matches(bytes: &[u8], expected: &str) -> bool {
+    format!("{:x}", Sha256::digest(bytes)) == expected
+}
+
+fn clear_pending_update(state: &UpdaterState) {
+    if let Ok(mut pending) = state.pending.lock() {
+        *pending = None;
+    }
+}
+
+fn fail_update(
+    state: &UpdaterState,
+    message: impl Into<String>,
+    downloaded: u64,
+    total: Option<u64>,
+) -> AppErrorPayload {
+    let message = message.into();
+    clear_pending_update(state);
+    set_updater_progress(
+        state,
+        UpdaterProgress {
+            state: "failed".into(),
+            downloaded,
+            total,
+            error: Some(message.clone()),
+        },
+    );
+    updater_error(message)
+}
+
+fn verify_signed_version(signature_b64: &str, release_version: &str) -> Result<(), String> {
+    let signature_bytes = base64::engine::general_purpose::STANDARD
+        .decode(signature_b64.trim())
+        .map_err(|e| format!("更新签名编码无效：{e}"))?;
+    let signature_text = std::str::from_utf8(&signature_bytes)
+        .map_err(|e| format!("更新签名不是有效 UTF-8：{e}"))?;
+    let signature = minisign_verify::Signature::decode(signature_text)
+        .map_err(|e| format!("无法读取更新签名版本：{e}"))?;
+    if !signed_comment_matches_version(signature.trusted_comment(), release_version) {
+        return Err("签名绑定的版本与更新清单版本不一致，已拒绝安装".into());
+    }
+    Ok(())
+}
+
+#[derive(Serialize)]
+struct UpdateInfo {
+    version: String,
+    notes: String,
+    current_version: String,
+}
+
+#[tauri::command]
+fn updater_version(app: tauri::AppHandle) -> String {
+    // Read the same package metadata that tauri-plugin-updater compares.
+    app.package_info().version.to_string()
+}
+
+#[tauri::command]
+async fn updater_check(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, UpdaterState>,
+) -> Result<Option<UpdateInfo>, AppErrorPayload> {
+    let _operation = UpdaterOperationGuard::acquire(&state.operation, UPDATER_CHECKING)
+        .ok_or_else(|| updater_error("已有更新操作正在进行"))?;
+    clear_pending_update(&state);
+    set_updater_progress(
+        &state,
+        UpdaterProgress {
+            state: "checking".into(),
+            downloaded: 0,
+            total: None,
+            error: None,
+        },
+    );
+
+    let result: Result<Option<PendingUpdate>, AppErrorPayload> = async {
+        // Bound checks independently of the much longer package download. Enforce
+        // HTTPS on redirects too; checking only the original URL is insufficient.
+        let mut builder = app
+            .updater_builder()
+            .timeout(std::time::Duration::from_secs(10))
+            .configure_client(|client| {
+                client
+                    .connect_timeout(std::time::Duration::from_secs(10))
+                    .https_only(!cfg!(debug_assertions))
+            });
+        if cfg!(debug_assertions) {
+            if let Ok(endpoint) = std::env::var("LUMORA_UPDATE_ENDPOINT") {
+                let endpoint = url::Url::parse(&endpoint)
+                    .map_err(|e| updater_error(format!("更新地址无效：{e}")))?;
+                builder = builder
+                    .endpoints(vec![endpoint])
+                    .map_err(|e| updater_error(format!("更新地址无效：{e}")))?;
+            }
+        }
+        let updater = builder
+            .build()
+            .map_err(|e| updater_error(format!("更新器初始化失败：{e}")))?;
+        let update = updater
+            .check()
+            .await
+            .map_err(|e| updater_error(format!("检查更新失败：{e}")))?;
+        let Some(mut update) = update else {
+            return Ok(None);
+        };
+        let sha256 = parse_manifest_sha256(&update.raw_json).map_err(updater_error)?;
+        if !cfg!(debug_assertions) && update.download_url.scheme() != "https" {
+            return Err(updater_error("更新下载地址必须使用 HTTPS，已拒绝安装"));
+        }
+        update.timeout = Some(std::time::Duration::from_secs(15 * 60));
+        Ok(Some(PendingUpdate { update, sha256 }))
+    }
+    .await;
+
+    match result {
+        Ok(Some(pending_update)) => {
+            let info = UpdateInfo {
+                version: pending_update.update.version.clone(),
+                notes: pending_update.update.body.clone().unwrap_or_default(),
+                current_version: pending_update.update.current_version.clone(),
+            };
+            *state
+                .pending
+                .lock()
+                .map_err(|_| updater_error("保存更新任务失败"))? = Some(pending_update);
+            set_updater_progress(
+                &state,
+                UpdaterProgress {
+                    state: "ready".into(),
+                    downloaded: 0,
+                    total: None,
+                    error: None,
+                },
+            );
+            Ok(Some(info))
+        }
+        Ok(None) => {
+            set_updater_progress(
+                &state,
+                UpdaterProgress {
+                    state: "idle".into(),
+                    downloaded: 0,
+                    total: None,
+                    error: None,
+                },
+            );
+            Ok(None)
+        }
+        Err(error) => {
+            set_updater_progress(
+                &state,
+                UpdaterProgress {
+                    state: "failed".into(),
+                    downloaded: 0,
+                    total: None,
+                    error: Some(error.message.clone()),
+                },
+            );
+            Err(error)
+        }
+    }
+}
+
+#[tauri::command]
+async fn updater_progress(
+    state: tauri::State<'_, UpdaterState>,
+) -> Result<UpdaterProgress, AppErrorPayload> {
+    state
+        .progress
+        .lock()
+        .map(|p| p.clone())
+        .map_err(|_| updater_error("读取更新进度失败"))
+}
+
+#[tauri::command]
+async fn updater_install(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, UpdaterState>,
+) -> Result<(), AppErrorPayload> {
+    let _operation = UpdaterOperationGuard::acquire(&state.operation, UPDATER_INSTALLING)
+        .ok_or_else(|| updater_error("已有更新操作正在进行"))?;
+    let pending = state
+        .pending
+        .lock()
+        .map_err(|_| updater_error("读取更新任务失败"))?
+        .clone();
+    let Some(pending) = pending else {
+        return Err(updater_error("没有可安装的更新"));
+    };
+    set_updater_progress(
+        &state,
+        UpdaterProgress {
+            state: "downloading".into(),
+            downloaded: 0,
+            total: None,
+            error: None,
+        },
+    );
+    let mut downloaded = 0u64;
+    let state_ref = &state;
+    let bytes = match pending
+        .update
+        .download(
+            |chunk, total| {
+                downloaded += chunk as u64;
+                set_updater_progress(
+                    state_ref,
+                    UpdaterProgress {
+                        state: "downloading".into(),
+                        downloaded,
+                        total,
+                        error: None,
+                    },
+                );
+            },
+            || {},
+        )
+        .await
+    {
+        Ok(bytes) => bytes,
+        Err(error) => {
+            return Err(fail_update(
+                &state,
+                format!("下载或签名验证失败：{error}"),
+                downloaded,
+                None,
+            ));
+        }
+    };
+    if !payload_sha256_matches(&bytes, &pending.sha256) {
+        return Err(fail_update(
+            &state,
+            "更新文件 SHA-256 不一致，已拒绝安装",
+            downloaded,
+            Some(bytes.len() as u64),
+        ));
+    }
+    // Update::download has already verified the payload and the Minisign global
+    // signature against the pinned public key. Only now trust the signed comment.
+    if let Err(message) = verify_signed_version(&pending.update.signature, &pending.update.version)
+    {
+        return Err(fail_update(
+            &state,
+            message,
+            downloaded,
+            Some(bytes.len() as u64),
+        ));
+    }
+    set_updater_progress(
+        &state,
+        UpdaterProgress {
+            state: "installing".into(),
+            downloaded,
+            total: Some(bytes.len() as u64),
+            error: None,
+        },
+    );
+    #[cfg(windows)]
+    {
+        launcher::handoff(
+            &bytes,
+            &pending.update.version,
+            &pending.sha256,
+            &pending.update.signature,
+        )
+        .map_err(|error| fail_update(&state, format!("安装更新失败：{error}"), downloaded, None))?;
+        app.exit(0);
+        Ok(())
+    }
+    #[cfg(not(windows))]
+    {
+        pending
+            .update
+            .install(bytes)
+            .map_err(|error| updater_error(format!("安装更新失败：{error}")))
+    }
+}
+
+// Called by the loaded frontend, after UI initialization. Confirm actual host
+// IPC/database reads before acknowledging startup to the independent process.
+#[tauri::command]
+async fn updater_health_ready(
+    app: tauri::AppHandle,
+    paths: tauri::State<'_, BridgePaths>,
+) -> Result<(), AppErrorPayload> {
+    if std::env::var_os("LUMORA_HEALTH_TOKEN").is_none() {
+        return Ok(());
+    }
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"channel_list","args":{}}).to_string(),
+    )
+    .await?;
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"library_list","args":{}}).to_string(),
+    )
+    .await?;
+    launcher::acknowledge(&app.package_info().version.to_string())
+        .map_err(|e| updater_error(format!("启动健康确认失败：{e}")))
+}
+
+#[cfg(test)]
+mod updater_tests {
+    use super::{parse_manifest_sha256, payload_sha256_matches, signed_comment_matches_version};
+    use sha2::Digest;
+
+    #[test]
+    fn payload_hash_is_checked_against_the_downloaded_bytes() {
+        let payload = b"signed installer payload";
+        let expected = format!("{:x}", sha2::Sha256::digest(payload));
+        assert!(payload_sha256_matches(payload, &expected));
+        assert!(!payload_sha256_matches(
+            b"corrupted installer payload",
+            &expected
+        ));
+    }
+
+    #[test]
+    fn manifest_requires_a_well_formed_sha256_field() {
+        let valid = serde_json::json!({ "sha256": "A".repeat(64) });
+        assert_eq!(parse_manifest_sha256(&valid).unwrap(), "a".repeat(64));
+        assert!(parse_manifest_sha256(&serde_json::json!({ "hash": "a".repeat(64) })).is_err());
+        assert!(parse_manifest_sha256(&serde_json::json!({ "sha256": "bad" })).is_err());
+    }
+
+    #[test]
+    fn signed_release_version_must_match_exactly_once() {
+        assert!(signed_comment_matches_version(
+            "timestamp:1\tfile:setup.exe\tversion:1.0.1",
+            "1.0.1"
+        ));
+        assert!(!signed_comment_matches_version(
+            "timestamp:1\tfile:setup.exe\tversion:1.0.0",
+            "1.0.1"
+        ));
+        assert!(!signed_comment_matches_version(
+            "timestamp:1\tfile:setup.exe",
+            "1.0.1"
+        ));
+        assert!(!signed_comment_matches_version(
+            "version:1.0.1\tversion:1.0.1",
+            "1.0.1"
+        ));
+        assert!(!signed_comment_matches_version(
+            "timestamp:1\tfile:setup.exe\tversion:1.0.10",
+            "1.0.1"
+        ));
+    }
+}
+
 impl AppErrorPayload {
     fn internal(message: impl Into<String>) -> Self {
-        Self { code: "internal".into(), message: message.into() }
+        Self {
+            code: "internal".into(),
+            message: message.into(),
+        }
     }
 }
 
@@ -141,7 +581,10 @@ fn resolve_ipc_host(app: &tauri::AppHandle) -> (String, &'static str) {
     if let Ok(v) = std::env::var("LUMORA_IPC_HOST") {
         if !v.is_empty() {
             if !std::path::Path::new(&v).is_file() {
-                log::warn!("[C-2] LUMORA_IPC_HOST 已设置但文件不存在 ⇒ {}（仍按显式覆盖采用）", v);
+                log::warn!(
+                    "[C-2] LUMORA_IPC_HOST 已设置但文件不存在 ⇒ {}（仍按显式覆盖采用）",
+                    v
+                );
             }
             return (v, "env:LUMORA_IPC_HOST");
         }
@@ -262,22 +705,25 @@ fn run_host(paths: &BridgePaths, request: &str) -> Result<serde_json::Value, App
     }
     // Source requests can contain credentials: transport through stdin, never process arguments.
     let source_request = serde_json::from_str::<serde_json::Value>(request)
-        .ok().and_then(|v| v.get("cmd").and_then(|c| c.as_str()).map(str::to_owned))
-        .map(|c| c == "source_create" || c == "source_update" || c == "tmdb_config_set").unwrap_or(false);
+        .ok()
+        .and_then(|v| v.get("cmd").and_then(|c| c.as_str()).map(str::to_owned))
+        .map(|c| c == "source_create" || c == "source_update" || c == "tmdb_config_set")
+        .unwrap_or(false);
     cmd.arg(&paths.host);
     if source_request {
-        cmd.arg("--request-stdin").stdin(std::process::Stdio::piped());
+        cmd.arg("--request-stdin")
+            .stdin(std::process::Stdio::piped());
     } else {
         cmd.arg(request);
     }
-    cmd
-        .env("LUMORA_DB_PATH", &paths.db_path)
+    cmd.env("LUMORA_DB_PATH", &paths.db_path)
         // ★ `C-2`（第 40 轮）：迁移目录注入（ADR-0024 §3 —— 路径由 Rust 解析，⛔ node 侧不硬编码）
         .env("LUMORA_MIGRATIONS_DIR", &paths.migrations_dir);
 
     let output = if source_request {
         use std::io::Write;
-        cmd.stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::piped());
+        cmd.stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped());
         cmd.spawn().and_then(|mut child| {
             let written = child.stdin.take().unwrap().write_all(request.as_bytes());
             if let Err(e) = written {
@@ -287,7 +733,9 @@ fn run_host(paths: &BridgePaths, request: &str) -> Result<serde_json::Value, App
             }
             child.wait_with_output()
         })
-    } else { cmd.output() };
+    } else {
+        cmd.output()
+    };
     let out = output.map_err(|e| {
         AppErrorPayload::internal(format!(
             "无法启动 IPC 宿主（node={} host={}）：{}",
@@ -305,7 +753,10 @@ fn run_host(paths: &BridgePaths, request: &str) -> Result<serde_json::Value, App
     })?;
 
     if value.get("ok") == Some(&serde_json::Value::Bool(true)) {
-        Ok(value.get("data").cloned().unwrap_or(serde_json::Value::Null))
+        Ok(value
+            .get("data")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null))
     } else {
         let err = value.get("error");
         let code = err
@@ -502,9 +953,14 @@ async fn personal_library(
     paths: tauri::State<'_, BridgePaths>,
     request: Option<serde_json::Value>,
 ) -> Result<serde_json::Value, AppErrorPayload> {
-    dispatch(owned_paths(&paths), serde_json::json!({
-        "cmd": "personal_library", "args": { "request": request }
-    }).to_string()).await
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({
+            "cmd": "personal_library", "args": { "request": request }
+        })
+        .to_string(),
+    )
+    .await
 }
 
 /// 契约 §4.1：`collection_get` —— Request `{id:string}` / Response `{collection:UiCollection|null}`
@@ -538,21 +994,26 @@ async fn collection_items(
 }
 
 /* ==========================================================================
-   ★ T3.3 播放一期（授权 §2.3 ADD-2 / ADD-3）—— 播放命令
-   ==========================================================================
-   ★★ 两步式（授权 §4.3 唯一允许路径）：
-     ① Rust 调 node 宿主执行**内部编排出口** `play_resolve`（⛔ 不在契约里）
-        → 得到 `PlayableLocation { uri, type }`（**uri 由 TS 产出**，Rust 不自拼）
-     ② Rust 用 `std::process::Command` 启动 PotPlayer（⛔ JS/webview 无法起进程）
-   ⛔ 反向禁止：Rust 不得自己拼 `uri`、不得读 `source`/`library` 表、不得回查 DB 拿路径。
-   ========================================================================== */
+★ T3.3 播放一期（授权 §2.3 ADD-2 / ADD-3）—— 播放命令
+==========================================================================
+★★ 两步式（授权 §4.3 唯一允许路径）：
+  ① Rust 调 node 宿主执行**内部编排出口** `play_resolve`（⛔ 不在契约里）
+     → 得到 `PlayableLocation { uri, type }`（**uri 由 TS 产出**，Rust 不自拼）
+  ② Rust 用 `std::process::Command` 启动 PotPlayer（⛔ JS/webview 无法起进程）
+⛔ 反向禁止：Rust 不得自己拼 `uri`、不得读 `source`/`library` 表、不得回查 DB 拿路径。
+========================================================================== */
 
 /// 从宿主信封里取 `data.location.uri`（`play_resolve` 的产出）。
 fn location_uri(data: &serde_json::Value) -> Option<String> {
-    data.get("location")?.get("uri")?.as_str().map(|s| s.to_string())
+    data.get("location")?
+        .get("uri")?
+        .as_str()
+        .map(|s| s.to_string())
 }
 
-/// 契约 §4.2：`play_launch` —— Request `{workId:string}` / Response `{ok:true}`。
+/// `play_launch` accepts optional episodeId/mediaFileId for exact selection.
+/// Response separates launch success from historySaved and returns historyEvent
+/// for an unchanged, idempotent retry. It does not confirm decoded playback.
 ///
 /// 错误码（授权 §2.6）：
 ///   - 三级发现全未命中 ⇒ **`PLAYBACK_PLAYER_NOT_FOUND`**
@@ -562,18 +1023,57 @@ fn location_uri(data: &serde_json::Value) -> Option<String> {
 /// ⚠ 入参 `Option<Value>`：类型 / 必填校验统一交 Service 层（与既有 7 命令同构）。
 #[tauri::command]
 async fn play_launch(
+    app: tauri::AppHandle,
+    manager: tauri::State<'_, std::sync::Arc<lumora_player::PlayerManager>>,
     paths: tauri::State<'_, BridgePaths>,
     gateway: tauri::State<'_, player::WebDavGatewayManager>,
     work_id: Option<serde_json::Value>,
     episode_id: Option<serde_json::Value>,
+    media_file_id: Option<serde_json::Value>,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    let backend = std::fs::read_to_string(&paths.player_config).ok()
+        .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
+        .and_then(|config| config["backend"].as_str().map(str::to_owned));
+    if backend.as_deref() != Some("potplayer") {
+        return lumora_player::open(manager.inner().clone(), app, owned_paths(&paths), gateway.inner().clone(), work_id, episode_id, media_file_id).await;
+    }
+    launch_playback(
+        owned_paths(&paths),
+        gateway.inner().clone(),
+        work_id,
+        episode_id,
+        media_file_id,
+    )
+    .await
+}
+
+/// Business status/context for UI and Jarvis; no native handles or libmpv.
+#[tauri::command]
+fn playback_status(manager:tauri::State<'_,std::sync::Arc<lumora_player::PlayerManager>>)->serde_json::Value { manager.status() }
+#[tauri::command]
+async fn playback_control(manager:tauri::State<'_,std::sync::Arc<lumora_player::PlayerManager>>,command:serde_json::Value)->Result<serde_json::Value,AppErrorPayload>{
+ let manager=manager.inner().clone();
+ tauri::async_runtime::spawn_blocking(move||manager.control(command)).await
+ .map_err(|_|AppErrorPayload::internal("player_control_worker_failed"))?
+ .map_err(|message|AppErrorPayload{code:"conflict".into(),message})
+}
+
+// Same production command body, callable with explicit isolated paths in tests.
+async fn launch_playback(
+    paths: BridgePaths,
+    gateway: player::WebDavGatewayManager,
+    work_id: Option<serde_json::Value>,
+    episode_id: Option<serde_json::Value>,
+    media_file_id: Option<serde_json::Value>,
 ) -> Result<serde_json::Value, AppErrorPayload> {
     // ── ① 取 PlayableLocation（uri 由 TS 产出）──
     let request = serde_json::json!({
         "cmd": "play_resolve",
-        "args": { "workId": work_id, "episodeId": episode_id },
+        "args": { "workId": work_id, "episodeId": episode_id, "mediaFileId": media_file_id },
     })
     .to_string();
     let data = dispatch(owned_paths(&paths), request).await?;
+    let mut history_event = playback_history::event_from_resolution(&data)?;
     let mut uri = location_uri(&data).ok_or_else(|| AppErrorPayload {
         code: "not_found".into(),
         message: "play_launch: 无法产出 PlayableLocation.uri".into(),
@@ -593,11 +1093,14 @@ async fn play_launch(
         .and_then(serde_json::Value::as_str)
         == Some("webdav")
     {
-        let gateway_config = data.get("gateway").cloned().ok_or_else(|| AppErrorPayload {
-            code: "PLAYBACK_START_FAILED".into(),
-            message: "WebDAV 播放网关配置缺失".into(),
-        })?;
-        let manager = gateway.inner().clone();
+        let gateway_config = data
+            .get("gateway")
+            .cloned()
+            .ok_or_else(|| AppErrorPayload {
+                code: "PLAYBACK_START_FAILED".into(),
+                message: "WebDAV 播放网关配置缺失".into(),
+            })?;
+        let manager = gateway.clone();
         let node_bin = paths.node_bin.clone();
         let gateway_script = paths.gateway_script.clone();
         uri = tauri::async_runtime::spawn_blocking(move || {
@@ -616,26 +1119,33 @@ async fn play_launch(
         gateway_url = Some(uri.clone());
     }
 
-    // ── ② 三级发现 → 播放器 exe（阻塞 I/O，放线程池）──
-    // ★★ 经 `PlayerAdapter` 抽象（`SCOPE_DECISION §3.1` / `D-4`）：本层**零感知**具体播放器。
+    // ── ② Default discovery, or explicit acceptance-only strict identity policy ──
     let cfg_path = std::path::PathBuf::from(&paths.player_config);
-    let discovered = tauri::async_runtime::spawn_blocking(move || {
-        let cfg = player::load_config(&cfg_path);
-        let manual = cfg.potplayer_path.as_deref().map(std::path::Path::new);
-        player_adapter::PlayerAdapter::active().discover(manual)
+    let prepared = tauri::async_runtime::spawn_blocking(move || {
+        player_policy::prepare(&cfg_path, std::env::args_os().skip(1), |manual| {
+            player_adapter::PlayerAdapter::active().discover(manual)
+        })
     })
     .await
     .map_err(|e| {
-        if let Some(url) = &gateway_url { gateway.stop(url); }
+        if let Some(url) = &gateway_url {
+            gateway.stop(url);
+        }
         AppErrorPayload::internal(format!("播放器发现任务失败：{e}"))
+    })?
+    .map_err(|message| {
+        if let Some(url) = &gateway_url {
+            gateway.stop(url);
+        }
+        AppErrorPayload {
+            code: "PLAYBACK_START_FAILED".into(),
+            message,
+        }
     })?;
 
-    let exe = match discovered {
-        player_adapter::Discover::Found { path, via } => {
-            log::info!("[T3.3] 播放器命中（via={via}）：{}", path.display());
-            path
-        }
-        player_adapter::Discover::NotFound => {
+    let prepared = match prepared {
+        Some(prepared) => prepared,
+        None => {
             if let Some(url) = &gateway_url {
                 gateway.stop(url);
             }
@@ -648,17 +1158,25 @@ async fn play_launch(
 
     // ── ③ 启动（仅启动，不控制）──
     // ★★ 同样经 `PlayerAdapter` 抽象；本层不出现任何具体播放器调用分支。
-    let launched = tauri::async_runtime::spawn_blocking(move || {
-        player_adapter::PlayerAdapter::active().launch(&exe, &uri)
-    })
-    .await
-    .map_err(|e| {
-        if let Some(url) = &gateway_url { gateway.stop(url); }
-        AppErrorPayload::internal(format!("播放启动任务失败：{e}"))
-    })?;
+    let launched = tauri::async_runtime::spawn_blocking(move || prepared.launch(&uri))
+        .await
+        .map_err(|e| {
+            if let Some(url) = &gateway_url {
+                gateway.stop(url);
+            }
+            AppErrorPayload::internal(format!("播放启动任务失败：{e}"))
+        })?;
 
     match launched {
         player_adapter::Launch::Started(child) => {
+            // UTC epoch seconds at successful process launch, not first frame.
+            // Preserve this value through every database/response retry.
+            history_event["played_at"] = serde_json::json!(
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap_or_default()
+                    .as_secs()
+            );
             if let Some(url) = gateway_url {
                 gateway.watch_player(url, child);
             } else {
@@ -667,31 +1185,23 @@ async fn play_launch(
                     let _ = child.wait();
                 });
             }
-            Ok(serde_json::json!({ "ok": true }))
+            Ok(playback_history::commit_started(owned_paths(&paths), history_event).await)
         }
         player_adapter::Launch::Failed(msg) => {
             if let Some(url) = &gateway_url {
                 gateway.stop(url);
             }
-            Err(AppErrorPayload { code: "PLAYBACK_START_FAILED".into(), message: msg })
+            Err(AppErrorPayload {
+                code: "PLAYBACK_START_FAILED".into(),
+                message: msg,
+            })
         }
     }
 }
 
-/// 契约 §4.2：`playback_update` —— Request `{workId:string, posSec:number, durSec:number|null, episodeId?:number}`
-/// / Response `{ok:true}`。
-///
-/// ★★ T3.3 播放一期 · **阶段 3** —— 这是**唯一接线的一条 §4.2 写命令**。
-///   旧口径（T2.4 起）「§4.2 写命令一律不注册」**在此收窄为**：
-///   「§4.2 中**恰好** `playback_update` 已注册，其余仍不注册」。
-///
-/// ⚠ 与既有 7 命令**同构**：入参全 `Option<Value>`，类型 / 必填校验统一交 Service 层
-///   （`service/ipc_host.ts` 的 `case 'playback_update'`）—— Rust 侧**不复制 DTO**、只透传。
-///   ★ 这样非法入参回的是契约 `§1.3` 的 `validation_failed` / `invalid_id`，
-///     而不是 Tauri 参数反序列化失败时的 `internal`（B-2 同类问题：错误码失真）。
-///
-/// ★★ 落库语义全在 TS 侧（`repository/playback.ts:recordPlaySession`）——
-///   Rust 侧**零业务逻辑**：不碰 DB、不解析 `media_file`、不算进度。
+/// Retry `{event: historyEvent}` from play_launch. The Service validates the
+/// versioned event and atomically writes its receipt, history, state and count.
+/// Legacy parameters remain in the signature only to reject mixed requests.
 #[tauri::command]
 async fn playback_update(
     paths: tauri::State<'_, BridgePaths>,
@@ -699,18 +1209,24 @@ async fn playback_update(
     pos_sec: Option<serde_json::Value>,
     dur_sec: Option<serde_json::Value>,
     episode_id: Option<serde_json::Value>,
+    event: Option<serde_json::Value>,
 ) -> Result<serde_json::Value, AppErrorPayload> {
-    let request = serde_json::json!({
-        "cmd": "playback_update",
-        "args": {
-            "workId": work_id,
-            "posSec": pos_sec,
-            "durSec": dur_sec,
-            "episodeId": episode_id,
-        },
+    if let Some(event) = event.filter(|v| !v.is_null()) {
+        if [&work_id, &pos_sec, &dur_sec, &episode_id]
+            .iter()
+            .any(|v| v.as_ref().is_some_and(|v| !v.is_null()))
+        {
+            return Err(AppErrorPayload {
+                code: "validation_failed".into(),
+                message: "event cannot be mixed with legacy playback parameters".into(),
+            });
+        }
+        return dispatch(owned_paths(&paths), playback_history::update_request(event)).await;
+    }
+    Err(AppErrorPayload {
+        code: "validation_failed".into(),
+        message: "playback_update requires an exact launch event".into(),
     })
-    .to_string();
-    dispatch(owned_paths(&paths), request).await
 }
 
 /// 契约 §4.2：`player_config_get` —— Request `{}` / Response `{player: PlayerConfig}`。
@@ -745,7 +1261,9 @@ async fn player_config_set(
     };
 
     let cfg_path = std::path::PathBuf::from(&paths.player_config);
-    let cfg = player::PlayerConfig { potplayer_path: path };
+    let cfg = player::PlayerConfig {
+        potplayer_path: path,
+    };
     tauri::async_runtime::spawn_blocking(move || player::save_config(&cfg_path, &cfg))
         .await
         .map_err(|e| AppErrorPayload::internal(format!("写入播放器配置任务失败：{e}")))?
@@ -757,21 +1275,21 @@ async fn player_config_set(
 }
 
 /* ==========================================================================
-   ★ 媒体入口第一批 · `S-2`（2026-10-01）—— source / library CRUD
-   ==========================================================================
-   ★★ 与既有 11 条命令**完全同构**：入参全 `Option<Value>`，**只透传、零业务逻辑**。
-      Rust 侧 ⛔ **不复制任何 DTO**（`UiSource` / `UiLibrary` 由 TS 侧产出），
-      ⛔ 不做类型 / 必填校验（交给 `service/ipc_host.ts` 的 `case` 分支）⇒
-         非法入参回契约 `§1.3` 的 `validation_failed`，而不是 Tauri 反序列化失败的 `internal`。
+★ 媒体入口第一批 · `S-2`（2026-10-01）—— source / library CRUD
+==========================================================================
+★★ 与既有 11 条命令**完全同构**：入参全 `Option<Value>`，**只透传、零业务逻辑**。
+   Rust 侧 ⛔ **不复制任何 DTO**（`UiSource` / `UiLibrary` 由 TS 侧产出），
+   ⛔ 不做类型 / 必填校验（交给 `service/ipc_host.ts` 的 `case` 分支）⇒
+      非法入参回契约 `§1.3` 的 `validation_failed`，而不是 Tauri 反序列化失败的 `internal`。
 
-   ★ 裁决约束（落在 TS 侧，此处仅透传）：
-      - `C-3` 判重：`source (kind,name)` / `library (source_id,root_path)` ⇒ 冲突回 `conflict`
-      - `C-4` 投影：只出 `UiSource` / `UiLibrary`
-      - `C-6-a`：`source_create` **不收** `rootPath`（Source/Library 分层）—— 连参数位都不给
-      - `C-6-b`：`*_update` **返回更新后的实体**
-      - `U-6`=`6-D`：⛔ **无 `source_delete` / `library_delete`**
-      - ⛔ **不注册 `library_scan`**（属 `S-3`）
-   ========================================================================== */
+★ 裁决约束（落在 TS 侧，此处仅透传）：
+   - `C-3` 判重：`source (kind,name)` / `library (source_id,root_path)` ⇒ 冲突回 `conflict`
+   - `C-4` 投影：只出 `UiSource` / `UiLibrary`
+   - `C-6-a`：`source_create` **不收** `rootPath`（Source/Library 分层）—— 连参数位都不给
+   - `C-6-b`：`*_update` **返回更新后的实体**
+   - `U-6`=`6-D`：⛔ **无 `source_delete` / `library_delete`**
+   - ⛔ **不注册 `library_scan`**（属 `S-3`）
+========================================================================== */
 
 /// 契约 §4.2：`source_list` —— Request `{enabledOnly?:boolean}` / Response `{sources:UiSource[]}`
 #[tauri::command]
@@ -909,14 +1427,26 @@ async fn library_scan(
 }
 
 #[tauri::command]
-async fn scan_plan_get(paths: tauri::State<'_, BridgePaths>, library_id: serde_json::Value) -> Result<serde_json::Value, AppErrorPayload> {
-    dispatch(owned_paths(&paths), serde_json::json!({"cmd":"scan_plan_get","args":{"libraryId":library_id}}).to_string()).await
+async fn scan_plan_get(
+    paths: tauri::State<'_, BridgePaths>,
+    library_id: serde_json::Value,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"scan_plan_get","args":{"libraryId":library_id}}).to_string(),
+    )
+    .await
 }
 
 #[tauri::command]
-async fn scan_plan_set(paths: tauri::State<'_, BridgePaths>, library_id: serde_json::Value,
-    interval_minutes: serde_json::Value, batch_size: serde_json::Value, max_directories: serde_json::Value,
-    request_delay_ms: serde_json::Value) -> Result<serde_json::Value, AppErrorPayload> {
+async fn scan_plan_set(
+    paths: tauri::State<'_, BridgePaths>,
+    library_id: serde_json::Value,
+    interval_minutes: serde_json::Value,
+    batch_size: serde_json::Value,
+    max_directories: serde_json::Value,
+    request_delay_ms: serde_json::Value,
+) -> Result<serde_json::Value, AppErrorPayload> {
     dispatch(owned_paths(&paths), serde_json::json!({"cmd":"scan_plan_set","args":{"libraryId":library_id,
         "intervalMinutes":interval_minutes,"batchSize":batch_size,"maxDirectories":max_directories,"requestDelayMs":request_delay_ms}}).to_string()).await
 }
@@ -962,48 +1492,109 @@ async fn work_match(
 }
 
 #[tauri::command]
-async fn work_metadata_batch(paths: tauri::State<'_, BridgePaths>, action: String) -> Result<serde_json::Value, AppErrorPayload> {
-    dispatch(owned_paths(&paths), serde_json::json!({"cmd":"work_metadata_batch","args":{"action":action}}).to_string()).await
+async fn work_metadata_batch(
+    paths: tauri::State<'_, BridgePaths>,
+    action: String,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"work_metadata_batch","args":{"action":action}}).to_string(),
+    )
+    .await
 }
 
 #[tauri::command]
-async fn work_metadata_queue(paths: tauri::State<'_, BridgePaths>) -> Result<serde_json::Value, AppErrorPayload> {
-    dispatch(owned_paths(&paths), serde_json::json!({"cmd":"work_metadata_queue","args":{}}).to_string()).await
+async fn work_metadata_queue(
+    paths: tauri::State<'_, BridgePaths>,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"work_metadata_queue","args":{}}).to_string(),
+    )
+    .await
 }
 
 #[tauri::command]
-async fn tmdb_config_get(paths: tauri::State<'_, BridgePaths>) -> Result<serde_json::Value, AppErrorPayload> {
-    dispatch(owned_paths(&paths), serde_json::json!({"cmd":"tmdb_config_get","args":{}}).to_string()).await
+async fn tmdb_config_get(
+    paths: tauri::State<'_, BridgePaths>,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"tmdb_config_get","args":{}}).to_string(),
+    )
+    .await
 }
 
 #[tauri::command]
-async fn tmdb_config_test(paths: tauri::State<'_, BridgePaths>) -> Result<serde_json::Value, AppErrorPayload> {
-    dispatch(owned_paths(&paths), serde_json::json!({"cmd":"tmdb_config_test","args":{}}).to_string()).await
+async fn tmdb_config_test(
+    paths: tauri::State<'_, BridgePaths>,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"tmdb_config_test","args":{}}).to_string(),
+    )
+    .await
 }
 
 #[tauri::command]
-async fn tmdb_config_set(paths: tauri::State<'_, BridgePaths>, api_key: String) -> Result<serde_json::Value, AppErrorPayload> {
-    dispatch(owned_paths(&paths), serde_json::json!({"cmd":"tmdb_config_set","args":{"apiKey":api_key}}).to_string()).await
+async fn tmdb_config_set(
+    paths: tauri::State<'_, BridgePaths>,
+    api_key: String,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"tmdb_config_set","args":{"apiKey":api_key}}).to_string(),
+    )
+    .await
 }
 
 #[tauri::command]
-async fn work_metadata_search(paths: tauri::State<'_, BridgePaths>, work_id: String, query: Option<String>) -> Result<serde_json::Value, AppErrorPayload> {
-    dispatch(owned_paths(&paths), serde_json::json!({"cmd":"work_metadata_search","args":{"workId":work_id,"query":query}}).to_string()).await
+async fn work_metadata_search(
+    paths: tauri::State<'_, BridgePaths>,
+    work_id: String,
+    query: Option<String>,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"work_metadata_search","args":{"workId":work_id,"query":query}})
+            .to_string(),
+    )
+    .await
 }
 
 #[tauri::command]
-async fn work_metadata_apply(paths: tauri::State<'_, BridgePaths>, work_id: String, tmdb_id: u64) -> Result<serde_json::Value, AppErrorPayload> {
-    dispatch(owned_paths(&paths), serde_json::json!({"cmd":"work_metadata_apply","args":{"workId":work_id,"tmdbId":tmdb_id}}).to_string()).await
+async fn work_metadata_apply(
+    paths: tauri::State<'_, BridgePaths>,
+    work_id: String,
+    tmdb_id: u64,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"work_metadata_apply","args":{"workId":work_id,"tmdbId":tmdb_id}})
+            .to_string(),
+    )
+    .await
 }
 
 #[tauri::command]
-async fn work_presentation_refresh(paths: tauri::State<'_, BridgePaths>, work_id: String, if_missing: Option<bool>) -> Result<serde_json::Value, AppErrorPayload> {
+async fn work_presentation_refresh(
+    paths: tauri::State<'_, BridgePaths>,
+    work_id: String,
+    if_missing: Option<bool>,
+) -> Result<serde_json::Value, AppErrorPayload> {
     dispatch(owned_paths(&paths), serde_json::json!({"cmd":"work_presentation_refresh","args":{"workId":work_id,"ifMissing":if_missing}}).to_string()).await
 }
 
 #[tauri::command]
-async fn catalog_browse(paths: tauri::State<'_, BridgePaths>, request: serde_json::Value) -> Result<serde_json::Value, AppErrorPayload> {
-    dispatch(owned_paths(&paths), serde_json::json!({"cmd":"catalog_browse","args":{"request":request}}).to_string()).await
+async fn catalog_browse(
+    paths: tauri::State<'_, BridgePaths>,
+    request: serde_json::Value,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    dispatch(
+        owned_paths(&paths),
+        serde_json::json!({"cmd":"catalog_browse","args":{"request":request}}).to_string(),
+    )
+    .await
 }
 
 // Window chrome commands stay deliberately small: the frontend owns the visual
@@ -1016,8 +1607,12 @@ fn window_minimize(window: Window) -> Result<(), String> {
 #[tauri::command]
 fn window_toggle_maximize(window: Window) -> Result<bool, String> {
     let maximized = window.is_maximized().map_err(|e| e.to_string())?;
-    if maximized { window.unmaximize() } else { window.maximize() }
-        .map_err(|e| e.to_string())?;
+    if maximized {
+        window.unmaximize()
+    } else {
+        window.maximize()
+    }
+    .map_err(|e| e.to_string())?;
     Ok(!maximized)
 }
 
@@ -1037,7 +1632,18 @@ pub fn run() {
 }
 
 pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
+    // Validate the explicit acceptance request before WebView/plugins can touch
+    // application data. Ordinary launches do not read acceptance configuration.
+    #[cfg(debug_assertions)]
+    let acceptance_request = acceptance_play::prepare(
+        &std::env::args_os().skip(1).collect::<Vec<_>>(),
+        |key| std::env::var_os(key),
+        &std::path::PathBuf::from(std::env::var_os("LUMORA_DB_PATH").unwrap_or_default()),
+        &std::path::PathBuf::from(std::env::var_os("LUMORA_APP_DATA_DIR").unwrap_or_default())
+            .join("Lumora/config/player.json"),
+    ).unwrap_or_else(|error| panic!("acceptance request refused: {error}"));
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
         // ★ P10 · T2.0：把 IPC Bridge + compatibility adapter + bootstrap 注入 webview
         .append_invoke_initialization_script(BRIDGE_INIT_SCRIPT)
         // ★ P10 · T2.5：只注册 §4.1 的读命令（`channel_list` / `work_scope` /
@@ -1064,7 +1670,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             personal_library,
             collection_items,
             // ★ T3.3 播放一期（§2.3 ADD-2 / ADD-3）
-            play_launch,
+            play_launch, playback_status, playback_control,
             player_config_get,
             player_config_set,
             // ★ T3.3 播放一期 · 阶段 3（§4.2 唯一接线的一条写命令）
@@ -1085,19 +1691,39 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             work_match,
             tmdb_config_get, tmdb_config_set, tmdb_config_test, work_metadata_queue, work_metadata_batch,
             work_metadata_search, work_metadata_apply, work_presentation_refresh, catalog_browse,
-            window_minimize, window_toggle_maximize, window_close, window_start_dragging
+            window_minimize, window_toggle_maximize, window_close, window_start_dragging,
+            native_player::windows::cinema_overlay,
+            native_player::windows::cinema_window,
+            native_player::windows::cinema_media,
+            native_player::windows::p1_fullscreen,
+            native_player::windows::p1_close
+            , updater_check, updater_install, updater_progress, updater_version, updater_health_ready
         ])
-        .setup(|app| {
+        .setup(move |app| {
             if cfg!(debug_assertions) {
+                let logger = tauri_plugin_log::Builder::default().level(log::LevelFilter::Info);
+                #[cfg(debug_assertions)]
+                let logger = if let Some(request) = acceptance_request.as_ref() {
+                    logger.targets([
+                        tauri_plugin_log::Target::new(tauri_plugin_log::TargetKind::Stdout),
+                        tauri_plugin_log::Target::new(tauri_plugin_log::TargetKind::Folder {
+                            path: request.log_directory.clone(), file_name: Some("acceptance".into()),
+                        }),
+                    ])
+                } else { logger };
                 app.handle().plugin(
-                    tauri_plugin_log::Builder::default()
-                        .level(log::LevelFilter::Info)
-                        .build(),
+                    logger.build(),
                 )?;
             }
 
             // ADR-0024 §3：数据目录 = app_data_dir()/Lumora/** —— 禁止硬编码路径
-            let base = app.path().app_data_dir()?;
+            let base = if cfg!(debug_assertions) {
+                std::env::var_os("LUMORA_APP_DATA_DIR")
+                    .map(std::path::PathBuf::from)
+                    .unwrap_or(app.path().app_data_dir()?)
+            } else {
+                app.path().app_data_dir()?
+            };
             let lumora = base.join("Lumora");
             for sub in ["database", "logs", "cache", "config"] {
                 std::fs::create_dir_all(lumora.join(sub))?;
@@ -1134,15 +1760,63 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
                 gateway_script: resolve_webdav_gateway_script(&host_path),
             });
             app.manage(player::WebDavGatewayManager::default());
+            app.manage(std::sync::Arc::new(lumora_player::PlayerManager::default()));
+            app.manage(native_player::video_surface::VideoSurface::default());
+            app.manage(UpdaterState {
+                pending: Mutex::new(None),
+                progress: Mutex::new(UpdaterProgress { state: "idle".into(), downloaded: 0, total: None, error: None }),
+                operation: AtomicU8::new(UPDATER_IDLE),
+            });
             let scheduler = scan_scheduler::ScanScheduler::default();
             scheduler.start(app.handle().clone(), node_path.clone(), default_node_flags(), host_path.clone(),
                 db_path.to_string_lossy().into_owned(), mig_dir.clone());
             app.manage(scheduler);
 
+            // One explicit, fail-closed isolated trigger; use the registered Rust
+            // command bodies, including the exact original-event retry. This does
+            // not claim to test frontend serialization or WebView invoke transport.
+            #[cfg(debug_assertions)]
+            if let Some(mut request) = acceptance_request {
+                let launch_app = app.handle().clone();
+                tauri::async_runtime::spawn(async move {
+                    let result = play_launch(
+                        launch_app.clone(),
+                        launch_app.state::<std::sync::Arc<lumora_player::PlayerManager>>(),
+                        launch_app.state::<BridgePaths>(),
+                        launch_app.state::<player::WebDavGatewayManager>(),
+                        Some(serde_json::json!(request.work)), None,
+                        Some(serde_json::json!(request.media)),
+                    ).await;
+                    let body = match &result {
+                        Ok(value) => {
+                            let retry = if let Some(event) = value.get("historyEvent") {
+                                match playback_update(launch_app.state::<BridgePaths>(), None, None, None, None, Some(event.clone())).await {
+                                    Ok(receipt) => serde_json::json!({"ok":true,"receipt":receipt}),
+                                    Err(error) => serde_json::json!({"ok":false,"code":error.code,"message":error.message}),
+                                }
+                            } else { serde_json::Value::Null };
+                            serde_json::json!({"ok":true,"value":value,"originalEventRetry":retry,"scope":"production Rust commands and Node IPC; frontend transport NOT VERIFIED"})
+                        }
+                        Err(error) => serde_json::json!({"ok":false,"code":error.code,"message":error.message}),
+                    };
+                    if let Err(error) = request.record(&body) {
+                        log::error!("[acceptance-auto-play] result persistence failed: {error}; result={body}");
+                    } else {
+                        log::info!("[acceptance-auto-play] result={body}");
+                    }
+                });
+            }
+
+            // Startup is acknowledged by updater_health_ready after frontend
+            // initialization and successful real host/database queries.
+
             log::info!("[T2.4] app_data_dir = {}", base.display());
             log::info!("[T2.4] db_path = {}", db_path.display());
             if db_path != default_db {
                 log::warn!("[T2.4] ⚠ db_path 被 LUMORA_DB_PATH 覆盖（仅 debug 构建生效）");
+            }
+            if cfg!(debug_assertions) && base != app.path().app_data_dir()? {
+                log::warn!("[T2.4] ⚠ app_data_dir 被 LUMORA_APP_DATA_DIR 覆盖（仅 debug 构建生效）");
             }
             log::info!("[C-2] ipc_host = {}（来源 {}）", host_path, host_src);
             log::info!("[C-2] node_bin = {}（来源 {}）", node_path, node_src);
@@ -1159,14 +1833,22 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             Ok(())
         })
         .on_window_event(|window, event| {
-            if matches!(event, tauri::WindowEvent::Destroyed) {
-                window.app_handle().state::<scan_scheduler::ScanScheduler>().shutdown();
-                window
-                    .app_handle()
-                    .state::<player::WebDavGatewayManager>()
-                    .shutdown();
+            if window.label()=="main" {
+                if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                    api.prevent_close();
+                    let app=window.app_handle().clone();
+                    let manager=app.state::<std::sync::Arc<lumora_player::PlayerManager>>().inner().clone();
+                    tauri::async_runtime::spawn_blocking(move || {
+                        manager.shutdown();
+                        app.state::<scan_scheduler::ScanScheduler>().shutdown();
+                        app.state::<player::WebDavGatewayManager>().shutdown();
+                        let handle=app.clone();
+                        let _=app.run_on_main_thread(move || {native_player::windows::shutdown(&handle);handle.exit(0);});
+                    });
+                }
             }
         })
         .run(context)
         .expect("error while building tauri application");
 }
+

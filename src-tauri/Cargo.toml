@@ -1,6 +1,7 @@
 [package]
 name = "app"
-version = "1.0.0"
+default-run = "app"
+version = "1.1.1"
 description = "A Tauri App"
 authors = ["you"]
 license = ""
@@ -15,17 +16,24 @@ name = "app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
 tauri-build = { version = "2.7.0", features = [] }
 # 同 [dependencies] 里的 indexmap：resolver v2/v3 会**分开解析** build 依赖图与 normal
 # 依赖图的特性，两边都要显式给，否则 tauri-build → tauri-utils → schemars 这条链仍拿到无 std 的 indexmap。
 indexmap = { version = "1.9.3", features = ["std"] }
 
 [dependencies]
-serde_json = "1.0"
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
 serde = { version = "1.0", features = ["derive"] }
 log = "0.4"
-tauri = { version = "2.12.0", features = [] }
+tauri = { version = "2.12.0", features = ["unstable"] }
 tauri-plugin-log = "2"
+tauri-plugin-updater = "2.10.1"
+base64 = "0.22.1"
+minisign-verify = "0.2.5"
+sha2 = "0.10"
+url = "2"
+semver = "1"
 
 # ---------------------------------------------------------------------------
 # P-1 构建修复（2026-09-27）：**不是业务依赖，仅为绕开一次环境探测失败**
@@ -43,3 +51,5 @@ tauri-plugin-log = "2"
 # ⚠ 若将来换到无沙箱的机器且该探测可正常运行，本行可删除。
 # ---------------------------------------------------------------------------
 indexmap = { version = "1.9.3", features = ["std"] }
+
+

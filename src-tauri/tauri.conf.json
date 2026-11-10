@@ -1,10 +1,12 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "MyCinema",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "identifier": "com.mycinema.app",
   "build": {
-    "frontendDist": "../prototype"
+    "frontendDist": [
+      "../prototype"
+    ]
   },
   "app": {
     "windows": [
@@ -19,11 +21,29 @@
     ],
     "security": {
       "csp": null
+    },
+    "withGlobalTauri": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IENENUUwRjgxMEZDRTU2RjgKUldUNFZzNFBnUTllemVPVDUyVFFUS0RWS1krRVRQL0JoNkw3aGFYK09uZWxJQ2IwbE4va0V1WVUK",
+      "endpoints": [
+        "https://your-update-server.example.com/update/latest.json"
+      ]
     }
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "allowDowngrades": false,
+      "nsis": {
+        "template": "nsis/installer.nsi"
+      }
+    },
     "resources": {
       "../service": "service",
       "../service/package.json": "service/package.json",
@@ -32,6 +52,7 @@
       "../scanner": "scanner",
       "../scanner/package.json": "scanner/package.json",
       "../runtime": "runtime",
+      "../staging/player-runtime/player-p0/deps/mpv-dev": "player-p0/deps/mpv-dev",
       "migrations": "migrations"
     },
     "icon": [

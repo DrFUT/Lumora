@@ -24,6 +24,7 @@
  */
 
 import { existsSync, readFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import { validateLibraryRoot, validateWebDavConfig } from './source_validation.ts';
 import { pathToFileURL } from 'node:url';
 import { openDb, type Db, type OpenOptions } from '../repository/db.ts';
@@ -35,13 +36,13 @@ import { resolvePlayableLocationAsync, failureCode } from './playback_location.t
 /* ★ Lumora 1.0 · G-A / E-1（契约 §4.2 `work_match`）：匹配编排 ＋ TMDB 凭据解析。
    ⛔ 凭据只经 `resolveTmdbConfig()` 注入，⛔ 不得在本文件硬编码任何 Key。 */
 import { matchWork, searchWorkMetadata, applyTmdbSelection } from './metadata_service.ts';
-import { resolveTmdbConfig, TMDB_SECRET_REF } from './tmdb_credentials.ts';
-import { saveCredentialAtRef } from './source_secret_store.ts';
-import { TmdbClient, TmdbError, type TmdbConfig } from './tmdb_client.ts';
+import { resolveTmdbProvider, tmdbProviderMode, TMDB_SECRET_REF } from './tmdb_credentials.ts';
+import { CredentialStoreError, saveCredentialAtRef } from './source_secret_store.ts';
+import { TmdbClient, TmdbError, UnavailableTmdbProvider, type TmdbConfig, type TmdbProvider } from './tmdb_client.ts';
 import { refreshPresentation } from './presentation_service.ts';
 import { readPresentation } from '../repository/presentation.ts';
-import { getPrimaryFile, getPlaybackFile } from '../repository/media_file.ts';
-import { recordPlaySession } from '../repository/playback.ts';
+import {recordPlayerEvent} from '../repository/player_integration.ts';
+import { recordStartedEvent, PlaybackEventError } from '../repository/playback_event.ts';
 /* ★ 媒体入口第一批 · `S-3`（2026-10-01）：`library_scan` 的被调方。
    `getLibrary` / `getSource` 用于「按 libraryId 定位 library → source」；
    `scanLibrary` 是**唯一的扫描编排入口**（`MK-6`： ⛔ 不改其行为，本项目从未改过本文件之外对它的调用语义）。 */
@@ -107,9 +108,21 @@ export interface HostOptions {
   db?: Db | null;
   /** Internal test injection only; never read from IPC args. Production resolves encrypted credentials. */
   metadataConfig?: TmdbConfig | null;
+  /** Explicit provider injection for Cloud/local integration tests and host composition. */
+  metadataProvider?: TmdbProvider | null;
 }
 
 const CMD_RE = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$/;
+
+function metadataProviderOf(opts: HostOptions, timeoutMs: number): TmdbProvider {
+  if (opts.metadataProvider !== undefined) return opts.metadataProvider ?? new UnavailableTmdbProvider(tmdbProviderMode());
+  if (opts.metadataConfig !== undefined) {
+    return opts.metadataConfig
+      ? new TmdbClient({ ...opts.metadataConfig, timeoutMs: opts.metadataConfig.timeoutMs ?? timeoutMs })
+      : new UnavailableTmdbProvider(tmdbProviderMode());
+  }
+  return resolveTmdbProvider({ timeoutMs });
+}
 
 /**
  * 解析合集 id（契约 §2.9：`collection:{dbId}`）。
@@ -485,105 +498,26 @@ export function handle(raw: unknown, opts: HostOptions = {}): IpcResponse {
         return { ok: true, data: { works } };
       }
 
-      /* ── 契约 §4.2：`playback_update` ★ T3.3 播放一期（阶段 3 · STEP-1）────
-         Request  `{ workId: string, posSec: number, durSec: number|null, episodeId?: number }`
-         Response `{ ok: true }`
+      /* Exact started-event submission; legacy work-only writes cannot identify
+         the launched file or deduplicate a response-loss retry. Reject them. */
+      case 'player_event': {
+        try {
+          if (!db) db = openHostDb(opts.dbPath ?? process.env.LUMORA_DB_PATH ?? ':memory:');
+          return {ok:true,data:recordPlayerEvent(db,args.event)};
+        } catch(e) {if(e instanceof PlaybackEventError)return fail(e.code,e.message);throw e;}
+      }
 
-         ★★ 这是**唯一接线的一条 §4.2 写命令**（T3.3 播放一期授权范围内），
-            打破了「宿主接线集合 = 恰好 7 条 §4.1 读命令」的旧不变量 ——
-            ★ 旧口径（T2.4 起）：§4.2 写命令**一律拒绝**；
-            ★ 新口径（T3.3 阶段 3）：**恰好一条**已接线（`playback_update`），其余仍拒绝。
-            ⚠ 若未来再接线任何 §4.2 命令，**必须**同步 `tools/t2_6_nav_check.mjs` 的
-              `WIRED_WRITE` 常量与 `src-tauri` 四处注册，否则断言会失败（这是**有意**的门禁）。
-
-         ★★ `media_file_id` 的来源（用户裁决 `D-2`，2026-08-xx）：
-            `play_launch` **不回传** `media_file_id`（↔ 不扩 ADD-2 上限）⇒ 本层
-            **重新调用 `getPlaybackFile(work.id, episodeId)`** 内部解析一次。
-            ★ ADR-0034：与播放解析共用作品归属校验和选集参数；指定集不可用时不回退。
-              无 episodeId 时沿用主文件选择（并发版本切换窗口仍见 `TECH-DEBT-T33-03`）。
-
-         ★★ 语义（对齐 `repository/playback.ts` 的 A2 约定）：
-            - `playback_state`：**未完成**才有进度 ⇒ `completed = false`；`posSec` 决定
-              「继续观看」是否可见（`listContinueWatching` 过滤 `position_sec > 0`）；
-            - `play_history`：append-only 事件流，与 `playback_state` **同事务**写入
-              （`recordPlaySession()` 保证「要么都写、要么都不写」）。
-            ★ `D-1` 裁决：**一期启动记录用 `posSec = 1` 占位**（见 `TECH-DEBT-T33-02`）——
-              调用方（`app.js` 编排）传入；本层**不替调用方补默认值**（保持契约入参语义）。
-            ★ `durSec: null` = 未知时长（一期**不做**精确进度探测）。 */
       case 'playback_update': {
-        /* ① `workId`：契约 `§2.9` 的 `<kind>:<id>` 前缀形态（与 `work_scope` 等**不同** ——
-              那些收裸 key，本命令收**作品 ID**）。 */
-        const rawWorkId = args.workId;
-        if (typeof rawWorkId !== 'string' || rawWorkId.trim() === '') {
-          return fail('validation_failed', 'playback_update: workId must be a non-empty string', { workId: rawWorkId });
+        if (!Object.hasOwn(args, 'event') || Object.keys(args).some(key => key !== 'event')) {
+          return fail('validation_failed','playback_update requires an exact event; legacy playback parameters are not accepted');
         }
-        const parsedWorkId = A.parseWorkId(rawWorkId.trim());
-        if (!parsedWorkId) {
-          return fail('invalid_id', "playback_update: workId must look like 'movie:12'", { workId: rawWorkId });
+        try {
+          if (!db) db = openHostDb(opts.dbPath ?? process.env.LUMORA_DB_PATH ?? ':memory:');
+          return {ok:true,data:recordStartedEvent(db,args.event)};
+        } catch (e) {
+          if (e instanceof PlaybackEventError) return fail(e.code,e.message);
+          throw e;
         }
-
-        /* ② `posSec`：契约要求 `number`。⛔ 不猜默认、⛔ 不静默转字符串。 */
-        const rawPos = args.posSec;
-        if (typeof rawPos !== 'number' || !Number.isFinite(rawPos) || rawPos < 0) {
-          return fail('validation_failed', 'playback_update: posSec must be a non-negative finite number', { posSec: rawPos });
-        }
-
-        /* ③ `durSec`：`number | null`（`null`/缺省 = 未知时长；一期恒传 `null`）。 */
-        const rawDur = args.durSec;
-        let durSec: number | null = null;
-        if (rawDur !== undefined && rawDur !== null) {
-          if (typeof rawDur !== 'number' || !Number.isFinite(rawDur) || rawDur < 0) {
-            return fail('validation_failed', 'playback_update: durSec must be a non-negative finite number or null', { durSec: rawDur });
-          }
-          durSec = rawDur;
-        }
-
-        /* ④ `episodeId`：可选；一期**不传**（电影无集）。给了就必须是个正整数串/数字。 */
-        const rawEp = args.episodeId;
-        let episodeId: number | null = null;
-        if (rawEp !== undefined && rawEp !== null) {
-          if (typeof rawEp !== 'number' || !Number.isInteger(rawEp) || rawEp <= 0) {
-            return fail('validation_failed', 'playback_update: episodeId must be a positive integer', { episodeId: rawEp });
-          }
-          episodeId = rawEp;
-        }
-
-        if (!db) db = openHostDb(opts.dbPath ?? process.env.LUMORA_DB_PATH ?? ':memory:');
-
-        /* ⑤ `D-2` 裁决：内部再解析一次主文件（⛔ 不依赖 `play_launch` 回传）。 */
-        const selectedWork = A.getWork(db,rawWorkId.trim());
-        if (!selectedWork) return fail('not_found','作品不存在');
-        const file = getPlaybackFile(db, parsedWorkId.id, episodeId);
-        if (!file) {
-          /* ★「产不出目标文件」复用既有 `not_found`（授权 `E-4`）—— ⛔ 不新增第三个播放码。 */
-          return fail('not_found', `playback_update: work ${rawWorkId} 没有任何 media_file`, {
-            workId: rawWorkId,
-          });
-        }
-
-        /* ⑥ 同事务写入：「进度 upsert + 历史 append + play_count++」（`recordPlaySession`）。 */
-        const ts = Math.floor(Date.now() / 1000);
-        recordPlaySession(
-          db,
-          {
-            media_file_id: file.id,
-            work_id: parsedWorkId.id,
-            episode_id: episodeId,
-            position_sec: rawPos,
-            duration_sec: durSec,
-            completed: false,
-          },
-          {
-            media_file_id: file.id,
-            work_id: parsedWorkId.id,
-            episode_id: episodeId,
-            started_at: ts,
-            position_from: rawPos,
-            duration_sec: durSec,
-            completed: false,
-          },
-        );
-        return { ok: true, data: { ok: true } };
       }
 
       /* ── ★ 媒体入口第一批 · `S-2`：`source_create` ────────────────────────
@@ -728,7 +662,8 @@ export async function resolveForPlayback(raw: unknown, opts: HostOptions = {}): 
     if (!db) db = openHostDb(opts.dbPath ?? process.env.LUMORA_DB_PATH ?? ':memory:');
     /* ★ G-B-P2：改用异步出口 —— 远程源由此拿到**与 `type` 同源**的真实 URI。 */
     if (args.episodeId != null && (!Number.isSafeInteger(args.episodeId) || Number(args.episodeId) <= 0)) return fail('validation_failed','episodeId 必须为正整数');
-    const r = await resolvePlayableLocationAsync(db, workId.trim(), args.episodeId as number | undefined);
+    if (args.mediaFileId != null && (!Number.isSafeInteger(args.mediaFileId) || Number(args.mediaFileId) <= 0)) return fail('validation_failed','mediaFileId 必须为正整数');
+    const r = await resolvePlayableLocationAsync(db, workId.trim(), args.episodeId as number | undefined, args.mediaFileId as number | undefined);
     if (!r.ok) {
       return fail(failureCode(r.failure), `play_resolve: ${r.failure.reason}`, {
         workId,
@@ -740,10 +675,14 @@ export async function resolveForPlayback(raw: unknown, opts: HostOptions = {}): 
       data: {
         location: r.location,
         workId: r.workId,
+        context: r.context,
+        eventId: randomUUID(),
+        sessionId: randomUUID(),
         ...(r.gateway ? { gateway: r.gateway } : {}),
       },
     };
   } catch (e) {
+    if (e instanceof PlaybackEventError) return fail(e.code,e.message);
     return fail('internal', (e as Error)?.message || 'play_resolve failed', { cmd: 'play_resolve' });
   } finally {
     try { db?.close(); } catch { /* 关闭失败无碍 */ }
@@ -924,7 +863,7 @@ export async function scanLibraryHost(raw: unknown, opts: HostOptions = {}): Pro
         job.lastResult = { result, bridge: bridge.result, batch };
         store.write('library-' + lib.id, job);
         let metadata;
-        try { metadata = await scrapeImported(db, lib.id, store, opts.metadataConfig); }
+        try { metadata = await scrapeImported(db, lib.id, store, metadataProviderOf(opts, 5000)); }
         catch { metadata = { matched: 0, failed: 1, outcome: 'internal', remaining: null };
           const retry = store.read<ScanJob>('library-' + lib.id, {});
           retry.metadataNextAt = Date.now() + 5 * 60000; store.write('library-' + lib.id, retry); }
@@ -975,7 +914,8 @@ export async function scanControlHost(raw: unknown, opts: HostOptions = {}): Pro
       if (args.action === 'status') return { ok: true, data: { batch: metadataBatchStatus(store) } };
       if (args.action === 'pause') return { ok: true, data: { batch: pauseMetadataBatch(store) } };
       if (args.action !== 'start') return fail('validation_failed', '不支持的补刮操作');
-      if (!(opts.metadataConfig ?? resolveTmdbConfig())) return fail('validation_failed', '请先配置 TMDB API Key');
+      const provider = metadataProviderOf(opts, 5000);
+      if (!provider.isConfigured()) return fail('validation_failed', provider.source === 'cloud' ? '请先配置 Cloud TMDB 地址或登录 Cloud' : '请先配置 TMDB API Key');
       return { ok: true, data: { batch: startMetadataBatch(db, store) } };
     }
     if (req.cmd === 'scan_plan_get' || req.cmd === 'scan_plan_set') {
@@ -997,7 +937,7 @@ export async function scanControlHost(raw: unknown, opts: HostOptions = {}): Pro
     if (req.cmd !== 'scan_schedule_tick') return fail('validation_failed', '不支持的扫描操作');
     const batch = metadataBatchStatus(store);
     if (batch.state === 'running' && batch.nextAt <= Date.now()) {
-      return { ok: true, data: { batch: await runMetadataBatch(db, store, opts.metadataConfig) } };
+      return { ok: true, data: { batch: await runMetadataBatch(db, store, metadataProviderOf(opts, 5000)) } };
     }
     const libraries = db.prepare(`SELECT l.* FROM library l JOIN source s ON s.id=l.source_id
       WHERE l.enabled=1 AND s.enabled=1 ORDER BY l.id`).all() as unknown as import('../repository/types.ts').LibraryRow[];
@@ -1050,8 +990,8 @@ export async function matchWorkHost(raw: unknown, opts: HostOptions = {}): Promi
       case 'catalog_browse': {
         if (!args.request || typeof args.request !== 'object' || Array.isArray(args.request)) return fail('validation_failed','目录请求无效');
         if (!db) db = openHostDb(opts.dbPath ?? process.env.LUMORA_DB_PATH ?? ':memory:');
-        const config = opts.metadataConfig === undefined ? resolveTmdbConfig({timeoutMs:12000}) : opts.metadataConfig;
-        return {ok:true,data:await browseCatalog(db,args.request as Record<string,unknown>,config,opts.dbPath ?? process.env.LUMORA_DB_PATH)};
+        const provider = metadataProviderOf(opts, 12000);
+        return {ok:true,data:await browseCatalog(db,args.request as Record<string,unknown>,provider,opts.dbPath ?? process.env.LUMORA_DB_PATH)};
       }
       /* ★ 契约 §4.2 `work_match`（v1.6，`G-A` / E-1） */
       case 'work_metadata_queue': {
@@ -1063,7 +1003,7 @@ export async function matchWorkHost(raw: unknown, opts: HostOptions = {}): Promi
         return { ok: true, data: { works: works.map(w => ({...w, id: `${w.kind}:${w.id}`})), limit: 200 } };
       }
       case 'tmdb_config_get':
-        return { ok: true, data: { configured: Boolean(resolveTmdbConfig()) } };
+        { const provider = metadataProviderOf(opts, 8000); return { ok: true, data: { configured: provider.isConfigured(), provider: provider.source } }; }
       case 'tmdb_config_set': {
         const key = typeof args.apiKey === 'string' ? args.apiKey.trim() : '';
         if (!key || key.length > 256 || /\s/.test(key)) return fail('validation_failed', '请输入有效的 TMDB v3 API Key');
@@ -1071,10 +1011,10 @@ export async function matchWorkHost(raw: unknown, opts: HostOptions = {}): Promi
         return { ok: true, data: { configured: true } };
       }
       case 'tmdb_config_test': {
-        const cfg = resolveTmdbConfig({ timeoutMs: 8000 });
-        if (!cfg) return { ok: true, data: { connected: false, outcome: 'no_key' } };
-        await new TmdbClient(cfg).searchMovie('Interstellar', 2014);
-        return { ok: true, data: { connected: true } };
+        const provider = metadataProviderOf(opts, 8000);
+        if (!provider.isConfigured()) return { ok: true, data: { connected: false, outcome: provider.source === 'cloud' ? 'cloud_not_configured' : 'no_key', provider: provider.source } };
+        await provider.searchMovie('Interstellar', 2014);
+        return { ok: true, data: { connected: true, provider: provider.source } };
       }
       case 'work_metadata_search':
       case 'work_metadata_apply':
@@ -1094,27 +1034,27 @@ export async function matchWorkHost(raw: unknown, opts: HostOptions = {}): Promi
         if (!row || row.kind !== parsed.kind) {
           return fail('not_found', `work_match: work ${workId} does not exist`, { workId });
         }
-        /* ★ API Key **只**从凭据仓取；⛔ 无 Key ⇒ 降级为 `no_key`（不抛、不改状态） */
-        const cfg = resolveTmdbConfig({ timeoutMs: 8000 });
+        /* Local API keys and Cloud session tokens are resolved by separate provider paths. */
+        const provider = metadataProviderOf(opts, 8000);
         if (req.cmd === 'work_presentation_refresh') {
           if (args.ifMissing === true && readPresentation(db,row.id).presentationCached) return {ok:true,data:{status:'ready',work:A.getWork(db,workId.trim())}};
-          if (!cfg) return {ok:true,data:{status:'no_key',work:A.getWork(db,workId.trim())}};
-          const status = await refreshPresentation(db,row.id,new TmdbClient(cfg));
+          if (!provider.isConfigured()) return {ok:true,data:{status:provider.source === 'cloud' ? 'cloud_not_configured' : 'no_key',work:A.getWork(db,workId.trim())}};
+          const status = await refreshPresentation(db,row.id,provider);
           return {ok:true,data:{status,work:A.getWork(db,workId.trim())}};
         }
         if (req.cmd === 'work_metadata_search') {
           if (args.query != null && (typeof args.query !== 'string' || args.query.trim().length > 200)) {
             return fail('validation_failed', '搜索标题不合法');
           }
-          const candidates = await searchWorkMetadata(db, row.id, cfg ?? { apiKey: '' }, args.query as string | undefined);
+          const candidates = await searchWorkMetadata(db, row.id, provider, args.query as string | undefined);
           return { ok: true, data: { candidates } };
         }
         if (req.cmd === 'work_metadata_apply') {
           if (!Number.isSafeInteger(args.tmdbId) || Number(args.tmdbId) <= 0) return fail('validation_failed', 'TMDB ID 不合法');
-          const result = await applyTmdbSelection(db, row.id, cfg ?? { apiKey: '' }, Number(args.tmdbId));
+          const result = await applyTmdbSelection(db, row.id, provider, Number(args.tmdbId));
           return { ok: true, data: { result } };
         }
-        const r = await matchWork(db, row.id, cfg ?? { apiKey: '' });
+        const r = await matchWork(db, row.id, provider);
         return { ok: true, data: { result: r } };
       }
       default:
@@ -1123,8 +1063,13 @@ export async function matchWorkHost(raw: unknown, opts: HostOptions = {}): Promi
   } catch (e) {
     /* ⛔ 错误消息 ⛔ 不得含 API Key —— `matchWork` 经 G-A-1 已把底层异常转成结构化结果，
        故走到这里的多为宿主级异常。 */
+    if (e instanceof CredentialStoreError) {
+      return fail('internal', '本机凭据保护失败，请检查 Windows 凭据环境后重试', {
+        outcome: 'credential_store_error', stage: e.stage, category: e.category,
+      });
+    }
     if (e instanceof TmdbError) {
-      const outcome = e.kind === 'no_api_key' ? 'no_key' : e.kind === 'network_error' ? 'network_failed'
+      const outcome = e.kind === 'no_api_key' ? 'no_key' : e.kind === 'provider_not_configured' ? 'cloud_not_configured' : e.kind === 'network_error' ? 'network_failed'
         : e.status === 401 || e.status === 403 ? 'auth_failed' : 'server_failed';
       return fail('internal', e.message, { outcome, status: e.status });
     }

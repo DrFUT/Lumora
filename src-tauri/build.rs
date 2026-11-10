@@ -1,4 +1,13 @@
 fn main() {
+  // Embed only the public verification key in BOTH application and independent
+  // launcher. TAURI_CONFIG is the CLI's merged overlay (including test configs).
+  let mut config: serde_json::Value = serde_json::from_slice(&std::fs::read("tauri.conf.json").expect("Tauri config")).expect("Tauri JSON");
+  if let Ok(overlay) = std::env::var("TAURI_CONFIG") {
+    let overlay: serde_json::Value = serde_json::from_str(&overlay).expect("TAURI_CONFIG JSON");
+    if let Some(key) = overlay.pointer("/plugins/updater/pubkey") { config["plugins"]["updater"]["pubkey"] = key.clone(); }
+  }
+  println!("cargo:rerun-if-env-changed=TAURI_CONFIG");
+  println!("cargo:rustc-env=LUMORA_UPDATER_PUBLIC_KEY={}", config.pointer("/plugins/updater/pubkey").and_then(|v|v.as_str()).expect("Updater public key"));
   // ★ P10 · T2.1 / T2.2 / T2.3 / T2.5：`AppManifest::commands()` 会为每条命令**自动生成**
   //   `allow-<命令名>` 权限（命令名 snake_case → slug 化，如 `channel_list` →
   //   `allow-channel-list`、`collection_items` → `allow-collection-items`）。
@@ -22,7 +31,7 @@ fn main() {
         "personal_library",
         "collection_items",
         // ★ T3.3 播放一期（§2.3 ADD-2 / ADD-3）—— 同步生成 allow-* 权限
-        "play_launch",
+        "play_launch", "playback_status", "playback_control", "cinema_overlay", "cinema_window", "cinema_media", "p1_fullscreen", "p1_close",
         "player_config_get",
         "player_config_set",
         // ★ T3.3 播放一期 · 阶段 3 —— §4.2 唯一接线的一条写命令 → 生成 allow-playback-update
@@ -51,8 +60,10 @@ fn main() {
         "work_metadata_queue", "work_metadata_batch", "tmdb_config_get", "tmdb_config_set", "tmdb_config_test",
         "work_metadata_search", "work_metadata_apply", "work_presentation_refresh", "catalog_browse",
         "window_minimize", "window_toggle_maximize", "window_close", "window_start_dragging",
+        "updater_check", "updater_install", "updater_progress", "updater_version", "updater_health_ready",
       ]),
     ),
   )
   .expect("failed to run tauri-build");
 }
+
