@@ -50,6 +50,21 @@ export function personalLibrary(db: Db, raw: unknown) {
   try {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return invalid('请求无效');
     const r = raw as Record<string,unknown>;
+    if (r.action === 'search') {
+      if (typeof r.query !== 'string' || r.query.length > 200) return invalid('搜索词需为 0–200 个字符');
+      const normalize = (value: unknown) => String(value ?? '').normalize('NFKC').trim().toLocaleLowerCase('zh-CN');
+      const q = normalize(r.query), offset = r.offset ?? 0;
+      if (!Number.isSafeInteger(offset) || Number(offset) < 0) return invalid('分页参数无效');
+      db.function('lumora_search_text', { deterministic: true }, normalize);
+      const rows = db.prepare(`SELECT id,kind FROM work WHERE deleted_at IS NULL AND
+        (instr(lumora_search_text(title),@q)>0 OR instr(lumora_search_text(original_title),@q)>0
+          OR instr(lumora_search_text(overview),@q)>0 OR @q='')
+        ORDER BY CASE WHEN lumora_search_text(title)=@q THEN 0
+          WHEN instr(lumora_search_text(title),@q)=1 THEN 1
+          WHEN instr(lumora_search_text(title),@q)>0 THEN 2 ELSE 3 END, title,id
+        LIMIT 61 OFFSET @offset`).all({q,offset:Number(offset)}) as {id:number;kind:string}[];
+      return {ok:true as const,data:{works:A.getWorks(db,rows.slice(0,60).map(w=>`${w.kind}:${w.id}`)),hasMore:rows.length>60}};
+    }
     if (r.action==='candidates') {
       const q=typeof r.query==='string'?r.query.trim().slice(0,100):'', offset=r.offset??0;
       if(!Number.isSafeInteger(offset)||Number(offset)<0) return invalid('分页参数无效');

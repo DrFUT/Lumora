@@ -40,6 +40,7 @@ import {
   listSources,
   updateLibrary,
   updateSource,
+  setSourceStatus,
   type LibraryInput,
   type SourceInput,
 } from '../repository/library.ts';
@@ -525,6 +526,13 @@ export function updateSourceUi(
 
   const row = getSource(db, id);
   if (!row) return { ok: false, code: 'not_found', message: `source_update: 写入后回读失败（id=${id}）` };
+  // Connection state describes the last verified configuration. Never carry a
+  // previous success across an address or credential edit.
+  if (before.kind === 'webdav' &&
+      (before.config !== row.config || ('credentials' in patch) || before.secret_ref !== row.secret_ref)) {
+    setSourceStatus(db, id, false, null);
+    return { ok: true, value: toUiSource(getSource(db, id)!) };
+  }
   return { ok: true, value: toUiSource(row) };
 }
 

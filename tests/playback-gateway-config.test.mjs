@@ -3,8 +3,46 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { createHash } from 'node:crypto';
 import { openDb } from '../repository/db.ts';
 import { resolveForPlayback } from '../service/ipc_host.ts';
+
+for (const state of ['missing', 'corrupt-DPAPI']) test(`playback rejects ${state} saved credentials before producing an anonymous WebDAV URL`, async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'lumora-playback-unreadable-'));
+  const previousStore = process.env.LUMORA_SECRET_STORE_DIR;
+  process.env.LUMORA_SECRET_STORE_DIR = dir;
+  const ref = 'fixture:unreadable-playback-credential';
+  if (state === 'corrupt-DPAPI') writeFileSync(join(dir, createHash('sha256').update(ref).digest('hex') + '.json'),
+    JSON.stringify({ username: 'fixture-user', encrypted: 'not-a-valid-DPAPI-envelope' }));
+  try {
+  const db = openDb();
+  const now = Math.floor(Date.now() / 1000);
+  const sourceId = Number(db.prepare(
+    'INSERT INTO source(kind,name,config,secret_ref,created_at,updated_at) VALUES(?,?,?,?,?,?)',
+  ).run('webdav', 'unreadable-credential', JSON.stringify({ baseUrl: 'http://127.0.0.1:5244/dav' }),
+    ref, now, now).lastInsertRowid);
+  const libraryId = Number(db.prepare(
+    'INSERT INTO library(source_id,name,root_path,created_at,updated_at) VALUES(?,?,?,?,?)',
+  ).run(sourceId, 'remote', '/', now, now).lastInsertRowid);
+  const workId = Number(db.prepare(
+    'INSERT INTO work(kind,title,created_at,updated_at) VALUES(?,?,?,?)',
+  ).run('movie', 'Remote Movie', now, now).lastInsertRowid);
+  db.prepare(
+    'INSERT INTO media_file(source_id,library_id,rel_path,file_name,work_id,is_primary,added_at,updated_at) VALUES(?,?,?,?,?,?,?,?)',
+  ).run(sourceId, libraryId, '中文/Movie.mkv', 'Movie.mkv', workId, 1, now, now);
+
+  const result = await resolveForPlayback({ cmd: 'play_resolve', args: { workId: `movie:${workId}` } }, { db });
+  assert.equal(result.ok, false);
+  assert.equal(result.error.code, 'source_unreachable');
+  assert.match(result.error.message, /无法读取.*凭据.*重新保存/);
+  assert.equal(result.data, undefined, 'Rust must not receive a URL or launch a gateway/player');
+  assert.equal(JSON.stringify(result).includes(ref), false);
+  } finally {
+    if (previousStore === undefined) delete process.env.LUMORA_SECRET_STORE_DIR;
+    else process.env.LUMORA_SECRET_STORE_DIR = previousStore;
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 test('internal play_resolve hands WebDAV credentials to Rust separately from its URL', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'lumora-playback-gateway-'));

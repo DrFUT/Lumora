@@ -1,0 +1,182 @@
+[
+  {
+    "file": "controlled-runtime-manifest.json",
+    "bytes": 15573,
+    "sha256": "4cd7ebcbae8d5a11ab03adce2cd1042e8a5b8a66c0200b4be8a8f1ee09f6d671"
+  },
+  {
+    "file": "ffmpeg\\COPYING.LGPLv2.1",
+    "bytes": 26517,
+    "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+  },
+  {
+    "file": "ffmpeg\\LICENSE.md",
+    "bytes": 4352,
+    "sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8"
+  },
+  {
+    "file": "freetype\\docs\\FTL.TXT",
+    "bytes": 6743,
+    "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1"
+  },
+  {
+    "file": "freetype\\LICENSE.TXT",
+    "bytes": 2074,
+    "sha256": "2e3bbb7d7c5c396368dd0853a790ec29ce5b8647163dde42a0493fb0d6556b2b"
+  },
+  {
+    "file": "freetype\\src\\autofit\\ft-hb.c",
+    "bytes": 3310,
+    "sha256": "65c23597427a2954bed2145191d2f129fe26b6f290d371b900628ac0c6b5af37"
+  },
+  {
+    "file": "freetype\\src\\autofit\\ft-hb.h",
+    "bytes": 1463,
+    "sha256": "6f21bd19ea7d53accc407a3dbd18648de36940cfabf235e4970f009f7a4def04"
+  },
+  {
+    "file": "freetype\\src\\bdf\\README",
+    "bytes": 5972,
+    "sha256": "7984455e7e5a9faba3797c8bf095fbe10cc846316b7320aff8c58402e22b82fe"
+  },
+  {
+    "file": "freetype\\src\\gzip\\zlib.h",
+    "bytes": 97448,
+    "sha256": "611f309346ae31781d4cf8f795f8c79092eee6c8a0c273c8ba81c6beeb0ecf92"
+  },
+  {
+    "file": "freetype\\src\\pcf\\README",
+    "bytes": 3311,
+    "sha256": "18d9782898d9eac04476e2f744678137b2a889689ed3e923e052fc396a86f86b"
+  },
+  {
+    "file": "fribidi\\COPYING",
+    "bytes": 26440,
+    "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b"
+  },
+  {
+    "file": "glslang\\LICENSE.txt",
+    "bytes": 54705,
+    "sha256": "adb783e734e906d1f46db5df29991dbde84bdb0ceab502ac2febb44fe3c2b5f4"
+  },
+  {
+    "file": "harfbuzz\\COPYING",
+    "bytes": 1971,
+    "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+  },
+  {
+    "file": "harfbuzz\\src\\ms-use\\COPYING",
+    "bytes": 1141,
+    "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+  },
+  {
+    "file": "libass\\COPYING",
+    "bytes": 755,
+    "sha256": "f7e30699d02798351e7f839e3d3bfeb29ce65e44efa7735c225464c4fd7dfe9c"
+  },
+  {
+    "file": "libplacebo\\LICENSE",
+    "bytes": 24478,
+    "sha256": "b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d"
+  },
+  {
+    "file": "llvm-project-runtime\\libcxx\\LICENSE.TXT",
+    "bytes": 16703,
+    "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+  },
+  {
+    "file": "llvm-project-runtime\\libcxxabi\\LICENSE.TXT",
+    "bytes": 16706,
+    "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+  },
+  {
+    "file": "llvm-project-runtime\\libunwind\\LICENSE.TXT",
+    "bytes": 16706,
+    "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d"
+  },
+  {
+    "file": "llvm-project-runtime\\LICENSE.TXT",
+    "bytes": 15141,
+    "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+  },
+  {
+    "file": "mingw-w64\\COPYING",
+    "bytes": 2326,
+    "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+  },
+  {
+    "file": "mingw-w64\\COPYING.MinGW-w64\\COPYING.MinGW-w64.txt",
+    "bytes": 5905,
+    "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+  },
+  {
+    "file": "mingw-w64\\COPYING.MinGW-w64-runtime\\COPYING.MinGW-w64-runtime.txt",
+    "bytes": 12155,
+    "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+  },
+  {
+    "file": "mpv\\Copyright",
+    "bytes": 4096,
+    "sha256": "bfe9ee4cceabcb8ecbfadf208d04156f73d801e6a57369a5606bb8341e204a23"
+  },
+  {
+    "file": "mpv\\LICENSE.LGPL",
+    "bytes": 26410,
+    "sha256": "72b672113d642cbb8ef5dcc76938db801983c56e50b1400ab930f1a64d6dc8d9"
+  },
+  {
+    "file": "NOTICE.txt",
+    "bytes": 2117,
+    "sha256": "8f4e6cbfab59be81bd617da48707866bca4fde4635ce0011c471207eeb47d541"
+  },
+  {
+    "file": "runtime-source-map.json",
+    "bytes": 12209,
+    "sha256": "d7cba51406c7f50ba9c795d32f91dd994b197d064249a272798db7e076752a7f"
+  },
+  {
+    "file": "shaderc\\LICENSE",
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "file": "shaderc\\third_party\\LICENSE.glslang",
+    "bytes": 8280,
+    "sha256": "b5a00e94f058edc87e05978329b55730d8689abe61205d9018443d03de4f07da"
+  },
+  {
+    "file": "shaderc\\third_party\\LICENSE.spirv-tools",
+    "bytes": 11650,
+    "sha256": "47e20ce182bc68fab1a0cfb129b03c326aaf4f2b6b7905aa9d376d31018bd29f"
+  },
+  {
+    "file": "source-lock.json",
+    "bytes": 23017,
+    "sha256": "45f11ca2b8fcdb23f60088ffabc0595a2829606df97899b785a9b5b0d6a49820"
+  },
+  {
+    "file": "spirv-cross\\LICENSE",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "file": "spirv-cross\\LICENSES\\LicenseRef-KhronosFreeUse.txt",
+    "bytes": 1305,
+    "sha256": "fbeaca472f4f70e276dd1106ca5097435967a22ad6c1d8200aef7ad9f70aaf3f"
+  },
+  {
+    "file": "spirv-headers\\LICENSE",
+    "bytes": 4812,
+    "sha256": "ff04ae7e6a468587fe59434fee2e67c0e2a749b592c794b764ff80f30b94a084"
+  },
+  {
+    "file": "spirv-tools\\LICENSE",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "file": "vulkan-headers\\LICENSE.md",
+    "bytes": 458,
+    "sha256": "ac24e5ea920e4318e4d02c4086ae51f53cfb03feed06c18df1019e7ada1ec7bc"
+  }
+]

@@ -52,6 +52,8 @@
       "../scanner": "scanner",
       "../scanner/package.json": "scanner/package.json",
       "../runtime": "runtime",
+      "../release-resources/licenses": "licenses",
+      "../release-resources/THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
       "../staging/player-runtime/player-p0/deps/mpv-dev": "player-p0/deps/mpv-dev",
       "migrations": "migrations"
     },

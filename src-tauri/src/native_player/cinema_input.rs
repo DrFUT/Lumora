@@ -115,6 +115,17 @@ fn own(c: &Context, h: isize) -> bool {
     root != 0
         && (root == c.host.load(Ordering::Relaxed) || root == c.overlay.load(Ordering::Relaxed))
 }
+fn needs_native_keys(visible: bool, foreground: isize, host: isize, overlay: isize) -> bool {
+    // A visible overlay may not own keyboard focus after restoring the native
+    // host. Only the focused WebView can receive DOM keys; keep host shortcuts
+    // on the native route without capturing visible WebView input twice.
+    foreground != 0 && (foreground == host || (!visible && foreground == overlay))
+}
+fn native_key_route(c: &Context) -> bool {
+    let root = unsafe { GetAncestor(GetForegroundWindow(), 2) };
+    needs_native_keys(c.visible.load(Ordering::Relaxed), root,
+        c.host.load(Ordering::Relaxed), c.overlay.load(Ordering::Relaxed))
+}
 fn emit(c: &Context, value: serde_json::Value) {
     EMITS.fetch_add(1, Ordering::Relaxed);
     let began = std::time::Instant::now();
@@ -186,7 +197,7 @@ fn dispatch_key(c: &Context, vk: u32, down: bool, repeat: bool) {
     let owned = own(c, unsafe { GetForegroundWindow() });
     let modified = unsafe { GetAsyncKeyState(0x11) < 0 || GetAsyncKeyState(0x12) < 0 || GetAsyncKeyState(0x5b) < 0 || GetAsyncKeyState(0x5c) < 0 };
     let captured = c.captured.load(Ordering::Relaxed) & bit != 0;
-    if !(captured || (owned && !c.visible.load(Ordering::Relaxed) && !modified)) { return; }
+    if !(captured || (owned && native_key_route(c) && !modified)) { return; }
     if down {
         let already = c.captured.fetch_or(bit, Ordering::SeqCst) & bit != 0;
         if !already || repeat { emit(c, json!({"kind":"key","key":name,"down":true,"repeat":repeat || already})); }
@@ -233,7 +244,7 @@ unsafe extern "system" fn keyboard(code: i32, w: usize, l: isize) -> isize {
                         || GetAsyncKeyState(0x5b) < 0
                         || GetAsyncKeyState(0x5c) < 0
                 };
-                if captured || owned && !c.visible.load(Ordering::Relaxed) && !modified {
+                if captured || owned && native_key_route(c) && !modified {
                     if down {
                         let repeat = c.captured.fetch_or(bit, Ordering::SeqCst) & bit != 0;
                         emit(
@@ -400,7 +411,17 @@ pub fn stop() {
 
 #[cfg(test)]
 mod tests {
-    use super::key_edges;
+    use super::{key_edges, needs_native_keys};
+
+    #[test]
+    fn visible_controls_with_native_host_focus_still_route_shortcuts() {
+        assert!(needs_native_keys(true, 11, 11, 12));
+        assert!(!needs_native_keys(true, 12, 11, 12));
+        assert!(needs_native_keys(false, 11, 11, 12));
+        assert!(needs_native_keys(false, 12, 11, 12));
+        assert!(!needs_native_keys(false, 99, 11, 12));
+        assert!(!needs_native_keys(true, 0, 11, 12));
+    }
 
     #[test]
     fn polling_emits_only_keyboard_edges() {

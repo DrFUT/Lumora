@@ -446,6 +446,23 @@ export class WebDavProvider implements StorageProvider {
     };
   }
 
+  /** Verify that the configured WebDAV base URL is an authenticated readable collection. */
+  async verifyConnection(): Promise<void> {
+    const resources = await propfind(this.cfg, this.cfg.baseUrl, 0);
+    const requested = new URL(this.cfg.baseUrl);
+    const sameCollection = (href: string): boolean => {
+      try {
+        const returned = new URL(href);
+        const path = (value: URL) => decodeURIComponent(value.pathname).replace(/\/+$/, '') || '/';
+        return returned.origin === requested.origin && !returned.username && !returned.password &&
+          !returned.search && !returned.hash && path(returned) === path(requested);
+      } catch { return false; }
+    };
+    if (!resources.some((resource) => resource.isDirectory && sameCollection(resource.href))) {
+      throw new DavError('notfound', 'WebDAV 地址未指向可读取的目录', 404);
+    }
+  }
+
   probeMode(): ProbeMode {
     // ★ 永远不允许 full：读文件走网络
     return 'header_only';

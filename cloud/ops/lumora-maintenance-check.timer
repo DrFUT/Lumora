@@ -1,0 +1,10 @@
+[Unit]
+Description=Hourly Lumora Cloud backup freshness check (alerts when the last good backup is older than 26h)
+
+[Timer]
+OnCalendar=*-*-* *:07:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

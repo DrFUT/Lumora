@@ -78,7 +78,9 @@ export type ResolveFailure =
   /** `library` 没挂 `source` / `source` 查无 ⇒ 无法构造 Provider */
   | { reason: 'no_source' }
   /** 本地媒体记录存在，但磁盘目标不存在或不是普通文件 */
-  | { reason: 'media_unavailable' };
+  | { reason: 'media_unavailable' }
+  /** Saved credentials could not be read; do not silently attempt anonymous playback. */
+  | { reason: 'credentials_unavailable' };
 
 export type ResolveResult =
   | {
@@ -216,6 +218,9 @@ export async function resolvePlayableLocationAsync(db: Db, workId: string, episo
 
   /* ★ 与扫描链路**同参**：第 4 参接 `config` + `secret_ref` —— 这是 G-B-P2 的核心接线点 */
   const providerConfig = buildProviderSourceConfig(source);
+  if (source.kind === 'webdav' && source.secret_ref && !providerConfig?.auth) {
+    return { ok: false, failure: { reason: 'credentials_unavailable' } };
+  }
   const provider = providerFor(source.kind, source.id, library.id, providerConfig);
   if (!provider) {
     /* 未支持的来源（含「webdav 但缺 baseUrl」）⇒ 不阻塞、不崩溃（`IPC-6`）。
@@ -295,7 +300,8 @@ function safeLocalUri(rootPath: string, relPath: string): string {
  *   ⛔ 不新增第三个播放码（`E-1`）。
  *   `bad_work_id` 是**入参形态**问题 ⇒ `validation_failed`（既有码）。
  */
-export function failureCode(f: ResolveFailure): 'not_found' | 'validation_failed' {
+export function failureCode(f: ResolveFailure): 'not_found' | 'validation_failed' | 'source_unreachable' {
   if (f.reason === 'bad_work_id') return 'validation_failed';
+  if (f.reason === 'credentials_unavailable') return 'source_unreachable';
   return 'not_found';
 }

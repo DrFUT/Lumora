@@ -33,6 +33,7 @@
     "allow-source-list",
     "allow-source-create",
     "allow-source-update",
+    "allow-source-verify",
     "allow-library-list",
     "allow-library-create",
     "allow-library-update",

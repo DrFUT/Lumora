@@ -80,6 +80,36 @@ mod acceptance_play;
 mod playback_history;
 mod lumora_player;
 mod native_player;
+// An explicit data root also isolates acceptance of the exact release binary.
+// With no override, retain Tauri's normal per-user application directory.
+fn app_data_override(value: Option<std::ffi::OsString>) -> Result<Option<std::path::PathBuf>, &'static str> {
+    match value {
+        None => Ok(None),
+        Some(value) => {
+            let path = std::path::PathBuf::from(value);
+            if !path.is_absolute() { return Err("LUMORA_APP_DATA_DIR must be an absolute path"); }
+            Ok(Some(path))
+        }
+    }
+}
+
+#[cfg(test)]
+mod data_root_tests {
+    use super::app_data_override;
+    #[test]
+    fn default_keeps_normal_user_directory() { assert_eq!(app_data_override(None), Ok(None)); }
+    #[test]
+    fn rejects_relative_and_empty_overrides() {
+        assert!(app_data_override(Some("relative".into())).is_err());
+        assert!(app_data_override(Some("".into())).is_err());
+    }
+    #[test]
+    fn accepts_explicit_absolute_directory() {
+        let path = std::env::temp_dir().join("lumora-isolated-data");
+        assert_eq!(app_data_override(Some(path.clone().into_os_string())), Ok(Some(path)));
+    }
+}
+
 /// ★ T3.3 播放一期：播放器发现 / 启动 / 配置（Rust 侧）。
 mod player;
 mod player_adapter;
@@ -1348,6 +1378,19 @@ async fn source_update(
     dispatch(owned_paths(&paths), request).await
 }
 
+/// Verify a saved WebDAV source by performing an authenticated PROPFIND.
+#[tauri::command]
+async fn source_verify(
+    paths: tauri::State<'_, BridgePaths>,
+    source_id: Option<serde_json::Value>,
+) -> Result<serde_json::Value, AppErrorPayload> {
+    let request = serde_json::json!({
+        "cmd": "source_verify",
+        "args": { "sourceId": source_id },
+    }).to_string();
+    dispatch(owned_paths(&paths), request).await
+}
+
 /// 契约 §4.2：`library_list` —— Request `{sourceId?, enabledOnly?}` / Response `{libraries:UiLibrary[]}`
 #[tauri::command]
 async fn library_list(
@@ -1679,6 +1722,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             source_list,
             source_create,
             source_update,
+            source_verify,
             library_list,
             library_create,
             library_update,
@@ -1717,12 +1761,9 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             }
 
             // ADR-0024 §3：数据目录 = app_data_dir()/Lumora/** —— 禁止硬编码路径
-            let base = if cfg!(debug_assertions) {
-                std::env::var_os("LUMORA_APP_DATA_DIR")
-                    .map(std::path::PathBuf::from)
-                    .unwrap_or(app.path().app_data_dir()?)
-            } else {
-                app.path().app_data_dir()?
+            let base = match app_data_override(std::env::var_os("LUMORA_APP_DATA_DIR"))? {
+                Some(directory) => directory,
+                None => app.path().app_data_dir()?,
             };
             let lumora = base.join("Lumora");
             for sub in ["database", "logs", "cache", "config"] {

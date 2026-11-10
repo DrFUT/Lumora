@@ -1,0 +1,13 @@
+Lumora controlled shared engine notices
+
+This package uses mpv built with -Dgpl=false, shared libmpv and LGPL2.1+ source selection. Upstream mpv source revision: e471496c56f0f49c133bd88b50aed62b845f1909 (v0.41.0 source, upstream archive version string v0.41.0-UNKNOWN). Read mpv/Copyright and mpv/LICENSE.LGPL for file-level terms and conditions.
+
+FFmpeg source revision: 9a861e9687d30e657d59521817cad18405995983. The actual runtime reports LGPL version 2.1 or later; configured --disable-gpl --disable-version3 --disable-nonfree --disable-autodetect --enable-shared. Version: git-9a861e9687d30e657d59521817cad18405995983-controlled-lgpl. Required source/configuration is in the separately supplied controlled engine source materials.
+
+libplacebo7.360.1 and FriBidi1.0.16: LGPL2.1+; libass0.17.4: ISC; HarfBuzz10.4.0: permissive MIT-style terms; FreeType2.13.3: FreeType License selected. Portions of this software are copyright © 2024 The FreeType Project (www.freetype.org). All rights reserved. Preserve all original source notices, including the source header Copyright(C)1996-2024. See FreeType LICENSE.TXT and docs/FTL.TXT.
+
+shaderc v2025.1 is Apache2.0 and incorporates exact glslang/SPIRV-Tools/SPIRV-Headers sources and notices; its upstream pkg-config version reports2023.8.1. SPIRV-Cross SDK1.4.309.0 is Apache2.0/MIT with Khronos Free Use notices. Preserve each component's original license files. Vulkan-Headers SDK1.4.309.0 is a build/header dependency; this engine has no Vulkan Loader import.
+
+libc++/libunwind23.1.4 are from the official LLVM-MinGW20261020 UCRT x86_64 toolchain: Apache2.0 with LLVM exceptions and incorporated legacy notices. MinGW-w64 source0d6dfbc348dfad714761c0a7151615767f96bcb5 provides runtime/header components under its file-level notices. Windows system API and UCRT DLLs are operating-system components.
+
+These notices do not alter the proprietary application's license or resolve the rights-owner decision required for LGPL2.1 section6 terms. Source/build material lock, exact runtime hashes and dependency/source mappings accompany this controlled engine.

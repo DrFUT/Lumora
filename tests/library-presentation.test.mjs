@@ -9,9 +9,11 @@ import { insertSource, insertLibrary } from '../repository/library.ts';
 import { insertMediaFile } from '../repository/media_file.ts';
 import { insertSection } from '../repository/section.ts';
 import { insertCollection } from '../repository/collection.ts';
-import { channelData } from '../service/adapter.ts';
+import { channelData, continueWorks } from '../service/adapter.ts';
 import { ScanJobStore, startMetadataBatch, metadataBatchStatus, pauseMetadataBatch, runMetadataBatch } from '../service/scan_jobs.ts';
 import { scanControlHost } from '../service/ipc_host.ts';
+import { upsertState } from '../repository/playback.ts';
+import { savePresentation } from '../repository/presentation.ts';
 
 function fixture() {
   const folder = mkdtempSync(resolve('.rc-runtime/presentation-'));
@@ -49,6 +51,23 @@ test('unconfigured movie channel displays actual scoped works, newest first, and
     assert.equal(result.moreLabel,'查看全部电影');
     assert.equal(f.db.prepare('SELECT count(*) n FROM collection').get().n,before);
     assert.equal(channelData(f.db,'anime').heroItems.length,0);
+  } finally {f.db.close();}
+});
+
+test('continue watching exposes the first cached 16:9 still as artwork', () => {
+  const f=fixture();
+  try {
+    const id=f.add('剧照测试片',{tmdb_id:321});
+    const media=f.db.prepare('SELECT id FROM media_file WHERE work_id=?').get(id).id;
+    upsertState(f.db,{media_file_id:media,work_id:id,position_sec:120,duration_sec:600});
+    savePresentation(f.db,id,321,{logo:null,cast:[],stills:['https://image.tmdb.org/t/p/original/still-one.jpg'],related:[],seasons:[],episodes:[]});
+    const work=continueWorks(f.db)[0];
+    assert.equal(work.artwork.still,'https://image.tmdb.org/t/p/original/still-one.jpg');
+    assert.equal(work.artwork.poster,null);
+    updateWork(f.db,id,{tmdb_id:322});
+    assert.equal(continueWorks(f.db)[0].artwork.still,null,'old TMDB identity must not supply artwork');
+    f.db.prepare('UPDATE work_presentation SET tmdb_id=?,payload=? WHERE work_id=?').run(322,'null',id);
+    assert.equal(continueWorks(f.db)[0].artwork.still,null,'malformed cache must remain harmless');
   } finally {f.db.close();}
 });
 test('hidden or custom organization is preserved rather than replaced by automatic rails', () => {

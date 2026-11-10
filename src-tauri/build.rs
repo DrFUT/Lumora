@@ -43,6 +43,7 @@ fn main() {
         "source_list",
         "source_create",
         "source_update",
+        "source_verify",
         "library_list",
         "library_create",
         "library_update",

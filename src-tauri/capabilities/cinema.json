@@ -1,0 +1,1 @@
+{"identifier":"cinema","description":"In-process Cinema controls only","windows":["controls"],"permissions":["core:event:default","allow-play-launch","allow-playback-status","allow-playback-control","allow-cinema-overlay","allow-cinema-window","allow-cinema-media","allow-p1-fullscreen","allow-p1-close"]}

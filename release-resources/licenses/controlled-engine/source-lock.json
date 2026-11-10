@@ -1,0 +1,481 @@
+[
+  {
+    "name": "mpv",
+    "version": "v0.41.0 source e471496c; archive MPV_VERSION is 0.41.0-UNKNOWN",
+    "revision": "e471496c56f0f49c133bd88b50aed62b845f1909",
+    "sourceUrl": "https://codeload.github.com/mpv-player/mpv/tar.gz/e471496c56f0f49c133bd88b50aed62b845f1909",
+    "archive": "lgpl-build-inputs\\mpv-e471496c56f0f49c133bd88b50aed62b845f1909.tar.gz",
+    "bytes": 7494230,
+    "sha256": "562674ce7a0f6ac0681291037abc4c8595e0d1202d86d27eb341113eb7d984ba",
+    "sourceRoot": "lgpl-build\\mpv-source\\mpv-e471496c56f0f49c133bd88b50aed62b845f1909",
+    "licenseSummary": "LGPL-2.1-or-later build; see upstream Copyright file-level exceptions",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "Copyright",
+        "bundledPath": "licenses\\mpv\\Copyright",
+        "sha256": "bfe9ee4cceabcb8ecbfadf208d04156f73d801e6a57369a5606bb8341e204a23"
+      },
+      {
+        "sourcePath": "LICENSE.GPL",
+        "bundledPath": "licenses\\mpv\\LICENSE.GPL",
+        "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+      },
+      {
+        "sourcePath": "LICENSE.LGPL",
+        "bundledPath": "licenses\\mpv\\LICENSE.LGPL",
+        "sha256": "72b672113d642cbb8ef5dcc76938db801983c56e50b1400ab930f1a64d6dc8d9"
+      }
+    ]
+  },
+  {
+    "name": "ffmpeg",
+    "version": "8.0.git development source 9a861e9687d30e657d59521817cad18405995983",
+    "revision": "9a861e9687d30e657d59521817cad18405995983",
+    "sourceUrl": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/9a861e9687d30e657d59521817cad18405995983",
+    "archive": "lgpl-build-inputs\\ffmpeg-9a861e9687d30e657d59521817cad18405995983.tar.gz",
+    "bytes": 17963570,
+    "sha256": "c1b0fd16eae5b06838e456ab58924553a94aba087e3ad2e7d983c288003d6f6a",
+    "sourceRoot": "lgpl-build\\ffmpeg-source\\FFmpeg-9a861e9687d30e657d59521817cad18405995983",
+    "licenseSummary": "LGPL-2.1-or-later configured; GPL/version3/nonfree disabled",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "COPYING.GPLv2",
+        "bundledPath": "licenses\\ffmpeg\\COPYING.GPLv2",
+        "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+      },
+      {
+        "sourcePath": "COPYING.GPLv3",
+        "bundledPath": "licenses\\ffmpeg\\COPYING.GPLv3",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+        "sourcePath": "COPYING.LGPLv2.1",
+        "bundledPath": "licenses\\ffmpeg\\COPYING.LGPLv2.1",
+        "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+      },
+      {
+        "sourcePath": "COPYING.LGPLv3",
+        "bundledPath": "licenses\\ffmpeg\\COPYING.LGPLv3",
+        "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768"
+      },
+      {
+        "sourcePath": "LICENSE.md",
+        "bundledPath": "licenses\\ffmpeg\\LICENSE.md",
+        "sha256": "e6dc72d5665a1ebd6dcc841de59278dad4ca77ecc47b03f1064a55c3e9ea8bb8"
+      },
+      {
+        "sourcePath": "tests\\checkasm\\ext\\LICENSE",
+        "bundledPath": "licenses\\ffmpeg\\tests\\checkasm\\ext\\LICENSE",
+        "sha256": "a2dc8194271e5989c0622531c645a7b41af5da92eeb2531e4f2a3ec31023bc52"
+      },
+      {
+        "sourcePath": "tests\\checkasm\\ext\\src\\html_data\\LICENSE",
+        "bundledPath": "licenses\\ffmpeg\\tests\\checkasm\\ext\\src\\html_data\\LICENSE",
+        "sha256": "0fd2c601fb2ead2add56807b7e32664da8d973b9835a422464f210bfea997a52"
+      }
+    ]
+  },
+  {
+    "name": "freetype",
+    "version": "2.13.3",
+    "revision": "42608f77f20749dd6ddc9e0536788eaad70ea4b5",
+    "sourceUrl": "https://codeload.github.com/freetype/freetype/tar.gz/42608f77f20749dd6ddc9e0536788eaad70ea4b5",
+    "archive": "lgpl-build-inputs\\freetype-42608f77f20749dd6ddc9e0536788eaad70ea4b5.tar.gz",
+    "bytes": 2483768,
+    "sha256": "68ce87bb59ea209eb7350f41a94a27519ce16b37011b475a1e62d4abee154b66",
+    "sourceRoot": "lgpl-build-inputs\\sources\\freetype\\freetype-42608f77f20749dd6ddc9e0536788eaad70ea4b5",
+    "licenseSummary": "FreeType License selected, with required acknowledgement; GPL alternative not selected",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "LICENSE.TXT",
+        "bundledPath": "licenses\\freetype\\LICENSE.TXT",
+        "sha256": "2e3bbb7d7c5c396368dd0853a790ec29ce5b8647163dde42a0493fb0d6556b2b"
+      },
+      {
+        "sourcePath": "docs\\FTL.TXT",
+        "bundledPath": "licenses\\freetype\\docs\\FTL.TXT",
+        "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1"
+      }
+    ]
+  },
+  {
+    "name": "fribidi",
+    "version": "1.0.16",
+    "revision": "68162babff4f39c4e2dc164a5e825af93bda9983",
+    "sourceUrl": "https://codeload.github.com/fribidi/fribidi/tar.gz/68162babff4f39c4e2dc164a5e825af93bda9983",
+    "archive": "lgpl-build-inputs\\fribidi-68162babff4f39c4e2dc164a5e825af93bda9983.tar.gz",
+    "bytes": 2144204,
+    "sha256": "fa34a057a414c85f7e1f3c0fd717bc93d74d370ed474ef2feca90868b4938f72",
+    "sourceRoot": "lgpl-build-inputs\\sources\\fribidi\\fribidi-68162babff4f39c4e2dc164a5e825af93bda9983",
+    "licenseSummary": "LGPL-2.1-or-later",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "COPYING",
+        "bundledPath": "licenses\\fribidi\\COPYING",
+        "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b"
+      }
+    ]
+  },
+  {
+    "name": "glslang",
+    "version": "exact commit in revision",
+    "revision": "8b822ee8ac2c3e52926820f46ad858532a895951",
+    "sourceUrl": "https://codeload.github.com/KhronosGroup/glslang/tar.gz/8b822ee8ac2c3e52926820f46ad858532a895951",
+    "archive": "lgpl-build-inputs\\glslang-8b822ee8ac2c3e52926820f46ad858532a895951.tar.gz",
+    "bytes": 3960366,
+    "sha256": "a4fd5ac26c85872db3aa0ab498620daf91d71fc9a4eb10a7bcd2d76de5e89309",
+    "sourceRoot": "lgpl-build-inputs\\sources\\glslang\\glslang-8b822ee8ac2c3e52926820f46ad858532a895951",
+    "licenseSummary": "BSD/MIT/Apache mixed upstream LICENSE.txt",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "LICENSE.txt",
+        "bundledPath": "licenses\\glslang\\LICENSE.txt",
+        "sha256": "adb783e734e906d1f46db5df29991dbde84bdb0ceab502ac2febb44fe3c2b5f4"
+      }
+    ]
+  },
+  {
+    "name": "harfbuzz",
+    "version": "10.4.0",
+    "revision": "3ef8709829a5884517ad91a97b32b9435b2f20d1",
+    "sourceUrl": "https://codeload.github.com/harfbuzz/harfbuzz/tar.gz/3ef8709829a5884517ad91a97b32b9435b2f20d1",
+    "archive": "lgpl-build-inputs\\harfbuzz-3ef8709829a5884517ad91a97b32b9435b2f20d1.tar.gz",
+    "bytes": 36678815,
+    "sha256": "61757682efefaa93a6eab7d988d139827e8f35071327cd93e23dc7fd77e0162b",
+    "sourceRoot": "lgpl-build-inputs\\sources\\harfbuzz\\harfbuzz-3ef8709829a5884517ad91a97b32b9435b2f20d1",
+    "licenseSummary": "MIT-style permissive; preserve COPYING and src/ms-use/COPYING",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "COPYING",
+        "bundledPath": "licenses\\harfbuzz\\COPYING",
+        "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+      },
+      {
+        "sourcePath": "test\\COPYING",
+        "bundledPath": "licenses\\harfbuzz\\test\\COPYING",
+        "sha256": "9b35b8485f69cd298fccbb3c40a827dc06cf1185553bef827903497d2944a8d7"
+      },
+      {
+        "sourcePath": "test\\shape\\data\\aots\\COPYING",
+        "bundledPath": "licenses\\harfbuzz\\test\\shape\\data\\aots\\COPYING",
+        "sha256": "f55f74bf740db07bb032a90aa74af4307adea3d489c1ccba12453cf0c0a764cb"
+      },
+      {
+        "sourcePath": "test\\shape\\data\\text-rendering-tests\\COPYING",
+        "bundledPath": "licenses\\harfbuzz\\test\\shape\\data\\text-rendering-tests\\COPYING",
+        "sha256": "d24039e4d22c9bc72096f6174374539d92a3d6e1163938546ec59179fe095e6f"
+      },
+      {
+        "sourcePath": "src\\ms-use\\COPYING",
+        "bundledPath": "licenses\\harfbuzz\\src\\ms-use\\COPYING",
+        "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+      }
+    ]
+  },
+  {
+    "name": "libass",
+    "version": "0.17.4",
+    "revision": "bbb3c7f1570a4a021e52683f3fbdf74fe492ae84",
+    "sourceUrl": "https://codeload.github.com/libass/libass/tar.gz/bbb3c7f1570a4a021e52683f3fbdf74fe492ae84",
+    "archive": "lgpl-build-inputs\\libass-bbb3c7f1570a4a021e52683f3fbdf74fe492ae84.tar.gz",
+    "bytes": 341875,
+    "sha256": "93796cd47cc878220f3466352315888daba8a48d673cdd8c44350b26f516e064",
+    "sourceRoot": "lgpl-build-inputs\\sources\\libass\\libass-bbb3c7f1570a4a021e52683f3fbdf74fe492ae84",
+    "licenseSummary": "ISC",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "COPYING",
+        "bundledPath": "licenses\\libass\\COPYING",
+        "sha256": "f7e30699d02798351e7f839e3d3bfeb29ce65e44efa7735c225464c4fd7dfe9c"
+      }
+    ]
+  },
+  {
+    "name": "libplacebo",
+    "version": "7.360.1",
+    "revision": "cee9b076f2c63104ccfd497fa79c39a867293ec4",
+    "sourceUrl": "https://codeload.github.com/haasn/libplacebo/tar.gz/cee9b076f2c63104ccfd497fa79c39a867293ec4",
+    "archive": "lgpl-build-inputs\\libplacebo-cee9b076f2c63104ccfd497fa79c39a867293ec4.tar.gz",
+    "bytes": 863019,
+    "sha256": "6f8fa218cbafd8e5f50b8a82d918e1d8bbb92f9f980820bc0b34d92e9b79e484",
+    "sourceRoot": "lgpl-build-inputs\\sources\\libplacebo\\libplacebo-cee9b076f2c63104ccfd497fa79c39a867293ec4",
+    "licenseSummary": "LGPL-2.1-or-later",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "LICENSE",
+        "bundledPath": "licenses\\libplacebo\\LICENSE",
+        "sha256": "b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d"
+      },
+      {
+        "sourcePath": "demos\\LICENSE",
+        "bundledPath": "licenses\\libplacebo\\demos\\LICENSE",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      }
+    ]
+  },
+  {
+    "name": "llvm-mingw",
+    "version": "20261020; LLVM23.1.4 UCRT x86_64",
+    "revision": "3e9c461d56913bb9172701b5609db4f9a3b49f7d",
+    "sourceUrl": "https://codeload.github.com/mstorsjo/llvm-mingw/tar.gz/3e9c461d56913bb9172701b5609db4f9a3b49f7d",
+    "archive": "lgpl-build-inputs\\llvm-mingw-3e9c461d56913bb9172701b5609db4f9a3b49f7d.tar.gz",
+    "bytes": 71089,
+    "sha256": "bc38512737984fef30c4d7cbe229c09d1feadc6b3d1e86839ed3687787efba5a",
+    "sourceRoot": "lgpl-build-inputs\\sources\\llvm-mingw\\llvm-mingw-3e9c461d56913bb9172701b5609db4f9a3b49f7d",
+    "licenseSummary": "ISC build recipes; toolchain contains separately licensed runtimes",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "LICENSE.txt",
+        "bundledPath": "licenses\\llvm-mingw\\LICENSE.txt",
+        "sha256": "8e5db0129069005be2a07be3297e198888fd72fad62a13a611504660c6b7e3c7"
+      }
+    ]
+  },
+  {
+    "name": "mingw-w64",
+    "version": "0d6dfbc348dfad714761c0a7151615767f96bcb5",
+    "revision": "0d6dfbc348dfad714761c0a7151615767f96bcb5",
+    "sourceUrl": "https://codeload.github.com/mingw-w64/mingw-w64/tar.gz/0d6dfbc348dfad714761c0a7151615767f96bcb5",
+    "archive": "lgpl-build-inputs\\mingw-w64-0d6dfbc348dfad714761c0a7151615767f96bcb5.tar.gz",
+    "bytes": 15831149,
+    "sha256": "03f717ddb9005d6519e38434359af281d0819d5d468a42578e28bd0fd8e31d0c",
+    "sourceRoot": "lgpl-build-inputs\\sources\\mingw-w64\\mingw-w64-0d6dfbc348dfad714761c0a7151615767f96bcb5",
+    "licenseSummary": "Public-domain/MIT/BSD/Zope and other file-level notices; preserve complete COPYING sets",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "COPYING",
+        "bundledPath": "licenses\\mingw-w64\\COPYING",
+        "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+      },
+      {
+        "sourcePath": "COPYING.MinGW-w64\\COPYING.MinGW-w64.txt",
+        "bundledPath": "licenses\\mingw-w64\\COPYING.MinGW-w64\\COPYING.MinGW-w64.txt",
+        "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+      },
+      {
+        "sourcePath": "COPYING.MinGW-w64-runtime\\COPYING.MinGW-w64-runtime.txt",
+        "bundledPath": "licenses\\mingw-w64\\COPYING.MinGW-w64-runtime\\COPYING.MinGW-w64-runtime.txt",
+        "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+      },
+      {
+        "sourcePath": "mingw-w64-tools\\gendef\\COPYING",
+        "bundledPath": "licenses\\mingw-w64\\mingw-w64-tools\\gendef\\COPYING",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+        "sourcePath": "mingw-w64-tools\\genidl\\COPYING",
+        "bundledPath": "licenses\\mingw-w64\\mingw-w64-tools\\genidl\\COPYING",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+        "sourcePath": "mingw-w64-tools\\genpeimg\\COPYING",
+        "bundledPath": "licenses\\mingw-w64\\mingw-w64-tools\\genpeimg\\COPYING",
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      {
+        "sourcePath": "mingw-w64-libraries\\libmangle\\COPYING",
+        "bundledPath": "licenses\\mingw-w64\\mingw-w64-libraries\\libmangle\\COPYING",
+        "sha256": "ae7a4090983e6ea0780c60c454016fd5e93b414b0de26ad041608ec66fbb54bb"
+      },
+      {
+        "sourcePath": "mingw-w64-libraries\\pseh\\COPYING",
+        "bundledPath": "licenses\\mingw-w64\\mingw-w64-libraries\\pseh\\COPYING",
+        "sha256": "5ece225da0c7f0dba84dc64d773b5231075e8fee61cbeceb9f774e939918e638"
+      },
+      {
+        "sourcePath": "mingw-w64-libraries\\winpthreads\\COPYING",
+        "bundledPath": "licenses\\mingw-w64\\mingw-w64-libraries\\winpthreads\\COPYING",
+        "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+      },
+      {
+        "sourcePath": "mingw-w64-libraries\\winstorecompat\\COPYING",
+        "bundledPath": "licenses\\mingw-w64\\mingw-w64-libraries\\winstorecompat\\COPYING",
+        "sha256": "fa7368d1f93d890c173177475d8ec7aff265a7d08f1f364d66f74d138978ce36"
+      },
+      {
+        "sourcePath": "mingw-w64-crt\\profile\\COPYING",
+        "bundledPath": "licenses\\mingw-w64\\mingw-w64-crt\\profile\\COPYING",
+        "sha256": "dcc100d4161cc0b7177545ab6e47216f84857cda3843847c792a25289852dcaa"
+      }
+    ]
+  },
+  {
+    "name": "shaderc",
+    "version": "v2025.1; upstream generated pkg-config reports 2023.8.1",
+    "revision": "0968768c61d4eb7dd861114412e904bb3d59b7b6",
+    "sourceUrl": "https://codeload.github.com/google/shaderc/tar.gz/0968768c61d4eb7dd861114412e904bb3d59b7b6",
+    "archive": "lgpl-build-inputs\\shaderc-0968768c61d4eb7dd861114412e904bb3d59b7b6.tar.gz",
+    "bytes": 228399,
+    "sha256": "d8e2b3ad221e309ce168c349d00b7108da97e0ece18a49705344701f1ade1852",
+    "sourceRoot": "lgpl-build-inputs\\sources\\shaderc\\shaderc-0968768c61d4eb7dd861114412e904bb3d59b7b6",
+    "licenseSummary": "Apache-2.0 plus incorporated glslang/SPIRV-Tools/SPIRV-Headers notices",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "LICENSE",
+        "bundledPath": "licenses\\shaderc\\LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "sourcePath": "third_party\\LICENSE.glslang",
+        "bundledPath": "licenses\\shaderc\\third_party\\LICENSE.glslang",
+        "sha256": "b5a00e94f058edc87e05978329b55730d8689abe61205d9018443d03de4f07da"
+      },
+      {
+        "sourcePath": "third_party\\LICENSE.spirv-tools",
+        "bundledPath": "licenses\\shaderc\\third_party\\LICENSE.spirv-tools",
+        "sha256": "47e20ce182bc68fab1a0cfb129b03c326aaf4f2b6b7905aa9d376d31018bd29f"
+      },
+      {
+        "sourcePath": "third_party\\glslang\\LICENSE.txt",
+        "bundledPath": "licenses\\shaderc\\third_party\\glslang\\LICENSE.txt",
+        "sha256": "adb783e734e906d1f46db5df29991dbde84bdb0ceab502ac2febb44fe3c2b5f4"
+      },
+      {
+        "sourcePath": "third_party\\spirv-headers\\LICENSE",
+        "bundledPath": "licenses\\shaderc\\third_party\\spirv-headers\\LICENSE",
+        "sha256": "ff04ae7e6a468587fe59434fee2e67c0e2a749b592c794b764ff80f30b94a084"
+      },
+      {
+        "sourcePath": "third_party\\spirv-tools\\LICENSE",
+        "bundledPath": "licenses\\shaderc\\third_party\\spirv-tools\\LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "sourcePath": "third_party\\spirv-tools\\utils\\vscode\\src\\lsp\\LICENSE",
+        "bundledPath": "licenses\\shaderc\\third_party\\spirv-tools\\utils\\vscode\\src\\lsp\\LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  {
+    "name": "spirv-cross",
+    "version": "vulkan-sdk-1.4.309.0; pkg-config C API 0.65.0",
+    "revision": "2c32b6bf86f3c4a5539aa1f0bacbd59fe61759cf",
+    "sourceUrl": "https://codeload.github.com/KhronosGroup/SPIRV-Cross/tar.gz/2c32b6bf86f3c4a5539aa1f0bacbd59fe61759cf",
+    "archive": "lgpl-build-inputs\\spirv-cross-2c32b6bf86f3c4a5539aa1f0bacbd59fe61759cf.tar.gz",
+    "bytes": 1870347,
+    "sha256": "1f32df3fc69276d53979f94d253d2b8d7388f55a5ede59f8cc6a308c23e9e0c0",
+    "sourceRoot": "lgpl-build-inputs\\sources\\spirv-cross\\SPIRV-Cross-2c32b6bf86f3c4a5539aa1f0bacbd59fe61759cf",
+    "licenseSummary": "Apache-2.0 OR MIT; preserve LICENSE and Khronos Free Use notice",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "LICENSE",
+        "bundledPath": "licenses\\spirv-cross\\LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "sourcePath": "LICENSES\\LicenseRef-KhronosFreeUse.txt",
+        "bundledPath": "licenses\\spirv-cross\\LICENSES\\LicenseRef-KhronosFreeUse.txt",
+        "sha256": "fbeaca472f4f70e276dd1106ca5097435967a22ad6c1d8200aef7ad9f70aaf3f"
+      }
+    ]
+  },
+  {
+    "name": "spirv-headers",
+    "version": "exact commit in revision",
+    "revision": "54a521dd130ae1b2f38fef79b09515702d135bdd",
+    "sourceUrl": "https://codeload.github.com/KhronosGroup/SPIRV-Headers/tar.gz/54a521dd130ae1b2f38fef79b09515702d135bdd",
+    "archive": "lgpl-build-inputs\\spirv-headers-54a521dd130ae1b2f38fef79b09515702d135bdd.tar.gz",
+    "bytes": 543563,
+    "sha256": "089b418506283ef5ba0c459b16fc3f4ccce3969bbb0a13f121f8dcdfe6a79083",
+    "sourceRoot": "lgpl-build-inputs\\sources\\spirv-headers\\SPIRV-Headers-54a521dd130ae1b2f38fef79b09515702d135bdd",
+    "licenseSummary": "MIT-style Khronos permission terms; preserve LICENSE",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "LICENSE",
+        "bundledPath": "licenses\\spirv-headers\\LICENSE",
+        "sha256": "ff04ae7e6a468587fe59434fee2e67c0e2a749b592c794b764ff80f30b94a084"
+      }
+    ]
+  },
+  {
+    "name": "spirv-tools",
+    "version": "exact commit in revision",
+    "revision": "f289d047f49fb60488301ec62bafab85573668cc",
+    "sourceUrl": "https://codeload.github.com/KhronosGroup/SPIRV-Tools/tar.gz/f289d047f49fb60488301ec62bafab85573668cc",
+    "archive": "lgpl-build-inputs\\spirv-tools-f289d047f49fb60488301ec62bafab85573668cc.tar.gz",
+    "bytes": 3247136,
+    "sha256": "5fbd56baf226a04435656bae408287365102b69a24fa73bab8353c5f44b55615",
+    "sourceRoot": "lgpl-build-inputs\\sources\\spirv-tools\\SPIRV-Tools-f289d047f49fb60488301ec62bafab85573668cc",
+    "licenseSummary": "Apache-2.0",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "LICENSE",
+        "bundledPath": "licenses\\spirv-tools\\LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "sourcePath": "utils\\vscode\\src\\lsp\\LICENSE",
+        "bundledPath": "licenses\\spirv-tools\\utils\\vscode\\src\\lsp\\LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ]
+  },
+  {
+    "name": "vulkan-headers",
+    "version": "vulkan-sdk-1.4.309.0",
+    "revision": "952f776f6573aafbb62ea717d871cd1d6816c387",
+    "sourceUrl": "https://codeload.github.com/KhronosGroup/Vulkan-Headers/tar.gz/952f776f6573aafbb62ea717d871cd1d6816c387",
+    "archive": "lgpl-build-inputs\\vulkan-headers-952f776f6573aafbb62ea717d871cd1d6816c387.tar.gz",
+    "bytes": 2573511,
+    "sha256": "4c744e80c908bcc65c2057482f44e57d7e3d748f6eae4cd759fd593018f4ce35",
+    "sourceRoot": "lgpl-build-inputs\\sources\\vulkan-headers\\Vulkan-Headers-952f776f6573aafbb62ea717d871cd1d6816c387",
+    "licenseSummary": "Apache-2.0 OR MIT; preserve LICENSE.md",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "LICENSE.md",
+        "bundledPath": "licenses\\vulkan-headers\\LICENSE.md",
+        "sha256": "ac24e5ea920e4318e4d02c4086ae51f53cfb03feed06c18df1019e7ada1ec7bc"
+      }
+    ]
+  },
+  {
+    "name": "llvm-project-runtime",
+    "version": "23.1.4; 7a941dfb2877a0b8cf30323fefa85ad019e0b0f5",
+    "revision": "7a941dfb2877a0b8cf30323fefa85ad019e0b0f5",
+    "sourceUrl": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.4/llvm-project-23.1.4.src.tar.xz",
+    "archive": "lgpl-build-inputs\\llvm-project-23.1.4.src.tar.xz",
+    "bytes": 179272572,
+    "sha256": "819ecf7351f1a66f76b2d701d8942faaf5faeb324cb90c9d5b090de142434bb2",
+    "sourceRoot": "lgpl-build-inputs\\sources\\llvm-project-runtime\\llvm-project-23.1.4.src",
+    "licenseSummary": "Apache-2.0 WITH LLVM-exception and incorporated legacy notices",
+    "productionSourcePatches": [],
+    "licenseFiles": [
+      {
+        "sourcePath": "LICENSE.TXT",
+        "bundledPath": "licenses\\llvm-project-runtime\\LICENSE.TXT",
+        "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+      },
+      {
+        "sourcePath": "libcxx\\LICENSE.TXT",
+        "bundledPath": "licenses\\llvm-project-runtime\\libcxx\\LICENSE.TXT",
+        "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+      },
+      {
+        "sourcePath": "libcxxabi\\LICENSE.TXT",
+        "bundledPath": "licenses\\llvm-project-runtime\\libcxxabi\\LICENSE.TXT",
+        "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+      },
+      {
+        "sourcePath": "libunwind\\LICENSE.TXT",
+        "bundledPath": "licenses\\llvm-project-runtime\\libunwind\\LICENSE.TXT",
+        "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d"
+      }
+    ]
+  }
+]

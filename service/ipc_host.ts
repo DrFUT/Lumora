@@ -56,6 +56,8 @@ import { recordStartedEvent, PlaybackEventError } from '../repository/playback_e
 import { getLibrary, getSource, setSourceStatus } from '../repository/library.ts';
 import { scanLibrary } from './scan_service.ts';
 import { providerFor } from './provider_factory.ts';
+import { WebDavProvider } from '../scanner/provider.ts';
+import { DavError, describeDavError } from '../scanner/webdav.ts';
 import { buildProviderSourceConfig } from './source_credentials.ts';
 import { toScanResult } from './scan_result.ts';
 import { SourceUnreachableError } from '../scanner/types.ts';
@@ -665,6 +667,9 @@ export async function resolveForPlayback(raw: unknown, opts: HostOptions = {}): 
     if (args.mediaFileId != null && (!Number.isSafeInteger(args.mediaFileId) || Number(args.mediaFileId) <= 0)) return fail('validation_failed','mediaFileId 必须为正整数');
     const r = await resolvePlayableLocationAsync(db, workId.trim(), args.episodeId as number | undefined, args.mediaFileId as number | undefined);
     if (!r.ok) {
+      if (r.failure.reason === 'credentials_unavailable') {
+        return fail('source_unreachable', '无法读取已保存的 WebDAV 凭据，请在数据源设置中重新保存用户名和密码并验证连接');
+      }
       return fail(failureCode(r.failure), `play_resolve: ${r.failure.reason}`, {
         workId,
         reason: r.failure.reason,
@@ -845,14 +850,20 @@ export async function scanLibraryHost(raw: unknown, opts: HostOptions = {}): Pro
              ⛔ 判定只看 `partial` / `failedDirs`，⛔ 不看 `scanned>0`（扫到文件 ≠ 扫全了） */
         const result = toScanResult(r);
         const cooldown = cursor?.errorStatus === 401 || cursor?.errorStatus === 403 || cursor?.errorStatus === 429
-          ? Math.max(30 * 60000, cursor.retryAfterMs ?? 0) : r.outcome.partial ? 5 * 60000 : 60000;
+          ? Math.max(30 * 60000, cursor.retryAfterMs ?? 0)
+          : r.outcome.failures.length || (Array.isArray(r.outcome.failedDirs) && r.outcome.failedDirs.length > 0)
+            ? 5 * 60000 : 60000;
         if (remote) store.write('source-' + src.id, { nextAt: Date.now() + cooldown });
         // Import/bridge are service-owned: closing the settings panel cannot interrupt them.
         const bridge = bridgeMediaFiles(db, { libraryId: lib.id });
         if (!bridge.ok) throw new Error(bridge.message);
         // On an importer failure, retain the old checkpoint. Upserts safely replay this batch.
         if (!r.outcome.failures.length) job.cursor = cursor;
-        job.nextScanAt = Date.now() + Math.max(cooldown, (lib.scan_interval_min || 30) * 60000);
+        // A zero interval means the user chose manual scanning. Do not turn it
+        // into the library default (30 minutes): after a bounded WebDAV batch,
+        // manual continuation should only respect the request cooldown.
+        const scanIntervalMs = lib.scan_interval_min > 0 ? lib.scan_interval_min * 60000 : 0;
+        job.nextScanAt = Date.now() + Math.max(cooldown, scanIntervalMs);
         job.metadataQueued = true;
         job.lastError = r.outcome.failures.length ? `${r.outcome.failures.length} 个文件入库失败，下一批将重试` :
           cursor?.errorStatus ? `远端返回 HTTP ${cursor.errorStatus}，已进入冷却期` : undefined;
@@ -899,6 +910,69 @@ export async function scanLibraryHost(raw: unknown, opts: HostOptions = {}): Pro
     try {
       db?.close();
     } catch { /* 关闭失败无碍 */ }
+  }
+}
+
+/** Perform an actual authenticated PROPFIND on the configured WebDAV base collection. */
+export async function verifySourceHost(raw: unknown, opts: HostOptions = {}): Promise<IpcResponse> {
+  const req = raw as IpcRequest | null;
+  const args = (req?.args || {}) as Record<string, unknown>;
+  let db: Db | null = opts.db ?? null;
+  let writeStatus: (online: boolean, error: string | null) => void = () => {};
+  try {
+    if (!req || req.cmd !== 'source_verify') return fail('validation_failed', 'source_verify: 非法请求');
+    if (typeof args.sourceId !== 'number' || !Number.isInteger(args.sourceId) || args.sourceId <= 0) {
+      return fail('validation_failed', 'source_verify: sourceId 必须为正整数');
+    }
+    if (!db) db = openHostDb(opts.dbPath ?? process.env.LUMORA_DB_PATH ?? ':memory:');
+    const source = getSource(db, args.sourceId);
+    if (!source) return fail('not_found', '数据源不存在');
+    writeStatus = (online, error) => { try { setSourceStatus(db!, source.id, online, error); } catch {} };
+    if (source.kind !== 'webdav') return fail('validation_failed', '仅支持验证 WebDAV 数据源');
+
+    // A new attempt is authoritative. Clear stale success before validation or
+    // network I/O so failures cannot leave the UI showing the prior result.
+    writeStatus(false, null);
+    if (!source.enabled) {
+      const message = '数据源已禁用，请先启用';
+      writeStatus(false, message);
+      return fail('validation_failed', message);
+    }
+
+    let connection;
+    try { validateWebDavConfig(source.config); connection = buildProviderSourceConfig(source); }
+    catch (error) {
+      const message = sanitizeScanError(error);
+      writeStatus(false, `连接配置无效：${message}`);
+      return fail('source_unreachable', `连接配置无效：${message}`, { sourceId: source.id });
+    }
+    if (source.secret_ref && !connection?.auth) {
+      const message = '无法读取已保存的 WebDAV 凭据，请重新保存用户名和密码';
+      writeStatus(false, message);
+      return fail('source_unreachable', message, { sourceId: source.id });
+    }
+    const provider = providerFor(source.kind, source.id, 0, connection);
+    if (!(provider instanceof WebDavProvider)) {
+      const message = 'WebDAV 连接配置不可用';
+      writeStatus(false, message);
+      return fail('source_unreachable', message, { sourceId: source.id });
+    }
+    await provider.verifyConnection();
+    writeStatus(true, null);
+    return { ok: true, data: { sourceId: source.id, verified: true, method: 'PROPFIND', status: 207 } };
+  } catch (error) {
+    let message: string;
+    if (error instanceof DavError) {
+      if (error.status === 401) message = 'WebDAV 认证失败（HTTP 401），请检查用户名和密码';
+      else if (error.status === 403) message = 'WebDAV 权限不足（HTTP 403），服务器拒绝读取该目录';
+      else if (error.status === 404 || error.status === 410) message = 'WebDAV 路径不存在（HTTP ' + error.status + '）';
+      else if (error.kind === 'network') message = 'WebDAV 连接失败：' + sanitizeScanError(error.message);
+      else message = describeDavError(error);
+    } else message = 'WebDAV 连接失败：' + sanitizeScanError(error);
+    writeStatus(false, message);
+    return fail('source_unreachable', message, { sourceId: args.sourceId });
+  } finally {
+    try { db?.close(); } catch {}
   }
 }
 
@@ -1112,6 +1186,9 @@ export function runCli(argv: string[]): number | Promise<number> {
      理由见 `scanLibraryHost()` 的文档注释（⛔ `handle()` 必须保持同步签名）。 */
   if (cmd === 'library_scan') {
     return scanLibraryHost(req, { dbPath: process.env.LUMORA_DB_PATH }).then(writeEnvelope);
+  }
+  if (cmd === 'source_verify') {
+    return verifySourceHost(req, { dbPath: process.env.LUMORA_DB_PATH }).then(writeEnvelope);
   }
   if (['scan_plan_get', 'scan_plan_set', 'scan_schedule_tick', 'work_metadata_batch'].includes(cmd ?? '')) {
     return scanControlHost(req, { dbPath: process.env.LUMORA_DB_PATH }).then(writeEnvelope);

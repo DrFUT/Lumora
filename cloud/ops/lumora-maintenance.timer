@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Lumora Cloud maintenance at 03:17 (RPO 24h, 14 copies kept)
+
+[Timer]
+OnCalendar=*-*-* 03:17:00
+AccuracySec=5min
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

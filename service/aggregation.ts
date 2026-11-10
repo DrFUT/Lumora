@@ -689,3 +689,49 @@ export function loadTmdbImageUrls(db: Db, bundles: WorkBundle[]): Map<number, st
   }
   return images;
 }
+
+/**
+ * Primary 16:9 still for the continue-watching rail.
+ *
+ * The work row has no still foreign key. A still may be linked through
+ * work_asset, while TMDB presentation data keeps the provider backdrop list
+ * in its rebuildable cache. Read both sources in batches and prefer an
+ * explicitly linked still before the cached presentation image.
+ */
+export function loadTmdbStillUrls(db: Db, bundles: WorkBundle[]): Map<number, string> {
+  const ids = [...new Set(bundles.map((b) => b.work.id))];
+  const stills = new Map<number, string>();
+  if (ids.length === 0) return stills;
+
+  const linked = db.prepare(`
+    SELECT wa.work_id AS work_id, a.remote_url AS remote_url
+      FROM work_asset wa
+      JOIN asset a ON a.id = wa.asset_id
+     WHERE wa.work_id IN (${placeholders(ids.length)})
+       AND wa.role = 'still' AND wa.is_primary = 1
+       AND a.remote_url IS NOT NULL
+     ORDER BY wa.work_id, wa.sort_order
+  `).all(...ids) as unknown as { work_id: number; remote_url: string | null }[];
+  for (const row of linked) {
+    if (row.remote_url && !stills.has(row.work_id)) stills.set(row.work_id, row.remote_url);
+  }
+
+  const missing = ids.filter((id) => !stills.has(id));
+  if (missing.length === 0) return stills;
+  const cached = db.prepare(`
+    SELECT p.work_id, p.payload FROM work_presentation p
+      JOIN work w ON w.id = p.work_id AND w.tmdb_id = p.tmdb_id
+     WHERE p.work_id IN (${placeholders(missing.length)}) AND w.deleted_at IS NULL
+  `).all(...missing) as unknown as { work_id: number; payload: string }[];
+  for (const row of cached) {
+    if (stills.has(row.work_id)) continue;
+    try {
+      const data = JSON.parse(row.payload) as { stills?: unknown };
+      const first = data && Array.isArray(data.stills)
+        ? data.stills.find((url): url is string => typeof url === 'string' && /^https:\/\/image\.tmdb\.org\/t\/p\//.test(url))
+        : null;
+      if (first) stills.set(row.work_id, first);
+    } catch { /* Rebuildable cache; ignore malformed presentation data. */ }
+  }
+  return stills;
+}
