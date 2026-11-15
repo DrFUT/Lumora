@@ -1901,9 +1901,11 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             if window.label()=="main" {
                 if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                     api.prevent_close();
+                    if jarvis::background_close(window.app_handle()){return;}
                     let app=window.app_handle().clone();
                     let manager=app.state::<std::sync::Arc<lumora_player::PlayerManager>>().inner().clone();
                     tauri::async_runtime::spawn_blocking(move || {
+                        jarvis::shutdown(&app);
                         manager.shutdown();
                         app.state::<scan_scheduler::ScanScheduler>().shutdown();
                         app.state::<player::WebDavGatewayManager>().shutdown();
@@ -1911,7 +1913,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
                         let _=app.run_on_main_thread(move || {native_player::windows::shutdown(&handle);handle.exit(0);});
                     });
                 }
-            }
+            } else {jarvis::window_event(window,event);}
         })
         .run(context)
         .expect("error while building tauri application");

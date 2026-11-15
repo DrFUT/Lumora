@@ -53,7 +53,7 @@ function leavePersonal(restore=false) {
   const previous=personalReturn;personalReturn=null;++personalSeq;
   document.querySelector('#personalPage').hidden=true;document.querySelector('#main').hidden=false;
   document.body.classList.remove('is-personal');document.body.classList.toggle('is-list',previous.isList);
-  state.mode=previous.mode;
+  state.mode=previous.mode;window.LumoraNavigationChanged?.();
   if(restore) {
     window.scrollTo({top:previous.y,behavior:'auto'});updateScrollState();armIdle();
     document.querySelector('#avatarBtn').focus({preventScroll:true});
@@ -62,7 +62,7 @@ function leavePersonal(restore=false) {
 async function openPersonal(kind='albums',id=null) {
   leaveOtherSecondaryPages('personal');closeUserMenu();
   if(!personalReturn) personalReturn={mode:state.mode,y:window.scrollY,isList:document.body.classList.contains('is-list')};
-  state.mode='personal';personalAlbum=id;stopRotate();stopChanRotate();disarmIdle();
+  state.mode='personal';window.LumoraNavigationChanged?.();personalAlbum=id;stopRotate();stopChanRotate();disarmIdle();
   document.body.classList.add('is-personal','is-list');document.querySelector('#main').hidden=true;
   const page=document.querySelector('#personalPage');page.hidden=false;
   const seq=++personalSeq;

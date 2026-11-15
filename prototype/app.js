@@ -416,7 +416,7 @@ function setView(key) {
      保留 `MOCK.channel()` fallback —— 防两集合出现差异时被误拒。 */
   if (!isHome && !MOCK.navItems().some((n) => n.key === key) && !MOCK.channel(key)) { setView('home'); return; }
   state.view = key;
-  state.mode = isHome ? 'home' : 'channel';
+  state.mode = isHome ? 'home' : 'channel'; queueMicrotask(lumoraNavigationChanged);
   state.channel = isHome ? null : key;
   state.libraryCollection = null;
   state.gridFilter = 'all';
@@ -462,7 +462,7 @@ function openLibrary(kind, collectionId) {
   heroPreviewWorkId = null;
   leaveOtherSecondaryPages('main');
   state.view = kind;
-  state.mode = 'library';
+  state.mode = 'library'; queueMicrotask(lumoraNavigationChanged);
   state.channel = kind;
   state.libraryCollection = collectionId || null;
   state.gridFilter = 'all';
@@ -2509,6 +2509,7 @@ function closeDetail(options = {}) {
     if (restoreFocus && focus?.isConnected) focus.focus({preventScroll:true});
   }
   document.body.classList.remove('detail-open');
+  queueMicrotask(lumoraNavigationChanged);
   detailSeq += 1;
   if (!keepHistory) detailHistory = [];
 }
@@ -2729,9 +2730,10 @@ function detailRenderFallback(w) {
 }
 
 async function openDetail(workId, options={}) {
-  if (!workId) return;
+  if (!workId) return false;
+  if (options.navigationGuard && !(await options.navigationGuard())) return false;
   workId=String(workId);
-  if (detailEl && detailEl.dataset.detailFor === workId) return;
+  if (detailEl && detailEl.dataset.detailFor === workId) return true;
   if(detailEl) {
     if(!options.fromHistory) detailHistory.push({id:detailEl.dataset.detailFor});
     closeDetail({keepHistory:true,restoreFocus:false});
@@ -2746,6 +2748,7 @@ async function openDetail(workId, options={}) {
   el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label',target.type==='person'?'演员资料':'作品详情');
   el._returnFocus=options.returnFocus||document.activeElement;
   el.dataset.detailFor = workId;
+  queueMicrotask(lumoraNavigationChanged);
   el.style.cssText = 'padding:0;background:#08080c';
   el.innerHTML = DETAIL_SKELETON;
    /* 返回：点左上角返回箭头 / 点遮罩空白处（⛔ 不加全局监听，随元素生命周期回收）。
@@ -2825,19 +2828,20 @@ async function openDetail(workId, options={}) {
       : mediaInvoke('work_get', { id: workId })).catch(()=>({ok:false,error:{code:'internal'}}));
   if (detailTimer) { clearTimeout(detailTimer); detailTimer = null; }
   /* 期间已被新一次打开覆盖 ⇒ 让新的一次接管 */
-  if (seq !== detailSeq || detailEl !== el) return;
+  if (seq !== detailSeq || detailEl !== el) return false;
+  if (options.navigationGuard && !(await options.navigationGuard())) { closeDetail({keepHistory:true,restoreFocus:false}); return false; }
   if (!res || !res.ok) {
     detailRenderMsg(detailErrText(res && res.error ? res.error.code : 'internal'));
-    return;
+    return true;
   }
   if(target.type==='person') {
     const person=res.data?.person;
-    if(!person) { detailRenderMsg('未找到演员资料'); return; }
+    if(!person) { detailRenderMsg('未找到演员资料'); return true; }
     detailRenderPerson(person);
-    return;
+    return true;
   }
   const w = res.data ? res.data.work : null;
-  if (!w) { detailRenderMsg('未找到该作品'); return; }   /* 空态：⛔ 不是错误 */
+  if (!w) { detailRenderMsg('未找到该作品'); return true; }   /* 空态：⛔ 不是错误 */
   /* ★ `DP-12`：渲染**整体**兜底 —— 字段级缺项已在 `detailRenderWork()` 内逐项降级；
      此处只防「未知未知」（⛔ 绝不让面板停在「加载中…」、⛔ 绝不抛到调用方）。 */
   const external=w.external===true||String(w.id||'').startsWith('tmdb:');
@@ -2845,6 +2849,7 @@ async function openDetail(workId, options={}) {
   /* ★ `GAP-3b`：媒体信息**二次取数**（异步补填，⛔ 不阻塞主信息、⛔ 失败不弹错误态） */
   if(!external) detailLoadMediaInfo(w.id, seq, el);
   if (!external && w.tmdbId && !w.presentationCached) detailRefreshPresentation(w.id,seq,el,true);
+  return true;
 }
 
 /* ---------------- 开发模式读数（影院调校 → Debug） ----------------
@@ -3490,7 +3495,7 @@ function openSettings(category = 'cinema') {
   leaveOtherSecondaryPages('settings');
   closeUserMenu();
   if (!settingsReturn) settingsReturn = { mode: state.mode, y: window.scrollY, isList: document.body.classList.contains('is-list') };
-  state.mode = 'settings';
+  state.mode = 'settings'; queueMicrotask(lumoraNavigationChanged);
   $('#main').hidden = true;
   $('#settingsPage').hidden = false;
   document.body.classList.add('is-settings', 'is-list');
@@ -3512,7 +3517,7 @@ function leaveSettings(restore = true) {
   $('#main').hidden = false;
   document.body.classList.remove('is-settings');
   document.body.classList.toggle('is-list', previous.isList);
-  state.mode = previous.mode;
+  state.mode = previous.mode; queueMicrotask(lumoraNavigationChanged);
   if (restore) {
     if (previous.refreshMetadata) {
       if (previous.mode === 'home') { renderHome(); showHero(state.heroIdx); }
@@ -3564,13 +3569,13 @@ function leaveProfile(restore = true) {
   const previous = profileReturn; profileReturn = null;
   $('#profilePage').hidden = true; $('#main').hidden = false;
   document.body.classList.remove('is-profile'); document.body.classList.toggle('is-list', previous.isList);
-  state.mode = previous.mode;
+  state.mode = previous.mode; queueMicrotask(lumoraNavigationChanged);
   if (restore) { window.scrollTo({ top: previous.y, behavior: 'auto' }); updateScrollState(); armIdle(); $('#avatarBtn').focus({ preventScroll: true }); }
 }
 async function openProfile() {
   leaveOtherSecondaryPages('profile'); closeUserMenu();
   if (!profileReturn) profileReturn = { mode: state.mode, y: window.scrollY, isList: document.body.classList.contains('is-list') };
-  state.mode = 'profile'; stopRotate(); stopChanRotate(); disarmIdle();
+  state.mode = 'profile'; queueMicrotask(lumoraNavigationChanged); stopRotate(); stopChanRotate(); disarmIdle();
   document.querySelector('#main').hidden = true; document.querySelector('#profilePage').hidden = false;
   document.body.classList.add('is-profile', 'is-list');
   const page = $('#profilePage'), p = profileData(), form = $('#profileForm');
@@ -3609,13 +3614,13 @@ function renderMessages() {
 }
 function leaveMessages(restore = true) {
   if (!messagesReturn) return; const previous = messagesReturn; messagesReturn = null;
-  $('#messagesPage').hidden = true; $('#main').hidden = false; document.body.classList.remove('is-messages'); document.body.classList.toggle('is-list', previous.isList); state.mode = previous.mode;
+  $('#messagesPage').hidden = true; $('#main').hidden = false; document.body.classList.remove('is-messages'); document.body.classList.toggle('is-list', previous.isList); state.mode = previous.mode; queueMicrotask(lumoraNavigationChanged);
   if (restore) { window.scrollTo({ top: previous.y, behavior: 'auto' }); updateScrollState(); armIdle(); $('#messageBtn').focus({ preventScroll: true }); }
 }
 function openMessages() {
   leaveOtherSecondaryPages('messages'); closeUserMenu();
   if (!messagesReturn) messagesReturn = { mode: state.mode, y: window.scrollY, isList: document.body.classList.contains('is-list') };
-  state.mode = 'messages'; stopRotate(); stopChanRotate(); disarmIdle(); $('#main').hidden = true; $('#messagesPage').hidden = false; document.body.classList.add('is-messages', 'is-list');
+  state.mode = 'messages'; queueMicrotask(lumoraNavigationChanged); stopRotate(); stopChanRotate(); disarmIdle(); $('#main').hidden = true; $('#messagesPage').hidden = false; document.body.classList.add('is-messages', 'is-list');
   renderMessages(); syncMessageBadge(); window.scrollTo({ top: 0, behavior: 'auto' }); updateScrollState(); $('#messagesTitle').focus({ preventScroll: true });
 }
 function bindProfileAndMessages() {
@@ -6105,3 +6110,32 @@ function init() {
 }
 
 MOCK.probePhotos().then(init);
+
+
+// Formal Desktop navigation/context seam. Jarvis consumes only this facade.
+const lumoraNavigationListeners = new Set();
+let lumoraNavigationGuard = async () => true;
+function lumoraNavigationChanged(){for(const fn of lumoraNavigationListeners){try{fn();}catch{}}}
+window.LumoraNavigationChanged=lumoraNavigationChanged;
+window.LumoraNavigation=Object.freeze({
+ getState(){return {currentMode:'desktop',currentPage:detailEl?'detail':state.mode,channel:state.channel||null,currentSelection:detailEl?.dataset.detailFor||null};},
+ subscribe(fn){lumoraNavigationListeners.add(fn);return ()=>lumoraNavigationListeners.delete(fn);},
+ setGuard(fn){lumoraNavigationGuard=typeof fn==='function'?fn:(async()=>true);},
+ async navigate(target,args={}){
+  if(target==='media'){
+   const guard=args.__navigationGuard||lumoraNavigationGuard;
+   if(!await guard())throw new Error('navigation_cancelled');
+   const r=await window.LUMORA.invoke('work_get',{id:args.id});
+   if(!r?.work)throw new Error('not_found');
+   if(!await guard())throw new Error('navigation_cancelled');
+   const opened=await openDetail(args.id,{navigationGuard:guard});
+   if(!opened||detailEl?.dataset.detailFor!==args.id)throw new Error('navigation_cancelled');
+  }else if(target==='library'){
+   const kind=args.kind||'movie';
+   if(!MOCK.navItems().some(n=>n.key===kind)&&!MOCK.channel(kind))throw new Error('not_found');
+   closeDetail();openLibrary(kind);
+  }else if(target==='home'){closeDetail();setView('home');}
+  else throw new Error('navigation_denied');
+  lumoraNavigationChanged();
+ }
+});

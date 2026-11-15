@@ -27,6 +27,7 @@ pub struct Core {
     pub credential_dir: PathBuf,
     pub transition: Mutex<()>,
     pub integration: Mutex<integration::Integration>,
+    pub quitting: std::sync::atomic::AtomicBool,
 }
 impl Inner {
     fn changed(&mut self, app: &tauri::AppHandle) -> Result<(), String> {
@@ -60,12 +61,9 @@ fn mutate(
     Ok(inner.snapshot.clone())
 }
 pub fn setup(app: &tauri::AppHandle) -> Result<(), String> {
-    let mut dir = app
-        .path()
-        .app_data_dir()
-        .map_err(|_| "app_data_failed")?
-        .join("Lumora")
-        .join("jarvis");
+    let base=crate::app_data_override(std::env::var_os("LUMORA_APP_DATA_DIR")).map_err(|_|"app_data_failed")?
+        .unwrap_or(app.path().app_data_dir().map_err(|_|"app_data_failed")?);
+    let mut dir=base.join("Lumora").join("jarvis");
     // Explicit isolated acceptance data is supported only by development builds.
     if cfg!(debug_assertions) {
         if let Ok(p) = std::env::var("JARVIS_TEST_DATA_DIR") {
@@ -95,6 +93,7 @@ pub fn setup(app: &tauri::AppHandle) -> Result<(), String> {
         credential_dir: dir.join("credentials"),
         transition: Mutex::new(()),
         integration: Mutex::new(integration::Integration::default()),
+        quitting: std::sync::atomic::AtomicBool::new(false),
     });
     windows::create(app)?;
     let a = app.clone();
@@ -311,8 +310,8 @@ pub async fn jarvis_action(
             Ok(Value::Null)
         }
         "quit" => {
-            shutdown(&app);
-            app.exit(0);
+            app.state::<Core>().quitting.store(true,std::sync::atomic::Ordering::SeqCst);
+            app.get_webview_window("main").ok_or("main_unavailable")?.close().map_err(|_|"window_close_failed")?;
             Ok(Value::Null)
         }
         _ => Err("unknown_action".into()),
@@ -551,4 +550,13 @@ mod configuration_tests {
         );
         assert!(persist_provider(&mut c, &dir, "https://new.example", "model", "", 5).is_err());
     }
+}
+
+pub fn background_close(app:&tauri::AppHandle)->bool {
+ if let Some(core)=app.try_state::<Core>() {
+  if core.quitting.load(std::sync::atomic::Ordering::SeqCst){return false;}
+  if core.state.lock().map(|c|c.snapshot.settings.background_companion).unwrap_or(false) {
+   let a=app.clone();tauri::async_runtime::spawn(async move {if windows::mode(&a,"floating").is_ok(){if let Some(main)=a.get_webview_window("main"){let _=main.hide();}}});return true;
+  }
+ }false
 }

@@ -12,10 +12,10 @@ pub fn create(app: &AppHandle) -> Result<(), String> {
         "jarvis-assistant",
         WebviewUrl::App("jarvis/index.html".into()),
     )
-    .title("Lumora Jarvis · Stage 2")
+    .title("Lumora · Jarvis Assistant")
     .inner_size(1380., 860.)
     .min_inner_size(740., 580.)
-    .visible(true)
+    .visible(false)
     .build()
     .map_err(|_| "assistant_window_create_failed")?;
     match WebviewWindowBuilder::new(
@@ -167,27 +167,6 @@ pub fn event(window: &tauri::Window, event: &tauri::WindowEvent) {
                     }
                 }
                 let _ = window.hide();
-            } else if window.label() == "main" {
-                api.prevent_close();
-                let a = app.clone();
-                tauri::async_runtime::spawn(async move {
-                    let background = a
-                        .state::<Core>()
-                        .state
-                        .lock()
-                        .map(|c| c.snapshot.settings.background_companion)
-                        .unwrap_or(false);
-                    if background {
-                        if mode(&a, "floating").is_ok() {
-                            if let Some(w) = a.get_webview_window("main") {
-                                let _ = w.hide();
-                            }
-                        }
-                    } else {
-                        super::shutdown(&a);
-                        a.exit(0);
-                    }
-                });
             }
         }
         tauri::WindowEvent::Moved(p) if window.label() == COMPANION => {
