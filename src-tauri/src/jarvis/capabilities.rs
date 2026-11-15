@@ -1,6 +1,6 @@
 use serde::{Serialize,Deserialize};
 use serde_json::{json,Value};
-pub const NAMES:[&str;13]=["get_current_playback","search_media","get_media_detail","get_recent_media","get_media_categories","play_media","pause_playback","resume_playback","stop_playback","navigate_to_media","navigate_to_library","navigate_home","get_lumora_context"];
+pub const NAMES:[&str;15]=["get_current_playback","search_media","get_media_detail","get_recent_media","get_media_categories","play_media","pause_playback","resume_playback","stop_playback","seek_playback","set_playback_volume","navigate_to_media","navigate_to_library","navigate_home","get_lumora_context"];
 const KINDS:[&str;7]=["movie","series","documentary","anime","variety","homevideo","other"];
 pub fn descriptors()->Value {
  let list=NAMES.iter().map(|name|{
@@ -11,6 +11,8 @@ pub fn descriptors()->Value {
    "search_media"=>{properties=json!({"query":{"type":"string","maxLength":200},"kind":kind,"genre":{"type":"string","maxLength":80},"limit":{"type":"integer","minimum":1,"maximum":20}});}
    "get_media_detail"|"play_media"|"navigate_to_media"=>{properties=json!({"id":id});required.push("id");}
    "get_recent_media"=>{properties=json!({"kind":{"type":"string","enum":["added","played"]},"limit":{"type":"integer","minimum":1,"maximum":20}});required.push("kind");}
+   "seek_playback"=>{properties=json!({"positionSec":{"type":"number","minimum":0,"maximum":86400}});required.push("positionSec");}
+   "set_playback_volume"=>{properties=json!({"volume":{"type":"number","minimum":0,"maximum":100}});required.push("volume");}
    "navigate_to_library"=>{properties=json!({"kind":kind});}
    _=>{}
   }
@@ -31,6 +33,7 @@ pub fn validate(name:&str,args:&Value)->Result<(),String>{
     if p["format"]=="lumora-work-id"&&!valid_id(s){return Err("validation_failed".into())}
    },
    "integer"=>{let n=v.as_u64().ok_or("validation_failed")?;if n<p["minimum"].as_u64().unwrap()||n>p["maximum"].as_u64().unwrap(){return Err("validation_failed".into())}},
+   "number"=>{let n=v.as_f64().filter(|n|n.is_finite()).ok_or("validation_failed")?;if n<p["minimum"].as_f64().unwrap()||n>p["maximum"].as_f64().unwrap(){return Err("validation_failed".into())}},
    _=>return Err("validation_failed".into())
   }
  }
@@ -119,5 +122,14 @@ mod stage3_review_tests {
  #[test] fn task_context_is_scoped_and_redacted(){
   let mut t=Task::new("search_media",json!({}),"other","m");t.status="completed".into();t.result=json!({"items":[{"id":"movie:12","title":"x","path":"secret"}]});
   assert!(task_context(&[t],"c").is_empty());
+ }
+}
+
+#[cfg(test)] mod native_controls_tests {use super::*;
+ #[test] fn native_numeric_control_schema(){
+  for (name,key,max) in [("seek_playback","positionSec",86400.0),("set_playback_volume","volume",100.0)] {
+   assert!(validate(name,&json!({key:12.5})).is_ok());
+   for args in [json!({}),json!({key:-1}),json!({key:"12"}),json!({key:max+1.0}),json!({key:1,"shell":"x"})] {assert!(validate(name,&args).is_err());}
+  }
  }
 }

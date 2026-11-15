@@ -4,7 +4,7 @@ use tauri::{Manager,Emitter};
 use futures_util::future::{AbortHandle,Abortable};
 use std::time::Duration;
 pub fn cancel_tasks(s:&mut super::model::Snapshot){
- for t in &mut s.tasks{if t.status=="running"{t.status=if ["play_media","pause_playback","resume_playback","stop_playback"].contains(&t.name.as_str()){"outcome_unknown"}else{"cancelled"}.into();t.error=Some(if ["play_media","pause_playback","resume_playback","stop_playback"].contains(&t.name.as_str()){"outcome_unknown"}else{"cancelled"}.into());}}
+ for t in &mut s.tasks{if t.status=="running"{t.status=if ["play_media","pause_playback","resume_playback","stop_playback","seek_playback","set_playback_volume"].contains(&t.name.as_str()){"outcome_unknown"}else{"cancelled"}.into();t.error=Some(if ["play_media","pause_playback","resume_playback","stop_playback","seek_playback","set_playback_volume"].contains(&t.name.as_str()){"outcome_unknown"}else{"cancelled"}.into());}}
 }
 pub fn terminal_after_persist_failure(s:&mut super::model::Snapshot,id:&str,outcome:Result<Value,String>,irreversible:bool){
  if let Some(t)=s.tasks.iter_mut().find(|t|t.id==id){
@@ -28,8 +28,8 @@ pub async fn run(app:&tauri::AppHandle,name:&str,args:Value,message:&str,approve
   s.companion.current_state="working".into();Ok(())
  })?;
  if waiting{return Ok(capabilities::feedback(&json!({"status":"awaiting_confirmation"})))}
- let outcome=tokio::time::timeout(Duration::from_secs(35),execute(app,name,&args,binding.as_deref())).await.unwrap_or_else(|_|Err(if ["play_media","pause_playback","resume_playback","stop_playback"].contains(&name){"outcome_unknown"}else{"timeout"}.into()));
- let irreversible=["play_media","pause_playback","resume_playback","stop_playback"].contains(&name);
+ let outcome=tokio::time::timeout(Duration::from_secs(35),execute(app,name,&args,binding.as_deref())).await.unwrap_or_else(|_|Err(if ["play_media","pause_playback","resume_playback","stop_playback","seek_playback","set_playback_volume"].contains(&name){"outcome_unknown"}else{"timeout"}.into()));
+ let irreversible=["play_media","pause_playback","resume_playback","stop_playback","seek_playback","set_playback_volume"].contains(&name);
  if mutate(app,|s|{
   if let Some(t)=s.tasks.iter_mut().find(|t|t.id==task.id){
    match &outcome{Ok(v)=>{t.status="completed".into();t.result=v.clone();},Err(e)=>{t.status=if e=="outcome_unknown"{"outcome_unknown"}else{"failed"}.into();t.error=Some(e.clone());}}
@@ -46,6 +46,8 @@ async fn execute(app:&tauri::AppHandle,name:&str,args:&Value,session:Option<&str
   "pause_playback"=>LumoraPlayerAdapter(app).control("pause",session).await,
   "resume_playback"=>LumoraPlayerAdapter(app).control("resume",session).await,
   "stop_playback"=>LumoraPlayerAdapter(app).control("stop",session).await,
+  "seek_playback"=>LumoraPlayerAdapter(app).control_args("seek",session,json!({"position_sec":args["positionSec"]})).await,
+  "set_playback_volume"=>LumoraPlayerAdapter(app).control_args("setVolume",session,json!({"volume":args["volume"]})).await,
   "search_media"=>integration::domain(app,args.clone()).await,
   "get_media_detail"=>{let r=integration::domain(app,args.clone()).await?;if r["item"].is_null(){Err("not_found".into())}else{Ok(r)}},
   "get_recent_media"=>integration::domain(app,json!({"recent":args["kind"],"limit":args.get("limit").cloned().unwrap_or(json!(8))})).await,

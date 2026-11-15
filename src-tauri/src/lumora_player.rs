@@ -116,6 +116,7 @@ impl PlayerManager {
         data: Value,
         ticket: u64,
         lease: Option<GatewayLease>,
+        expected: Option<Value>,
     ) -> Result<Value, String> {
         let _gate = self.open_gate.lock().map_err(|_| "playback_open_lock")?;
         if self.closing.load(Ordering::SeqCst) {
@@ -124,6 +125,7 @@ impl PlayerManager {
         if self.requests.load(Ordering::SeqCst) != ticket {
             return Err("superseded_open_request".into());
         }
+        check_expected(&self.status(),expected.as_ref())?;
         if let Some(old) = self.current.lock().unwrap().take() {
             old.close("replaced");
         }
@@ -160,7 +162,7 @@ impl PlayerManager {
         let dll = libmpv_path(&paths)?;
         let (host, video) = windows::ensure(&app, &title)?;
         let snapshot = Arc::new(Mutex::new(
-            json!({"schemaVersion":1,"state":"opening","session_id":new_uuid()?,"context":data["context"],"engine":{},"history_saved":false,"native_pid":std::process::id(),"host_hwnd":host,"video_hwnd":video,"libmpv_path":dll}),
+            json!({"schemaVersion":1,"state":"opening","session_id":new_uuid()?,"context":data["context"],"media":data["media"],"engine":{},"history_saved":false,"native_pid":std::process::id(),"host_hwnd":host,"video_hwnd":video,"libmpv_path":dll}),
         ));
         let (tx, rx) = mpsc::sync_channel(64);
         let (ready_tx, ready_rx) = mpsc::sync_channel(1);
@@ -187,6 +189,8 @@ impl PlayerManager {
                     let mut state = out.lock().unwrap();
                     state["state"] = json!("error");
                     state["error"] = json!({"code":"NATIVE_PLAYBACK_FAILED","retryable":true});
+                    state["updated_at"]=json!(SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis() as u64);
+                    crate::jarvis::player_api::publish(&actor_app,&state);
                     let _ = actor_app.emit("lumora-playback-state", &*state);
                     let _ = actor_app.emit("lumora-playback", &*state);
                     let _ = ready_tx.try_send(Err(error));
@@ -304,6 +308,8 @@ fn publish(
     snapshot["history_saved"] = json!(journal.started);
     snapshot["sequence"] = json!(journal.sequence);
     snapshot["historyEvent"] = journal.last_start.clone();
+    snapshot["updated_at"]=json!(SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_millis() as u64);
+    crate::jarvis::player_api::publish(app,&snapshot);
     let _ = app.emit("lumora-playback-state", &*snapshot);
     let _ = app.emit("lumora-playback", &*snapshot);
 }
@@ -522,7 +528,7 @@ fn actor(
     );
     Ok(())
 }
-pub async fn open(
+pub async fn open_guarded(
     manager: Arc<PlayerManager>,
     app: AppHandle,
     paths: BridgePaths,
@@ -530,6 +536,7 @@ pub async fn open(
     work_id: Option<Value>,
     episode_id: Option<Value>,
     media_file_id: Option<Value>,
+    expected: Option<Value>,
 ) -> Result<Value, AppErrorPayload> {
     if manager.closing.load(Ordering::SeqCst) {
         return Err(failed("application_closing"));
@@ -543,6 +550,9 @@ pub async fn open(
         }
     });
     let mut data=dispatch(owned_paths(&paths),json!({"cmd":"play_resolve","args":{"workId":work_id,"episodeId":episode_id,"mediaFileId":media_file_id}}).to_string()).await?;
+    let c=&data["context"];let id=format!("{}:{}",c["work_kind"].as_str().unwrap_or(""),c["work_id"]);
+    let detail=dispatch(owned_paths(&paths),json!({"cmd":"work_get","args":{"id":id}}).to_string()).await?;
+    data["media"]=json!({"mediaId":id,"title":detail["work"]["title"],"mediaType":data["context"]["work_kind"]});
     let lease = if data["location"]["type"] == "webdav" {
         let gw = gateway.clone();
         let node = paths.node_bin.clone();
@@ -566,7 +576,7 @@ pub async fn open(
     data.as_object_mut()
         .ok_or_else(|| failed("invalid_play_resolve"))?
         .remove("gateway");
-    tauri::async_runtime::spawn_blocking(move || manager.launch(app, paths, data, ticket, lease))
+    tauri::async_runtime::spawn_blocking(move || manager.launch(app, paths, data, ticket, lease, expected))
         .await
         .map_err(|_| failed("native_playback_worker_failed"))?
         .map_err(failed)
@@ -685,3 +695,12 @@ mod native_tests {
         assert_eq!(&t[10..11], "T");
     }
 }
+
+#[cfg(test)] mod jarvis_guard_tests {
+ use super::*;
+ #[test] fn approval_guard_distinguishes_missing_and_explicit_idle(){let raw=json!({"session_id":"one"});assert!(check_expected(&raw,None).is_ok());assert!(check_expected(&raw,Some(&Value::Null)).is_err());assert!(check_expected(&raw,Some(&json!("one"))).is_ok());assert!(check_expected(&raw,Some(&json!("two"))).is_err());}
+}
+
+fn check_expected(snapshot:&Value,expected:Option<&Value>)->Result<(),String>{if let Some(session)=expected{if !session.is_null()&&!session.is_string(){return Err("invalid_expected_session".into())}if snapshot["session_id"]!=*session{return Err("expected_session_changed".into())}}Ok(())}
+pub fn request_uuid()->Result<String,String>{new_uuid()}
+pub async fn open(manager:Arc<PlayerManager>,app:AppHandle,paths:BridgePaths,gateway:WebDavGatewayManager,work_id:Option<Value>,episode_id:Option<Value>,media_file_id:Option<Value>)->Result<Value,AppErrorPayload>{open_guarded(manager,app,paths,gateway,work_id,episode_id,media_file_id,None).await}

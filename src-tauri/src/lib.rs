@@ -1079,12 +1079,14 @@ async fn play_launch(
     work_id: Option<serde_json::Value>,
     episode_id: Option<serde_json::Value>,
     media_file_id: Option<serde_json::Value>,
+    expected_session_id: Option<serde_json::Value>,
 ) -> Result<serde_json::Value, AppErrorPayload> {
     let backend = std::fs::read_to_string(&paths.player_config).ok()
         .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
         .and_then(|config| config["backend"].as_str().map(str::to_owned));
     if backend.as_deref() != Some("potplayer") {
-        return lumora_player::open(manager.inner().clone(), app, owned_paths(&paths), gateway.inner().clone(), work_id, episode_id, media_file_id).await;
+        let expected=match expected_session_id{None=>None,Some(v) if v.as_object().is_some_and(|o|o.len()==1&&o.contains_key("sessionId"))=>Some(v["sessionId"].clone()),_=>return Err(AppErrorPayload::internal("invalid_expected_session"))};
+        return lumora_player::open_guarded(manager.inner().clone(), app, owned_paths(&paths), gateway.inner().clone(), work_id, episode_id, media_file_id,expected).await;
     }
     launch_playback(
         owned_paths(&paths),
@@ -1848,6 +1850,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
                         launch_app.state::<player::WebDavGatewayManager>(),
                         Some(serde_json::json!(request.work)), None,
                         Some(serde_json::json!(request.media)),
+                        None,
                     ).await;
                     let body = match &result {
                         Ok(value) => {

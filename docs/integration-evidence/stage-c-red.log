@@ -1,0 +1,63 @@
+   Compiling app v1.1.1 (D:\MyCinema.worktrees\lumora-jarvis-integration\src-tauri)
+error[E0425]: cannot find function `project` in this scope
+  --> src\jarvis\player_api.rs:14:255
+   |
+14 | ..._sec":80.0,"volume":23.0},"updated_at":9});let v=project(&raw,true);assert_eq!(v["position"],12.5);assert_eq!(v["media"]["title"]...
+   |                                                     ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `project` in this scope
+  --> src\jarvis\player_api.rs:15:63
+   |
+15 |  #[test] fn external_playback_never_invents_telemetry(){let v=project(&json!({"state":"playing","engine":{"position_sec":22}}),false...
+   |                                                               ^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `classify` in this scope
+  --> src\jarvis\player_api.rs:16:71
+   |
+16 |  #[test] fn native_timeout_is_unknown_not_failed_success(){assert_eq!(classify("playback_control_timeout"),"outcome_unknown");assert...
+   |                                                                       ^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `classify` in this scope
+  --> src\jarvis\player_api.rs:16:138
+   |
+16 | ...control_timeout"),"outcome_unknown");assert_eq!(classify("stale_or_invalid_session"),"stale_session");}
+   |                                                    ^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `verified` in this scope
+  --> src\jarvis\player_api.rs:17:54
+   |
+17 |  #[test] fn validates_real_control_result(){assert!(!verified("pause",&json!({}),&json!({"state":"playing","engine":{"pause":false}}...
+   |                                                      ^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `verified` in this scope
+  --> src\jarvis\player_api.rs:17:145
+   |
+17 | ...:"playing","engine":{"pause":false}})));assert!(verified("seek",&json!({"position_sec":20}),&json!({"engine":{"position_sec":20.0...
+   |                                                    ^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `check_expected` in this scope
+   --> src\lumora_player.rs:691:114
+    |
+691 | ...{let raw=json!({"session_id":"one"});assert!(check_expected(&raw,None).is_ok());assert!(check_expected(&raw,Some(&Value::Null))....
+    |                                                 ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `check_expected` in this scope
+   --> src\lumora_player.rs:691:157
+    |
+691 | ...!(check_expected(&raw,None).is_ok());assert!(check_expected(&raw,Some(&Value::Null)).is_err());assert!(check_expected(&raw,Some(...
+    |                                                 ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `check_expected` in this scope
+   --> src\lumora_player.rs:691:215
+    |
+691 | ...d(&raw,Some(&Value::Null)).is_err());assert!(check_expected(&raw,Some(&json!("one"))).is_ok());assert!(check_expected(&raw,Some(...
+    |                                                 ^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `check_expected` in this scope
+   --> src\lumora_player.rs:691:273
+    |
+691 | ...d(&raw,Some(&json!("one"))).is_ok());assert!(check_expected(&raw,Some(&json!("two"))).is_err());}
+    |                                                 ^^^^^^^^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `app` (lib test) due to 10 previous errors
