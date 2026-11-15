@@ -78,6 +78,7 @@ pub mod launcher;
 #[cfg(debug_assertions)]
 mod acceptance_play;
 mod playback_history;
+mod jarvis;
 mod lumora_player;
 mod native_player;
 // An explicit data root also isolates acceptance of the exact release binary.
@@ -804,6 +805,24 @@ fn run_host(paths: &BridgePaths, request: &str) -> Result<serde_json::Value, App
 }
 
 /// 把 `State` 里的路径拷成自有值 —— async command **不能**把 `State` 借用带进 `.await`。
+/// Bounded, cancellable transport for the read-only media domain command.
+/// Dropping the future kills the owned one-shot host; this never launches mutations.
+async fn dispatch_media_query(paths: BridgePaths,args: serde_json::Value)->Result<serde_json::Value,String>{
+    let mut cmd=tokio::process::Command::new(&paths.node_bin);
+    #[cfg(windows)]
+    cmd.creation_flags(CREATE_NO_WINDOW);
+    for flag in paths.node_flags.split_whitespace(){cmd.arg(flag);}
+    cmd.arg(&paths.host).arg(serde_json::json!({"cmd":"media_library_query","args":args}).to_string())
+       .env("LUMORA_DB_PATH",&paths.db_path).env("LUMORA_MIGRATIONS_DIR",&paths.migrations_dir)
+       .kill_on_drop(true);
+    let out=cmd.output().await.map_err(|_|"ipc_failed")?;
+    if out.stdout.len()>2*1024*1024{return Err("ipc_failed".into())}
+    let v:serde_json::Value=serde_json::from_slice(&out.stdout).map_err(|_|"ipc_failed")?;
+    if v["ok"]==true{Ok(v["data"].clone())}else{
+        Err(match v["error"]["code"].as_str(){Some("validation_failed")=>"validation_failed",Some("not_found")=>"not_found",_=>"ipc_failed"}.into())
+    }
+}
+
 fn owned_paths(paths: &BridgePaths) -> BridgePaths {
     BridgePaths {
         node_bin: paths.node_bin.clone(),
@@ -1698,6 +1717,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
         //     ③ ★ 媒体入口第一批 `S-3`（2026-10-01）⇒ ＋`library_scan`（§4.2，本批最后一条）。
         //     ⛔ `scan_status`／`source_delete`／`library_delete` 仍不注册（`U-3`／`U-6`）。
         .invoke_handler(tauri::generate_handler![
+            jarvis::jarvis_action, jarvis::jarvis_chat,
             channel_list,
             channel_data,
             work_scope,
@@ -1812,6 +1832,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             scheduler.start(app.handle().clone(), node_path.clone(), default_node_flags(), host_path.clone(),
                 db_path.to_string_lossy().into_owned(), mig_dir.clone());
             app.manage(scheduler);
+            jarvis::setup(app.handle()).map_err(std::io::Error::other)?;
 
             // One explicit, fail-closed isolated trigger; use the registered Rust
             // command bodies, including the exact original-event retry. This does

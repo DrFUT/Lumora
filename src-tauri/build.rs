@@ -15,7 +15,7 @@ fn main() {
   tauri_build::try_build(
     tauri_build::Attributes::new().app_manifest(
       tauri_build::AppManifest::new().commands(&[
-        "channel_list",
+        "jarvis_action", "jarvis_chat", "channel_list",
         "channel_data",
         "work_scope",
         "work_hero",

@@ -39,7 +39,7 @@ import type {
   WorkBundle, CollectionBundle, SectionBundle, ChannelTree, LibraryStats,
 } from './aggregation.ts';
 import {
-  loadChannelTree, loadFeaturedWorks, loadContinueWorks, loadRecentWorks, loadCollectionItems,
+  loadSearchedWorks, loadChannelTree, loadFeaturedWorks, loadContinueWorks, loadRecentWorks, loadCollectionItems,
   loadWorksByPredicate, loadAlbums, loadChannels, countLibraryStats, loadSection, loadTmdbImageUrls, loadTmdbStillUrls, channelHasOrganization, loadDetailPresentation,
 } from './aggregation.ts';
 import type { CompiledPredicate } from './aggregation.ts';
@@ -920,4 +920,12 @@ export function subjectOf(w: UiWork): 'left' | 'center' | 'right' {
 
 export function layoutFor(w: UiWork): 'left' | 'center' | 'right' {
   return subjectOf(w);
+}
+
+export function searchWorks(db: Parameters<typeof loadWorksByPredicate>[0], args: {query:string;kind?:string;genre?:string;limit:number}): UiWork[] {
+ const all = [];
+ if(args.kind)all.push({f:"kind",op:"eq" as const,v:args.kind});
+ if(args.genre)all.push({f:"genres",op:"has_any" as const,v:[args.genre]});
+ const bundles=loadSearchedWorks(db,compilePredicate({all,any:[],sort:[]}),args.query,args.limit);
+ return toWorks(bundles,contextFor(db,bundles));
 }

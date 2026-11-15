@@ -735,3 +735,9 @@ export function loadTmdbStillUrls(db: Db, bundles: WorkBundle[]): Map<number, st
   }
   return stills;
 }
+
+/** Literal title substring matching; domain filters are applied before LIMIT. */
+export function loadSearchedWorks(db: Db, predicate: CompiledPredicate, query: string, limit: number): WorkBundle[] {
+ const p = {sql: `(${predicate.sql}) AND (instr(lower(work.title), lower(?)) > 0 OR instr(lower(coalesce(work.original_title, '')), lower(?)) > 0)`, params: [...predicate.params, query, query]};
+ return loadWorksByPredicate(db,p,{limit,newestFirst:true});
+}

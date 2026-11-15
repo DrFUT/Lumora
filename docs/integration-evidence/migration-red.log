@@ -1,0 +1,147 @@
+✖ search filters in database before limit and returns only safe domain projection (169.82ms)
+✖ kind and exact genre filtering use actual library data (43.0348ms)
+✔ rejects invalid query {"limit":0} (44.0471ms)
+✔ rejects invalid query {"limit":21} (41.785ms)
+✔ rejects invalid query {"limit":1.5} (42.9916ms)
+✔ rejects invalid query {"query":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (44.8445ms)
+✔ rejects invalid query {"query":1} (40.9948ms)
+✔ rejects invalid query {"kind":"all"} (41.0821ms)
+✔ rejects invalid query {"sql":"DROP TABLE work"} (40.0761ms)
+✔ rejects invalid query {"genre":[]} (41.7562ms)
+✖ detail excludes deleted works and mismatched kind; reports absence explicitly (42.7786ms)
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\MyCinema.worktrees\lumora-jarvis-integration\jarvis\lumora-bridge.js' imported from D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\navigation-guard.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at node:internal/modules/esm/loader:636:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:362:14) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///D:/MyCinema.worktrees/lumora-jarvis-integration/jarvis/lumora-bridge.js'
+}
+
+Node.js v24.21.0
+✖ tests\jarvis\navigation-guard.test.mjs (72.2999ms)
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\MyCinema.worktrees\lumora-jarvis-integration\jarvis\state.js' imported from D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\state.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///D:/MyCinema.worktrees/lumora-jarvis-integration/jarvis/state.js'
+}
+
+Node.js v24.21.0
+✖ tests\jarvis\state.test.mjs (77.107ms)
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'D:\MyCinema.worktrees\lumora-jarvis-integration\jarvis\task-ui.js' imported from D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\task-ui.test.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///D:/MyCinema.worktrees/lumora-jarvis-integration/jarvis/task-ui.js'
+}
+
+Node.js v24.21.0
+✖ tests\jarvis\task-ui.test.mjs (82.2624ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 8
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 918.9784
+
+✖ failing tests:
+
+test at tests\jarvis\media-library.test.mjs:12:1
+✖ search filters in database before limit and returns only safe domain projection (169.82ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/media-library.test.mjs:18:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\jarvis\media-library.test.mjs:23:1
+✖ kind and exact genre filtering use actual library data (43.0348ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/media-library.test.mjs:29:52)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\jarvis\media-library.test.mjs:34:1
+✖ detail excludes deleted works and mismatched kind; reports absence explicitly (42.7786ms)
+  TypeError: Cannot read properties of undefined (reading 'item')
+      at TestContext.<anonymous> (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/media-library.test.mjs:35:120)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at tests\jarvis\navigation-guard.test.mjs:1:1
+✖ tests\jarvis\navigation-guard.test.mjs (72.2999ms)
+  'test failed'
+
+test at tests\jarvis\state.test.mjs:1:1
+✖ tests\jarvis\state.test.mjs (77.107ms)
+  'test failed'
+
+test at tests\jarvis\task-ui.test.mjs:1:1
+✖ tests\jarvis\task-ui.test.mjs (82.2624ms)
+  'test failed'

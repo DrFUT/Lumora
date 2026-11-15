@@ -30,6 +30,7 @@ import { pathToFileURL } from 'node:url';
 import { openDb, type Db, type OpenOptions } from '../repository/db.ts';
 import { seedSystemChannels } from '../repository/channel.ts';
 import * as A from './adapter.ts';
+import {validateMediaQuery,queryMediaLibrary} from './media_library.ts';
 import { personalLibrary } from './personal_library.ts';
 import { browseCatalog } from './catalog_service.ts';
 import { resolvePlayableLocationAsync, failureCode } from './playback_location.ts';
@@ -253,6 +254,11 @@ export function handle(raw: unknown, opts: HostOptions = {}): IpcResponse {
   let db: Db | null = opts.db ?? null;
   try {
     switch (req.cmd) {
+      case 'media_library_query': {
+        try { validateMediaQuery(args); } catch { return fail('validation_failed','Invalid media library query'); }
+        if (!db) db = openHostDb(opts.dbPath ?? process.env.LUMORA_DB_PATH ?? ':memory:');
+        return {ok:true,data:queryMediaLibrary(db,args)};
+      }
       case 'personal_library': {
         if (!db) db = openHostDb(opts.dbPath ?? process.env.LUMORA_DB_PATH ?? ':memory:');
         return personalLibrary(db, args.request);

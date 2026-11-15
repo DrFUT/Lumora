@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0d13">
+  <title>Jarvis · Lumora Desktop</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="stage2.css"><link rel="stylesheet" href="integration.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">J</span><span><b>JARVIS</b><small>LUMORA DESKTOP</small></span></div>
+      <div class="topbar-actions"><span class="connection"><i></i> Rust Core</span><button id="quickButton" class="icon-button" aria-label="打开快速面板">⌘</button><button id="settingsButton" class="icon-button" aria-label="打开设置">⚙</button></div>
+    </header>
+
+    <main class="workspace">
+      <aside class="conversation-rail" aria-label="对话导航">
+        <button id="newConversation" class="new-conversation"><span>＋</span> 新建对话</button>
+        <div class="rail-label"><span>最近对话</span><span id="conversationCount">0</span></div>
+        <div id="conversationList" class="conversation-list"></div>
+        <div class="rail-footer"><div class="mini-status"><span class="status-orb"></span><div><b>Jarvis 在线</b><small>Rust Jarvis Core</small></div></div><button id="companionToggle" class="rail-link">隐藏 Companion</button></div>
+      </aside>
+
+      <section class="assistant-panel" aria-label="Jarvis 助手中心">
+        <div class="assistant-header"><div><p class="eyebrow">ASSISTANT CORE / 01</p><h1 id="conversationTitle">新对话</h1></div><div class="toolbar"><button id="renameConversation" type="button">重命名</button><button id="deleteConversation" type="button">删除</button></div><div id="activityBadge" class="activity-badge"><i></i><span>就绪</span></div></div>
+        <div id="messageList" class="message-list" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state"><div class="empty-orbit"><span></span><b>J</b></div><h2>让我们从一个问题开始</h2><p>配置模型后，即可在这里多轮对话。可以搜索私人片库、查看详情并跳转到 Lumora。</p><div class="suggestions"><button data-suggestion="帮我整理一下今天的观影计划">整理今天的观影计划</button><button data-suggestion="我想找一部节奏慢一点的电影">找一部节奏舒缓的电影</button><button data-suggestion="告诉我 Jarvis 现在能做什么">了解 Jarvis 能力</button></div></div>
+        <form id="composer" class="composer"><textarea id="messageInput" rows="1" placeholder="和 Jarvis 说点什么…" aria-label="消息输入"></textarea><div class="composer-footer"><span>Enter 发送 · Shift + Enter 换行</span><div><button id="stopButton" type="button" class="stop-button" hidden>停止生成</button><button class="send-button" type="submit" aria-label="发送消息">↑</button></div></div></form>
+        <p id="appStatus" role="status" class="status-line"></p><p class="prototype-note">Jarvis Core 管理会话与窗口；模型连接由设置中的 Provider 控制</p>
+      </section>
+
+      <aside class="insight-panel" aria-label="Jarvis 状态">
+        <div class="insight-head"><span>JARVIS STATUS</span><button id="hideCompanion" class="subtle-button" aria-label="隐藏 Companion">×</button></div>
+        <div id="companionCard" class="companion-card"><div id="companion" class="companion" role="button" tabindex="0" aria-label="Jarvis Companion，点击打开助手"><div id="pixelCharacter" class="pixel-character" aria-hidden="true"></div><span class="companion-halo"></span></div><div class="companion-copy"><b id="companionStateLabel">待机中</b><span id="companionStatus">随时可以开始对话</span></div><label class="pin-control"><input id="pinnedInput" type="checkbox" checked><span>保持在桌面角落</span></label></div>
+        <div class="insight-section"><div class="section-title">当前能力</div><div class="capability-list"><span><i class="cap-dot violet"></i>对话与整理</span><span><i class="cap-dot cyan"></i>真实片库查询</span><span><i class="cap-dot amber"></i>技能系统 <em>预留</em></span></div></div>
+        <div class="insight-section system-card"><div class="section-title">系统状态</div><div class="system-row"><span>模型连接</span><b id="modelStatus">未配置</b></div><div class="system-row"><span>记忆服务</span><b>未启用</b></div><div class="system-row"><span>Lumora 连接</span><b id="lumoraConnection">连接中</b></div></div>
+        <button id="openSettingsCard" class="settings-card"><span class="settings-glyph">◌</span><span><b>Jarvis 设置</b><small>显示、主题与状态偏好</small></span><span>›</span></button>
+      </aside>
+    </main>
+  </div>
+
+  <section id="quickPanel" class="overlay-panel" hidden><div class="overlay-scrim" data-close-overlay></div><div class="quick-dialog"><button class="dialog-close" data-close-overlay>×</button><p class="eyebrow">QUICK PANEL</p><h2>快速唤起 Jarvis</h2><p>从这里开始一个轻量问题，然后回到助手中心继续。</p><p id="quickStatus"></p><form id="quickForm"><input id="quickInput" placeholder="快速输入…" autocomplete="off"><button>发送</button></form><button id="quickReturn" class="text-action">返回助手中心</button></div></section>
+
+  <section id="settingsPanel" class="overlay-panel" hidden><div class="overlay-scrim" data-close-overlay></div><div class="settings-dialog"><button class="dialog-close" data-close-overlay>×</button><p class="eyebrow">JARVIS SETTINGS</p><h2>偏好设置</h2><p class="dialog-lede">这些设置只属于 Jarvis 原型，不会修改 Lumora 的媒体库。</p><div class="setting-row"><span><b>显示 Companion</b><small>在 Lumora 或 Windows 桌面显示角色</small></span><input id="showCompanionInput" type="checkbox" checked></div><div class="setting-row"><span><b>显示状态文字</b><small>在角色下方显示当前状态</small></span><input id="showStatusInput" type="checkbox" checked></div><div class="setting-row"><span><b>减少动画</b><small>降低状态切换与背景动效</small></span><input id="reduceMotionInput" type="checkbox"></div><div class="setting-row"><label for="displayMode">Companion 形态</label><select id="displayMode"><option value="embedded">Lumora 内嵌</option><option value="floating">桌面悬浮</option><option value="hidden">隐藏</option></select></div><div class="setting-row"><label for="backgroundInput">关闭主窗口后保留 Companion</label><input id="backgroundInput" type="checkbox"></div><div class="setting-row"><label for="topmostInput">悬浮窗置顶</label><input id="topmostInput" type="checkbox"></div><div class="setting-row"><label for="stateSelect">角色状态</label><select id="stateSelect"><option value="idle">待机</option><option value="listening">倾听</option><option value="thinking">思考</option><option value="speaking">交流</option><option value="working">工作</option><option value="sleeping">休息</option></select></div><div class="setting-row provider-form"><label>Provider<select id="providerInput"><option value="openai-compatible">OpenAI-compatible</option></select></label><label>Base URL<input id="baseUrlInput" type="url" placeholder="https://api.example.com"></label><label>Model ID<input id="modelIdInput" placeholder="gpt-4o-mini"></label><label>请求超时（5–600 秒）<input id="timeoutInput" type="number" min="5" max="600" value="60"></label><label>API Key<input id="apiKeyInput" type="password" autocomplete="off" placeholder="只写入 Windows 安全存储"></label><div class="toolbar"><button id="saveProvider" type="button">保存模型配置</button><button id="testProvider" type="button">测试真实连接</button><button id="clearProvider" type="button">清除配置</button></div><p id="providerStatus" class="status-line" role="status"></p></div><div class="setting-row"><span><b>主题氛围</b><small>Jarvis 的界面色彩</small></span><select id="themeInput"><option value="midnight">午夜蓝</option><option value="dusk">暮色紫</option></select></div><div class="settings-footer"><span>Jarvis Desktop · Stage 3</span><button id="openLumora" type="button">打开 Lumora</button><button id="exitApp" type="button">退出应用</button><button data-close-overlay>完成</button></div></div></section>
+  <dialog id="conversationDialog"><form id="conversationForm"><h2 id="conversationDialogTitle"></h2><input id="titleInput" maxlength="200" aria-label="对话名称"><div class="toolbar"><button type="button" id="cancelConversationEdit">取消</button><button type="submit">确认</button></div></form></dialog><script type="module" src="app.js"></script>
+</body>
+</html>

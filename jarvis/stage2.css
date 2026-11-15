@@ -1,0 +1,24 @@
+[hidden]{display:none!important}
+html[data-theme=dusk]{--bg:#160e1c;--surface:#211629;--surface-2:#302034;--violet:#df9cae}
+html[data-theme=dusk] .app-shell{background:radial-gradient(circle at 75% 15%,#6e345b33,transparent 40%),#160e1c}
+.reduce-motion *,.reduce-motion *:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.companion.working .pixel-character{animation:float .65s infinite}.companion.idle .pixel-character{animation:float 3s infinite}
+.floating-body{background:transparent!important;overflow:hidden;min-height:0}
+.floating-shell{padding:4px;text-align:center;background:transparent;color:#e7e3ff}
+.floating-shell .companion{height:135px;border-radius:60px;background:radial-gradient(ellipse,#33235488,transparent 70%)}
+.floating-shell .pixel-character{margin:auto}
+#floatingStatus{font-size:11px;text-shadow:0 1px 4px black;margin:4px}
+.floating-actions{display:flex;justify-content:center;gap:2px;border-radius:10px;background:#14131dee;padding:4px}
+.floating-actions button{font-size:10px;padding:5px 4px}
+.floating-shell small{font-size:9px;color:#ffb5af}
+.toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.toolbar button{padding:6px 9px;font-size:11px;color:#c0b5f4;border:1px solid var(--line);border-radius:7px}
+.status-line{min-height:20px;color:#efb98b;font-size:11px;margin:10px 0}
+.provider-form{display:grid;gap:10px}.provider-form label{display:grid;gap:5px;color:var(--muted);font-size:11px}
+.provider-form input,.provider-form select{background:#090d16;border:1px solid var(--line);border-radius:7px;padding:9px;min-width:0}
+.settings-dialog{max-height:90vh;overflow:auto}.message-content{color:#e4e7f2!important;overflow-wrap:anywhere}.message-list{flex:1;min-height:0}
+@media(max-width:1050px){.insight-panel{display:block;position:fixed;right:10px;top:75px;width:230px;max-height:70vh;overflow:auto;z-index:3;background:#10131cf5}.insight-panel:not(:focus-within):not(:hover){display:none}.workspace{grid-template-columns:200px minmax(0,1fr)}}
+
+#conversationDialog{background:#141722;color:#e8e5fa;border:1px solid #51466d;border-radius:16px;padding:28px;max-width:440px;width:80vw}#conversationDialog::backdrop{background:#050710bb}#titleInput{width:100%;margin:15px 0;background:#090d16;border:1px solid #51466d;padding:12px;border-radius:8px}#conversationDialog .toolbar{justify-content:flex-end}.setting-row select,.setting-row input[type=number]{color:inherit;background:#161926;border:1px solid #3b3550;border-radius:7px;padding:8px;max-width:210px}.settings-footer{display:flex;flex-wrap:wrap;gap:8px}#appStatus{min-height:18px;margin:0 40px}button:disabled{opacity:.4;cursor:default}.floating-body::before{display:none!important}.floating-body{min-width:0!important}html:has(.floating-body){background:transparent!important}html:has(.floating-body)::before{display:none!important}
+
+/* Bound the grid track so long conversations scroll inside the message list. */
+html,body{height:100%;overflow:hidden}.app-shell{height:100vh}.workspace{grid-template-rows:minmax(0,1fr)}.assistant-panel,.conversation-rail,.insight-panel{min-height:0;overflow:hidden}.assistant-header,.composer{flex-shrink:0}.assistant-header{gap:12px}.assistant-header>div:first-child{min-width:0;flex:1}.assistant-header h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.conversation-list{min-height:0}.message-list{overscroll-behavior:contain}

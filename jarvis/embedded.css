@@ -1,0 +1,9 @@
+#jarvisEmbedded{position:fixed;right:24px;bottom:24px;width:110px;z-index:70;background:rgba(15,18,29,.85);border:1px solid #7664af55;border-radius:16px;padding:8px;color:#e8e4ff}
+#jarvisEmbedded[hidden],#jarvisLauncher[hidden]{display:none!important}
+#jarvisEmbedded .companion{height:84px;display:grid;place-items:center;cursor:pointer}
+#jarvisEmbedded .pixel-character{display:grid;grid-template-columns:repeat(7,6px);grid-template-rows:repeat(7,6px);gap:2px}
+#jarvisEmbedded .pixel{width:6px;height:6px;border-radius:1px}#jarvisEmbedded .lit{background:#ac9bff}#jarvisEmbedded .eye{background:#fff}#jarvisEmbedded .core{background:#70d8e5}
+#jarvisEmbedded nav{display:flex;gap:3px;justify-content:center}#jarvisEmbedded button{font:10px "Segoe UI",sans-serif;color:inherit;padding:4px;background:none;border:none;cursor:pointer}
+#jarvisEmbedded .thinking .pixel-character{animation:jarvisPulse .9s infinite}#jarvisEmbedded .speaking .pixel-character{animation:jarvisPulse .4s infinite}#jarvisEmbedded .sleeping{opacity:.45}#jarvisEmbedded .listening{filter:brightness(1.3)}#jarvisEmbedded .working .pixel-character{animation:jarvisPulse .65s infinite}
+#jarvisLauncher{position:fixed;right:24px;bottom:24px;z-index:70;width:36px;height:36px;background:#7360bb;color:white;border:0;border-radius:12px;cursor:pointer}
+@keyframes jarvisPulse{50%{transform:translateY(-4px);filter:brightness(1.4)}}@media(prefers-reduced-motion:reduce){#jarvisEmbedded *{animation:none!important}}.reduce-motion #jarvisEmbedded *{animation:none!important}

@@ -1,0 +1,477 @@
+     Locking 26 packages to latest Rust 1.90 compatible versions
+      Adding ahash v0.8.12
+      Adding cfg_aliases v0.2.2
+      Adding chacha20 v0.10.2
+      Adding cpufeatures v0.3.1
+      Adding fallible-iterator v0.3.0
+      Adding fallible-streaming-iterator v0.1.9
+      Adding hashbrown v0.14.5
+      Adding hashlink v0.9.1
+      Adding libsqlite3-sys v0.30.1
+      Adding lru-slab v0.1.3
+      Adding quinn v0.11.12
+      Adding quinn-proto v0.11.19
+      Adding quinn-udp v0.5.16
+      Adding rand v0.10.3
+      Adding rand_core v0.10.1
+      Adding rand_pcg v0.10.2
+      Adding reqwest v0.12.28 (available: v0.13.4)
+      Adding rusqlite v0.32.1
+      Adding ryu v1.0.23
+      Adding serde_urlencoded v0.7.1
+      Adding signal-hook-registry v1.4.8
+      Adding vcpkg v0.2.15
+      Adding wasm-streams v0.4.2
+      Adding webpki-roots v1.0.12
+      Adding zerocopy v0.8.63
+      Adding zerocopy-derive v0.8.63
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling windows-link v0.2.1
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling itoa v1.0.18
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling memchr v2.8.3
+   Compiling siphasher v1.0.4
+   Compiling utf8_iter v1.0.4
+   Compiling icu_properties_data v2.3.0
+   Compiling icu_normalizer_data v2.3.0
+   Compiling fastrand v2.5.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling bytes v1.12.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.14
+   Compiling zmij v1.0.23
+   Compiling smallvec v1.16.2
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling parking_lot_core v0.9.12
+   Compiling scopeguard v1.2.0
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling powerfmt v0.2.0
+   Compiling typeid v1.0.3
+   Compiling fnv v1.0.7
+   Compiling strsim v0.11.1
+   Compiling windows-sys v0.61.2
+   Compiling lock_api v0.4.14
+   Compiling phf_shared v0.13.1
+   Compiling deranged v0.5.8
+   Compiling winnow v1.0.4
+   Compiling ident_case v1.0.1
+   Compiling version_check v0.9.5
+   Compiling toml_writer v1.1.2+spec-1.1.0
+   Compiling erased-serde v0.4.10
+   Compiling regex-syntax v0.8.11
+   Compiling getrandom v0.4.3
+   Compiling equivalent v1.0.2
+   Compiling autocfg v1.5.1
+   Compiling new_debug_unreachable v1.0.6
+   Compiling web-time v1.1.0
+   Compiling hashbrown v0.17.1
+   Compiling libc v0.2.189
+   Compiling precomputed-hash v0.1.1
+   Compiling serde_json v1.0.151
+   Compiling alloc-no-stdlib v3.0.0
+   Compiling phf_generator v0.13.1
+   Compiling dunce v1.0.5
+   Compiling once_cell v1.21.4
+   Compiling base64 v0.23.1
+   Compiling cc v1.5.1
+   Compiling http v1.5.0
+   Compiling phf_codegen v0.13.1
+   Compiling toml_parser v1.1.3+spec-1.1.0
+   Compiling aho-corasick v1.1.5
+   Compiling quick-xml v0.42.0
+   Compiling alloc-stdlib v0.3.0
+   Compiling anyhow v1.0.104
+   Compiling indexmap v2.14.2
+   Compiling log v0.4.34
+   Compiling dtoa v1.0.11
+   Compiling percent-encoding v2.3.2
+   Compiling selectors v0.38.0
+   Compiling indexmap v1.9.3
+   Compiling tendril v0.5.1
+   Compiling ctor v1.0.13
+   Compiling bitflags v2.13.2
+   Compiling camino v1.2.6
+   Compiling glob v0.3.4
+   Compiling hashbrown v0.12.3
+   Compiling winapi-util v0.1.11
+   Compiling servo_arc v0.4.3
+   Compiling rustc-hash v2.1.3
+   Compiling brotli-decompressor v6.0.1
+   Compiling pin-project-lite v0.2.17
+   Compiling regex-automata v0.4.18
+   Compiling dtoa-short v0.3.5
+   Compiling bit-vec v0.8.0
+   Compiling schemars v0.8.22
+   Compiling form_urlencoded v1.2.2
+   Compiling time v0.3.55
+   Compiling dyn-clone v1.0.20
+   Compiling foldhash v0.2.0
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling vswhom-sys v0.1.3
+   Compiling parking_lot v0.12.5
+   Compiling same-file v1.0.6
+   Compiling bit-set v0.8.0
+   Compiling windows-strings v0.5.1
+   Compiling windows-result v0.4.1
+   Compiling option-ext v0.2.0
+   Compiling futures-core v0.3.32
+   Compiling simd-adler32 v0.3.10
+   Compiling crc32fast v1.5.2
+   Compiling ring v0.17.14
+   Compiling walkdir v2.5.0
+   Compiling generic-array v0.14.7
+   Compiling dirs-sys v0.5.0
+   Compiling windows-threading v0.2.1
+   Compiling heck v0.5.0
+   Compiling adler2 v2.0.1
+   Compiling string_cache v0.9.0
+   Compiling tracing-core v0.1.36
+   Compiling brotli v9.0.0
+   Compiling time-macros v0.2.32
+   Compiling zeroize v1.9.0
+   Compiling typenum v1.20.1
+   Compiling getrandom v0.2.17
+   Compiling base64 v0.22.1
+   Compiling crossbeam-utils v0.8.23
+   Compiling syn v3.0.6
+   Compiling syn v2.0.119
+   Compiling string_cache_codegen v0.6.1
+   Compiling dirs v7.0.0
+   Compiling miniz_oxide v0.9.1
+   Compiling raw-window-handle v0.6.2
+   Compiling untrusted v0.9.0
+   Compiling windows-targets v0.52.6
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling http-body v1.1.0
+   Compiling cookie v0.18.2
+   Compiling rustls-pki-types v1.15.0
+   Compiling slab v0.4.12
+   Compiling byteorder v1.5.0
+   Compiling httparse v1.10.1
+   Compiling futures-task v0.3.32
+   Compiling rustls v0.23.45
+   Compiling windows-sys v0.59.0
+   Compiling tracing v0.1.44
+   Compiling web_atoms v0.2.6
+   Compiling windows-version v0.1.7
+   Compiling try-lock v0.2.5
+   Compiling subtle v2.6.1
+   Compiling semver v1.0.28
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling serde_spanned v1.1.1
+   Compiling uuid v1.26.1
+   Compiling vswhom v0.1.0
+   Compiling flate2 v1.1.10
+   Compiling tower-service v0.3.3
+   Compiling bitflags v1.3.2
+   Compiling want v0.3.1
+   Compiling toml v1.1.6+spec-1.1.0
+   Compiling regex v1.13.1
+   Compiling rustc_version v0.4.1
+   Compiling futures-channel v0.3.32
+   Compiling cfb v0.14.0
+   Compiling cpufeatures v0.2.17
+   Compiling wry v0.57.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling crossbeam-channel v0.5.17
+   Compiling serde-untagged v0.1.9
+   Compiling png v0.17.16
+   Compiling tauri-runtime v2.12.0
+   Compiling atomic-waker v1.1.2
+   Compiling zerocopy v0.8.63
+   Compiling png v0.18.1
+   Compiling sync_wrapper v1.0.2
+   Compiling ahash v0.8.12
+   Compiling windows_x86_64_msvc v0.53.1
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.3
+   Compiling digest v0.10.7
+   Compiling tauri-runtime-wry v2.12.0
+   Compiling tower-layer v0.3.3
+   Compiling infer v0.22.0
+   Compiling sha2 v0.10.9
+   Compiling getrandom v0.3.4
+   Compiling muda v0.20.0
+   Compiling unicode-segmentation v1.13.3
+   Compiling ipnet v2.12.0
+   Compiling softbuffer v0.4.8
+   Compiling webpki-roots v1.0.12
+   Compiling pkg-config v0.3.33
+   Compiling futures-sink v0.3.32
+   Compiling vcpkg v0.2.15
+   Compiling tokio v1.53.1
+   Compiling ico v0.5.0
+   Compiling serde_derive_internals v0.29.1
+   Compiling synstructure v0.14.0
+   Compiling darling_core v0.24.1
+   Compiling window-vibrancy v0.8.1
+   Compiling http-body-util v0.1.4
+   Compiling mime v0.3.17
+   Compiling cfb v0.7.3
+   Compiling ryu v1.0.23
+   Compiling zip v4.6.1
+   Compiling fern v0.7.1
+   Compiling minisign-verify v0.2.5
+   Compiling windows-targets v0.53.5
+   Compiling fallible-iterator v0.3.0
+   Compiling windows-sys v0.60.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling winreg v0.55.0
+   Compiling tempfile v3.27.0
+   Compiling libsqlite3-sys v0.30.1
+   Compiling embed-resource v3.0.11
+   Compiling infer v0.19.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.3
+   Compiling zerovec-derive v0.11.6
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling cssparser-macros v0.7.1
+   Compiling serde_repr v0.1.21
+   Compiling phf_macros v0.13.1
+   Compiling derive_more-impl v2.1.1
+   Compiling schemars_derive v0.8.22
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+   Compiling futures-macro v0.3.32
+   Compiling webview2-com-macros v0.8.1
+   Compiling serialize-to-javascript-impl v0.1.2
+   Compiling tauri-winres v0.3.6
+   Compiling phf v0.13.1
+   Compiling zerofrom v0.1.8
+   Compiling windows-core v0.62.2
+   Compiling futures-util v0.3.32
+   Compiling derive_more v2.1.1
+   Compiling yoke v0.8.3
+   Compiling cssparser v0.37.0
+   Compiling webview2-com-sys v0.39.1
+   Compiling zerovec v0.11.8
+   Compiling zerotrie v0.2.5
+   Compiling markup5ever v0.39.0
+   Compiling windows-future v0.3.2
+   Compiling windows-collections v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling rustls-webpki v0.103.15
+   Compiling html5ever v0.39.0
+   Compiling darling_macro v0.24.1
+   Compiling tinystr v0.8.4
+   Compiling potential_utf v0.1.6
+   Compiling windows v0.62.2
+   Compiling icu_collections v2.3.0
+   Compiling hashbrown v0.14.5
+   Compiling darling v0.24.1
+   Compiling icu_locale_core v2.3.0
+   Compiling serde_with_macros v3.24.0
+   Compiling jsonptr v0.7.1
+   Compiling cargo-platform v0.1.9
+   Compiling plist v1.10.1
+   Compiling cargo_toml v1.0.1
+   Compiling dpi v0.1.2
+   Compiling keyboard-types v0.8.3
+   Compiling serialize-to-javascript v0.1.2
+   Compiling serde_urlencoded v0.7.1
+   Compiling dom_query v0.28.0
+   Compiling hashlink v0.9.1
+   Compiling cargo_metadata v0.19.2
+   Compiling json-patch v4.2.0
+   Compiling rusqlite v0.32.1
+   Compiling serde_with v3.24.0
+   Compiling icu_provider v2.3.1
+   Compiling icu_normalizer v2.3.0
+   Compiling icu_properties v2.3.0
+   Compiling hyper v1.10.1
+   Compiling tower v0.5.3
+   Compiling tokio-util v0.7.18
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling tokio-rustls v0.26.4
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling urlpattern v0.6.0
+   Compiling tower-http v0.6.11
+   Compiling hyper-util v0.1.20
+   Compiling tauri-utils v2.10.0
+   Compiling hyper-rustls v0.27.9
+   Compiling reqwest v0.13.4
+   Compiling reqwest v0.12.28
+   Compiling tauri-build v2.7.0
+   Compiling tauri-plugin v2.7.0
+   Compiling tauri-codegen v2.7.0
+   Compiling tauri v2.12.0
+   Compiling tauri-plugin-log v2.10.0
+   Compiling tauri-macros v2.7.0
+   Compiling tauri-plugin-updater v2.10.1
+   Compiling app v1.1.1 (D:\MyCinema.worktrees\lumora-jarvis-integration\src-tauri)
+   Compiling tao v0.37.1
+   Compiling webview2-com v0.39.1
+warning: function `window_event` is never used
+   --> src\jarvis\mod.rs:114:8
+    |
+114 | pub fn window_event(w: &tauri::Window, e: &tauri::WindowEvent) {
+    |        ^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `event` is never used
+   --> src\jarvis\windows.rs:143:8
+    |
+143 | pub fn event(window: &tauri::Window, event: &tauri::WindowEvent) {
+    |        ^^^^^
+
+warning: `GetProcessTimes` redeclared with a different signature
+   --> src\player_policy.rs:483:5
+    |
+483 | /     fn GetProcessTimes(
+484 | |         handle: *mut std::ffi::c_void,
+485 | |         creation: *mut u64,
+486 | |         exit: *mut u64,
+487 | |         kernel: *mut u64,
+488 | |         user: *mut u64,
+489 | |     ) -> i32;
+    | |_____________^ this signature doesn't match the previous declaration
+    |
+   ::: src\native_player\metrics.rs:54:9
+    |
+ 54 | /         fn GetProcessTimes(
+ 55 | |             process: *mut c_void,
+ 56 | |             creation: *mut FileTime,
+ 57 | |             exit: *mut FileTime,
+ 58 | |             kernel: *mut FileTime,
+ 59 | |             user: *mut FileTime,
+ 60 | |         ) -> i32;
+    | |_________________- `GetProcessTimes` previously declared here
+    |
+    = note: expected `unsafe extern "system" fn(*mut c_void, *mut FileTime, *mut FileTime, *mut FileTime, *mut FileTime) -> i32`
+               found `unsafe extern "system" fn(*mut c_void, *mut u64, *mut u64, *mut u64, *mut u64) -> i32`
+    = note: `#[warn(clashing_extern_declarations)]` on by default
+
+warning: `app` (lib test) generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 19s
+     Running unittests src\lib.rs (.integration-build\debug\deps\app_lib-059e9e55c28e0aa0.exe)
+
+running 112 tests
+test acceptance_play::tests::default_off_without_reading_environment ... ok
+test data_root_tests::accepts_explicit_absolute_directory ... ok
+test acceptance_play::tests::repeated_trigger_fails_before_io ... ok
+test acceptance_play::tests::incomplete_trigger_fails ... ok
+test acceptance_play::tests::explicit_isolation_required ... ok
+test data_root_tests::rejects_relative_and_empty_overrides ... ok
+test jarvis::capabilities::stage3_review_tests::task_context_preserves_real_ids_for_followup_intent ... ok
+test jarvis::capabilities::stage3_review_tests::task_context_is_scoped_and_redacted ... ok
+test jarvis::capabilities::tests::confirmation_expires_and_cannot_replay ... ok
+test acceptance_play::tests::invalid_identity_fails_before_io ... ok
+test jarvis::engine::tests::crud_and_busy_guards ... ok
+test jarvis::engine::tests::context_is_scoped_to_conversation_and_history_survives_switch ... ok
+test jarvis::capabilities::tests::task_restore_does_not_resume_effects ... ok
+test data_root_tests::default_keeps_normal_user_directory ... ok
+test jarvis::engine::tests::includes_current_turn_and_keeps_partial_on_cancel ... ok
+test jarvis::integration::tests::context_rejects_fake_tv_and_unknown_fields ... ok
+test jarvis::integration::tests::initial_context_does_not_claim_lumora_is_available ... ok
+test jarvis::capabilities::tests::intent_is_strict_not_executable_text ... ok
+test jarvis::integration::tests::stale_context_is_unavailable ... ok
+test jarvis::capabilities::tests::unknown_and_extra_fields_are_denied ... ok
+test jarvis::model::tests::hidden_restores_previous_carrier ... ok
+test jarvis::model::tests::unknown_display_is_rejected ... ok
+test jarvis::provider::byte_tests::malformed_and_model_error_are_normalized ... ok
+test jarvis::capabilities::tests::descriptors_have_closed_object_schemas ... ok
+test jarvis::capabilities::tests::schema_bounds_and_types ... ok
+test jarvis::provider::byte_tests::utf8_survives_each_possible_network_split ... ok
+test jarvis::capabilities::tests::ids_cannot_be_paths_or_commands ... ok
+test jarvis::model::tests::clamp_respects_negative_monitor_origin ... ok
+test jarvis::model::tests::context_skips_partial_and_bounds_history ... ok
+test jarvis::provider::tests::parses_crlf ... ok
+test jarvis::provider::tests::rejects_bad_endpoint ... ok
+test jarvis::provider::tests::bounds_unterminated_frame ... ok
+test jarvis::tasks::stage3_review_tests::irreversible_persist_failure_is_outcome_unknown ... ok
+test jarvis::tasks::stage3_review_tests::persist_failure_never_leaves_task_running ... ok
+test native_player::cinema_input::tests::polling_emits_only_keyboard_edges ... ok
+test lumora_player::native_tests::close_invalidates_a_resolving_open ... ok
+test native_player::metrics::tests::process_cpu_uses_elapsed_process_time_with_c01_clamp ... ok
+test lumora_player::native_tests::session_and_command_validation_precedes_dispatch ... ok
+test lumora_player::native_tests::uuids_and_utc_timestamps_satisfy_existing_history_envelope ... ok
+test native_player::history::tests::utc_validation_matches_calendar_overflow_and_midnight_rules ... ok
+test native_player::history::tests::canonical_numbers_preserve_js_thresholds_and_even_halfway_rounding ... ok
+test native_player::metrics::tests::nvidia_first_gpu_fields_retain_percent_and_megabyte_units ... ok
+test native_player::queued_window::tests::cancelled_queue_never_creates_windows ... ok
+test native_player::cinema_input::tests::visible_controls_with_native_host_focus_still_route_shortcuts ... ok
+test native_player::queued_window::tests::dropped_receiver_rolls_back_created_windows ... ok
+test native_player::queued_window::tests::successful_delivery_keeps_windows ... ok
+test native_player::queued_window::tests::timeout_during_creation_rolls_back ... ok
+test native_player::windows::focus_tests::hidden_or_background_overlay_never_steals_focus ... ok
+test native_player::metrics::tests::cached_samples_and_disposal_do_not_wait_for_next_telemetry_interval ... ok
+test player::tests::all_levels_miss_yields_not_found ... ok
+test player::tests::local_file_uri_decodes_windows_path_without_losing_unicode_or_special_chars ... ok
+test player::tests::malformed_local_file_uri_is_rejected ... ok
+test player::tests::remote_media_url_is_passed_through_unchanged ... ok
+test player::tests::manual_hit_takes_priority ... ok
+test player::tests::launch_bogus_exe_reports_failed ... ok
+test player_policy::tests::cleanup_policy_has_no_termination_or_name_wide_command_path ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::cleanup_refuses_pid_creation_path_args_and_parent_mismatches ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player::tests::unc_file_uri_keeps_server_and_share_as_windows_path ... ok
+test player_policy::tests::default_policy_keeps_manual_selection_and_original_adapter_arguments ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::default_policy_still_passes_missing_or_malformed_config_to_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::even_matching_child_identity_cannot_authorize_window_cleanup ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::executable_cannot_be_rewritten_between_hash_and_spawn ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::explicit_stub_launch_records_exact_path_hash_argv_and_handle_identity ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player::tests::scan_can_find_real_potplayer ... ok
+test player_policy::tests::injected_spawn_failure_has_no_success_record_or_discovery_fallback ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::invalid_pe_rejects_before_spawn_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::invalid_uri_does_not_spawn_and_retains_error_record ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::junction_in_executable_ancestry_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::pre_spawn_audit_failure_refuses_to_call_spawn ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::same_path_preexisting_process_is_not_owned_by_this_run ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_directory_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_empty_player_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_flag_errors_do_not_call_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_invalid_hash_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_legacy_wrong_key_cannot_reenter_real_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_malformed_config_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_missing_hash_baseline_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_missing_player_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_nonexistent_player_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_relative_player_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_unreadable_config_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_wrong_hash_rejects_and_records_measured_identity ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::unavailable_audit_directory_fails_before_any_spawn_or_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test updater_tests::manifest_requires_a_well_formed_sha256_field ... ok
+test updater_tests::signed_release_version_must_match_exactly_once ... ok
+test updater_tests::payload_hash_is_checked_against_the_downloaded_bytes ... ok
+test native_player::queued_window::handshake_tests::expired_receiver_cannot_accept_a_buffered_window_result ... ok
+test native_player::metrics::tests::real_process_cpu_clock_is_monotonic_for_this_pid ... ok
+test launcher::tests::incomplete_directory_never_selected ... ok
+test launcher::tests::failed_persistence_keeps_recovery_and_generation ... ok
+test launcher::tests::edited_checksum_and_invalid_versions_are_rejected ... ok
+test launcher::tests::interrupted_switch_is_quarantined ... ok
+test player::tests::config_roundtrip ... ok
+test jarvis::store::migration_tests::refuses_future_version_without_changing_it ... ok
+test launcher::tests::corrupt_latest_uses_previous_both_corrupt_stop ... ok
+test jarvis::credentials::tests::fixture_roundtrip ... ok
+test jarvis::store::migration_tests::migration_failure_rolls_back_schema ... ok
+test launcher::tests::failed_atomic_replace_preserves_both_commits ... ok
+test launcher::tests::alternating_slots_keep_previous_commit ... ok
+test jarvis::configuration_tests::database_failure_keeps_previous_endpoint_and_key ... ok
+test launcher::tests::sealed_payload_detects_missing_changed_and_extra_files ... ok
+test jarvis::store::tests::transaction_order_recovery_and_cascade ... ok
+test jarvis::store::migration_tests::migrates_v1_without_losing_messages ... ok
+test player::tests::manual_miss_falls_through_not_manual ... ok
+test launcher::tests::payload_repair_retains_old_bytes_and_recovers_interrupted_rename ... ok
+test acceptance_play::tests::isolation_strict_config_and_output_are_enforced ... ok
+test native_player::metrics::tests::slow_gpu_process_is_terminated_within_the_probe_deadline ... ok
+test player::tests::webdav_gateway_starts_on_loopback_and_is_owned_by_manager ... ok
+test player::tests::player_exit_releases_only_its_gateway ... ok
+test playback_history::tests::production_identity_failure_never_launches_or_writes_a_started_receipt ... ok
+test playback_history::tests::production_launch_ipc_preserves_selected_identity_and_replays_receipt ... ok
+test playback_history::tests::production_launch_reports_database_failure_and_retries_unchanged_event ... ok
+
+test result: ok. 86 passed; 0 failed; 26 ignored; 0 measured; 0 filtered out; finished in 10.64s
+
