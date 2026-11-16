@@ -1,0 +1,22 @@
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:55:59] "GET /index.html HTTP/1.1" 200 -
+
+Running 1 test using 1 worker
+
+(node:20060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] "GET /player-integration.js HTTP/1.1" 200 -
+CONSOLE_ERROR Failed to load resource: the server responded with a status of 404 (File not found)
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [16/Nov/2026 15:56:01] "GET /app.js HTTP/1.1" 200 -
+CONSOLE_ERROR Failed to load resource: net::ERR_FAILED
+  ok 1 [chromium] › tests\integration-detail-diagnostic.spec.ts:52:5 › cast, external collection navigation and Escape returns through detail history (4.9s)
+
+  1 passed (8.8s)

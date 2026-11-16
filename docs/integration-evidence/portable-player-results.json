@@ -1,0 +1,404 @@
+{
+  "exe": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\integration\\Lumora-Jarvis-1.1.2-dev-51b7c6b2cf79\\app.exe",
+  "sha256": "51b7c6b2cf79091160e61195d5a471b42ff9955e78fa86d1fb6145291f959a28",
+  "dataDir": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\.integration-runtime\\player-eVB67j",
+  "fixture": "LOCAL SSE ONLY; external AI NOT TESTED",
+  "checks": [
+    {
+      "name": "live Desktop and observed idle",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "raw player IPC remains restricted",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "actual Lumora library query",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "actual Desktop detail navigation",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Desktop home navigation",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "same-process libmpv actual video",
+      "status": "PASS",
+      "detail": {
+        "raw": {
+          "context": {
+            "episode_id": null,
+            "media_file_id": 1,
+            "work_id": 1,
+            "work_kind": "movie"
+          },
+          "engine": {
+            "aid": "no",
+            "audio_codec": null,
+            "audio_device": "auto",
+            "audio_params": {},
+            "current_ao": null,
+            "current_vo": "gpu",
+            "decoder_logs": [],
+            "duration_sec": 90,
+            "hwdec_current": "no",
+            "pause": false,
+            "position_sec": 0.083333,
+            "sid": "no",
+            "speed": 1,
+            "tracks": [
+              {
+                "albumart": false,
+                "codec": "mpeg4",
+                "codec-desc": "MPEG-4 part 2",
+                "codec-profile": "Simple Profile",
+                "commentary": false,
+                "decoder": "mpeg4",
+                "decoder-desc": "MPEG-4 part 2",
+                "default": true,
+                "demux-bitrate": 3254834,
+                "demux-duration": 90,
+                "demux-fps": 24,
+                "demux-par": 1,
+                "dependent": false,
+                "external": false,
+                "ff-index": 0,
+                "forced": false,
+                "hearing-impaired": false,
+                "id": 1,
+                "image": false,
+                "main-selection": 0,
+                "metadata": {
+                  "encoder": "Lavc63.1.102 mpeg4",
+                  "handler_name": "VideoHandler",
+                  "language": "und"
+                },
+                "original": false,
+                "selected": true,
+                "src-id": 1,
+                "type": "video",
+                "visual-impaired": false
+              }
+            ],
+            "video_codec": "MPEG-4 part 2",
+            "video_params": {
+              "alpha": "none",
+              "aspect": 1.777778,
+              "aspect-name": "16:9",
+              "average-bpp": 12,
+              "chroma-location": "mpeg2/4/h264",
+              "colorlevels": "limited",
+              "colormatrix": "bt.601",
+              "crop-h": 540,
+              "crop-w": 960,
+              "crop-x": 0,
+              "crop-y": 0,
+              "dh": 540,
+              "dw": 960,
+              "gamma": "bt.1886",
+              "h": 540,
+              "light": "display",
+              "par": 1,
+              "pixelformat": "yuv420p",
+              "primaries": "bt.709",
+              "rotate": 0,
+              "sar": 1.777778,
+              "sar-name": "16:9",
+              "sig-peak": 0,
+              "stereo-in": "mono",
+              "w": 960
+            },
+            "volume": 100
+          },
+          "historyEvent": {
+            "context": {
+              "episode_id": null,
+              "media_file_id": 1,
+              "work_id": 1,
+              "work_kind": "movie"
+            },
+            "event_id": "7df59cba-4d13-4240-a56f-3031b4f79e11",
+            "occurred_at": "2026-11-16T08:12:28.694Z",
+            "payload": {
+              "played_at": 1794816748
+            },
+            "schemaVersion": 1,
+            "sequence": 3,
+            "session_id": "fe8103e0-ff2c-4f75-85a0-65a956dcbb11",
+            "type": "started"
+          },
+          "history_saved": true,
+          "host_hwnd": 1247718,
+          "libmpv_path": "\\\\?\\D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\integration\\Lumora-Jarvis-1.1.2-dev-51b7c6b2cf79\\player-p0\\deps\\mpv-dev\\libmpv-2.dll",
+          "media": {
+            "mediaId": "movie:1",
+            "mediaType": "movie",
+            "title": "Jarvis 同进程验收 A"
+          },
+          "native_pid": 27308,
+          "schemaVersion": 1,
+          "sequence": 3,
+          "session_id": "fe8103e0-ff2c-4f75-85a0-65a956dcbb11",
+          "state": "playing",
+          "updated_at": 1794816748695,
+          "video_hwnd": 1051104
+        },
+        "pid": 27308
+      }
+    },
+    {
+      "name": "actual media identity/title",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "published Cinema UI V2 loaded",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Cinema UI button pauses real engine",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Cinema information panel shows actual resolution",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "SSE intent queries real title",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Jarvis pauses actual engine",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "paused time stationary",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "heartbeat preserves authoritative pause",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Jarvis resumes actual engine",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Jarvis seeks actual engine",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Jarvis changes actual volume",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "carrier switch retains real playback",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "official events reach Jarvis",
+      "status": "PASS",
+      "detail": {
+        "count": 17
+      }
+    },
+    {
+      "name": "actual native HWND screenshot",
+      "status": "PASS",
+      "detail": {
+        "stdout": "{\"hwnd\":1247718,\"pid\":27308,\"width\":1618,\"height\":910}\r\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "libmpv loaded in app; no legacy player child",
+      "status": "PASS",
+      "detail": {
+        "modules": [
+          {
+            "ModuleName": "libmpv-2.dll",
+            "FileName": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\integration\\Lumora-Jarvis-1.1.2-dev-51b7c6b2cf79\\player-p0\\deps\\mpv-dev\\libmpv-2.dll"
+          }
+        ],
+        "tree": [
+          {
+            "ProcessId": 27308,
+            "ParentProcessId": 5040,
+            "Name": "app.exe"
+          },
+          {
+            "ProcessId": 36324,
+            "ParentProcessId": 27308,
+            "Name": "conhost.exe"
+          },
+          {
+            "ProcessId": 8196,
+            "ParentProcessId": 27308,
+            "Name": "msedgewebview2.exe"
+          },
+          {
+            "ProcessId": 9336,
+            "ParentProcessId": 8196,
+            "Name": "msedgewebview2.exe"
+          },
+          {
+            "ProcessId": 26808,
+            "ParentProcessId": 8196,
+            "Name": "msedgewebview2.exe"
+          },
+          {
+            "ProcessId": 50748,
+            "ParentProcessId": 8196,
+            "Name": "msedgewebview2.exe"
+          },
+          {
+            "ProcessId": 23600,
+            "ParentProcessId": 8196,
+            "Name": "msedgewebview2.exe"
+          },
+          {
+            "ProcessId": 33392,
+            "ParentProcessId": 8196,
+            "Name": "msedgewebview2.exe"
+          },
+          {
+            "ProcessId": 44840,
+            "ParentProcessId": 8196,
+            "Name": "msedgewebview2.exe"
+          },
+          {
+            "ProcessId": 41620,
+            "ParentProcessId": 8196,
+            "Name": "msedgewebview2.exe"
+          },
+          {
+            "ProcessId": 14060,
+            "ParentProcessId": 8196,
+            "Name": "msedgewebview2.exe"
+          }
+        ]
+      }
+    },
+    {
+      "name": "invalid controls rejected",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "stale session denied",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "stop confirmation required",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Jarvis stops real playback",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "confirmation replay rejected",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "play confirmation required",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Jarvis plays next real media via official service",
+      "status": "PASS",
+      "detail": {
+        "task": {
+          "args": {
+            "id": "movie:2"
+          },
+          "conversationId": "conversation-1794816742576-1",
+          "error": null,
+          "expectedSessionId": "fe8103e0-ff2c-4f75-85a0-65a956dcbb11",
+          "id": "task-1794816756650-45",
+          "messageId": "request-1794816756640-44",
+          "name": "play_media",
+          "result": {
+            "available": true,
+            "capabilities": {
+              "pause": true,
+              "query": true,
+              "resume": true,
+              "seek": true,
+              "setMute": false,
+              "setVolume": true,
+              "stop": true
+            },
+            "duration": 90,
+            "error": null,
+            "media": {
+              "mediaId": "movie:2",
+              "mediaType": "movie",
+              "title": "Jarvis 同进程验收 B"
+            },
+            "muted": null,
+            "playbackState": "playing",
+            "playerType": "lumora-player",
+            "position": 0.083333,
+            "sessionId": "a56a4650-0303-48f0-b6d4-be7d7f036782",
+            "updatedAt": 1794816757836,
+            "volume": 100
+          },
+          "status": "completed",
+          "timestamp": 1794816756650
+        }
+      }
+    },
+    {
+      "name": "confirmation bound to original native session",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "real EOF setup",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "actual EOF synchronized",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "official history preserved",
+      "status": "PASS",
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "name": "exit during video releases same-process engine",
+      "status": "PASS",
+      "detail": {}
+    }
+  ]
+}

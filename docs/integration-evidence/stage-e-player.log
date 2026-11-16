@@ -1,0 +1,17 @@
+file:///D:/MyCinema.worktrees/lumora-jarvis-integration/repository/db.ts:231
+  const result = stmt.run(bindable(values, keys));
+                      ^
+
+Error: UNIQUE constraint failed: media_file.source_id, media_file.rel_path
+    at insertRow (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/repository/db.ts:231:23)
+    at insertMediaFile (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/repository/media_file.ts:88:10)
+    at file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/integration-player-acceptance.mjs:9:112
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  code: 'ERR_SQLITE_ERROR',
+  errcode: 2067,
+  errstr: 'constraint failed'
+}
+
+Node.js v24.21.0

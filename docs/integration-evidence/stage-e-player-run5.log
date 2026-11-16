@@ -1,0 +1,34 @@
+PASS live Desktop and observed idle
+PASS raw player IPC remains restricted
+PASS actual Lumora library query
+PASS actual Desktop detail navigation
+PASS Desktop home navigation
+PASS same-process libmpv actual video
+PASS actual media identity/title
+PASS published Cinema UI V2 loaded
+PASS Cinema UI button pauses real engine
+PASS Cinema information panel shows actual resolution
+PASS SSE intent queries real title
+PASS Jarvis pauses actual engine
+PASS paused time stationary
+PASS heartbeat preserves authoritative pause
+PASS Jarvis resumes actual engine
+PASS Jarvis seeks actual engine
+PASS Jarvis changes actual volume
+PASS carrier switch retains real playback
+PASS official events reach Jarvis
+PASS actual native HWND screenshot
+PASS libmpv loaded in app; no legacy player child
+PASS invalid controls rejected
+PASS stale session denied
+PASS stop confirmation required
+PASS Jarvis stops real playback
+PASS confirmation replay rejected
+PASS play confirmation required
+PASS Jarvis plays next real media via official service
+PASS confirmation bound to original native session
+PASS real EOF setup
+PASS actual EOF synchronized
+PASS official history preserved
+PASS exit during video releases same-process engine
+EVIDENCE D:\MyCinema.worktrees\lumora-jarvis-integration\output\playwright\player-1794805816093

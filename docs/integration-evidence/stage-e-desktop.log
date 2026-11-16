@@ -1,0 +1,1137 @@
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:26] "GET /index.html HTTP/1.1" 200 -
+✔ unified asset stage preserves Cinema assets, injects Jarvis once and leaves sources intact (65.5676ms)
+✔ search filters in database before limit and returns only safe domain projection (256.4615ms)
+✔ kind and exact genre filtering use actual library data (77.8155ms)
+✔ rejects invalid query {"limit":0} (72.8595ms)
+✔ rejects invalid query {"limit":21} (70.7816ms)
+✔ rejects invalid query {"limit":1.5} (68.7917ms)
+✔ rejects invalid query {"query":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (63.997ms)
+✔ rejects invalid query {"query":1} (65.4072ms)
+✔ rejects invalid query {"kind":"all"} (58.8853ms)
+✔ rejects invalid query {"sql":"DROP TABLE work"} (63.8192ms)
+✔ rejects invalid query {"genre":[]} (59.8256ms)
+✔ detail excludes deleted works and mismatched kind; reports absence explicitly (81.031ms)
+✔ navigation guard rejects cancellation after delayed preparation (0.4875ms)
+✔ navigation guard rejects expired deadline (0.1111ms)
+✔ initial state contains a selectable conversation and Jarvis-owned defaults (2.0727ms)
+✔ messages stay in their conversation and title follows the first user message (0.3724ms)
+✔ new conversations and switching preserve history (0.2745ms)
+✔ companion and settings actions are serializable (0.1743ms)
+✔ storage restores state and falls back safely on malformed data (0.8055ms)
+✔ task media actions bind only real result ids and escape titles (0.9374ms)
+✔ unrelated conversation messages do not inherit task cards (0.119ms)
+✔ confirmation contains immutable task id and explicit reject action (0.1398ms)
+✔ failed tasks show unavailable error without successful media actions (0.1286ms)
+✔ unconfigured movie channel displays actual scoped works, newest first, and remains read-only (66.4167ms)
+✔ continue watching exposes the first cached 16:9 still as artwork (69.7945ms)
+✔ hidden or custom organization is preserved rather than replaced by automatic rails (70.3873ms)
+
+Running 62 tests using 4 workers
+
+✔ old library batch includes pending/failed, protects confirmed/ignored/locked/deleted/missing, and persists across restarts (771.1795ms)
+(node:36120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:43:32] "GET /mock.js HTTP/1.1" 200 -
+✔ batch size is bounded at ten and a confirmation made after queuing is preserved (3483.3985ms)
+✔ 429 preserves the pending item and enforces persistent global Retry-After (150.8867ms)
+✔ ambiguous or unrecognizable titles are counted for manual review without endlessly retrying (470.5542ms)
+✔ library search covers the entire database, normalizes text and ranks title matches (213.1007ms)
+✔ create rejects missing scheme, without persistence or secret echo (0.9389ms)
+✔ create rejects FTP, without persistence or secret echo (0.2229ms)
+✔ create rejects malformed port, without persistence or secret echo (0.7947ms)
+✔ create rejects missing host, without persistence or secret echo (0.98ms)
+✔ create rejects URL credentials, without persistence or secret echo (0.2598ms)
+✔ create rejects invalid JSON, without persistence or secret echo (0.1665ms)
+✔ create rejects array config, without persistence or secret echo (0.1353ms)
+✔ create rejects nested plaintext, without persistence or secret echo (0.2178ms)
+✔ create rejects auth header, without persistence or secret echo (0.1316ms)
+✔ update uses the same validation and preserves valid saved config on rejection (2.2562ms)
+✔ local roots reject files, relative and missing directories; quoted directories normalize (2.478ms)
+✔ connection edits preserve advanced settings and require a password when changing an authenticated username (1.8895ms)
+✔ editing and re-enabling preserves library identity and media association (2.1977ms)
+✔ WebDAV root accepts relative directory or / and rejects local path, URL, traversal (0.95ms)
+✔ complete WebDAV URL keeps explicit port and base path through source persistence and verification PROPFIND (182.0138ms)
+✔ WebDAV connection verification distinguishes refused port, 401, 403 and missing path and persists failure status (2288.6361ms)
+✔ editing a WebDAV address or credentials clears a previous successful connection state (89.6319ms)
+✔ WebDAV verification reports a server timeout as a connection failure (150.4699ms)
+✔ unverified WebDAV source and media library creation remain distinct from remote connection success (84.6331ms)
+✔ credentials persist via DPAPI, survive a new process, and never appear in SQLite/response/argv (3551.1126ms)
+✔ XML entities decode once; provided displayname is not percent decoded (2.1277ms)
+✔ href-derived identity rejects cross-origin, traversal, encoded separators, nested children (1.784ms)
+✔ WebDAV scan uses href even when displayname is an alias, and stat opens the correct URL (25.7645ms)
+✔ disabled-source: scan rejects before status changes, requests or media writes (211.2384ms)
+✔ disabled-library: scan rejects before status changes, requests or media writes (120.471ms)
+✔ authenticated WebDAV configuration scans into SQLite using the true href and survives credential edits (2634.6602ms)
+✔ manual WebDAV batches use the request cooldown, not an implicit 30-minute interval (1846.3463ms)
+✔ missing credential is a recoverable source error, never an empty successful scan (174.2092ms)
+✔ valid local library scans a real directory and persists its precise media identity (217.0234ms)
+✔ legacy quoted local roots scan correctly without rewriting the saved user configuration (188.6638ms)
+✔ albums persist, deduplicate, rename, remove and delete without changing works or history (29.1518ms)
+✔ album validation rejects invalid work kinds and protects channel and system collections atomically (4.4033ms)
+✔ history preserves seconds, event order, progress, completion and pagination (9.836ms)
+✔ one work can belong to multiple albums and a member poster can be selected as cover (13.0269ms)
+✔ Jarvis business control obtains the active context and wraps a versioned scoped command (8.7822ms)
+✔ business open passes exact library identity, and invalid seek never reaches player (6.9942ms)
+✔ playback rejects missing saved credentials before producing an anonymous WebDAV URL (83.214ms)
+✔ playback rejects corrupt-DPAPI saved credentials before producing an anonymous WebDAV URL (1186.838ms)
+✔ internal play_resolve hands WebDAV credentials to Rust separately from its URL (74.6831ms)
+✔ real event transaction preserves non-primary file, original start time and precise progress (128.2301ms)
+✔ switch rejects old session, sequence gaps, changed identity and conflicting replay without changing progress (148.1951ms)
+✔ failed history insert rolls back receipt, sequence and state, allowing unchanged retry (142.7109ms)
+✔ failed open creates no playback history and terminal blocks further events (134.99ms)
+✔ progress receipt failure rolls back precise state and cursor, then permits identical retry (143.856ms)
+✔ single large directory is fetched once, then persisted pending files resume across Node restarts (3768.5711ms)
+✔ BFS batches bound directory requests, respect pacing and do not mistake directory-only batch for completion (1030.627ms)
+✔ 429 stops the source, retains failed directory and persists Retry-After across processes (1833.3864ms)
+✔ source lock excludes a second one-shot host and is released cleanly (944.0395ms)
+✔ settings validate, preserve profile/cursor/cooldown, and pause scheduling without clearing progress (959.096ms)
+✔ timer runs only one batch, never catches up in bursts, and respects disabled/paused libraries (2685.5082ms)
+✔ scan host owns import even without UI; metadata persists details/images and protects confirmed work (527.6809ms)
+✔ TMDB failure keeps imported media pending and applies a global long Retry-After (127.7972ms)
+✔ library_scan automatically scrapes imported work without a second frontend command (505.3115ms)
+  x   4 [chromium] › tests\detail-presentation.spec.ts:51:5 › cast, external collection navigation and Escape returns through detail history (30.3s)
+  x   2 [chromium] › tests\detail-presentation.spec.ts:85:5 › still viewer supports arrow buttons and left/right keys; Escape returns to the work detail (30.3s)
+  x   3 [chromium] › tests\detail-presentation.spec.ts:70:5 › actor profile and outside-library works open, remain browse-only and return one level at a time (30.3s)
+  x   1 [chromium] › tests\detail-presentation.spec.ts:36:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection (30.3s)
+✔ import failure retains the checkpoint and can be retried without duplicate media or missing flags (1997.5153ms)
+✔ WebDAV gateway streams authenticated range requests on loopback (260.9122ms)
+(node:22052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:03] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok  8 [chromium] › tests\detail-presentation.spec.ts:164:5 › static file URL can render and select cached episodes without a server (6.5s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /player-integration.js HTTP/1.1" 200 -
+  ok  5 [chromium] › tests\detail-presentation.spec.ts:106:5 › missing logo falls back to title and stale enrichment cannot replace another work (7.2s)
+  ok  6 [chromium] › tests\detail-presentation.spec.ts:118:5 › failed official logo keeps the readable title and cached details work offline (7.3s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:10] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok  9 [chromium] › tests\detail-presentation.spec.ts:185:7 › .detail-cast: mouse drag, outside release, wheel, keyboard and hidden scrollbar (10.1s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 10 [chromium] › tests\detail-presentation.spec.ts:185:7 › .detail-stills: mouse drag, outside release, wheel, keyboard and hidden scrollbar (9.9s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:20] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 11 [chromium] › tests\detail-presentation.spec.ts:185:7 › .detail-related-row: mouse drag, outside release, wheel, keyboard and hidden scrollbar (10.5s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:21] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 13 [chromium] › tests\detail-presentation.spec.ts:210:5 › small movement remains a click, dragging does not open, next click works (9.0s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:29] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 12 [chromium] › tests\detail-presentation.spec.ts:185:7 › .detail-episodes: mouse drag, outside release, wheel, keyboard and hidden scrollbar (10.0s)
+  ok 14 [chromium] › tests\detail-presentation.spec.ts:224:5 › native horizontal wheel passes through; boundaries release vertical page scrolling (9.1s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:30] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  x   7 [chromium] › tests\detail-presentation.spec.ts:130:5 › desktop and narrow layout remain scrollable without horizontal page overflow (30.3s)
+(node:27064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:36] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 15 [chromium] › tests\detail-presentation.spec.ts:244:5 › buttons keep arrow keys and keyboard clicks are not swallowed after a drag (8.6s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:38] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:40] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:40] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 17 [chromium] › tests\hero-channel.spec.ts:12:5 › legacy single Hero adds a second real work, changes slides and persists after reload (15.3s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:45] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 16 [chromium] › tests\hero-actions.spec.ts:3:5 › hero plus means album; favorites are absent from menu, filters and batch actions (15.9s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:46] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 19 [chromium] › tests\hero-channel.spec.ts:52:5 › truly empty channel gives guidance without empty playback actions (14.0s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:52] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 21 [chromium] › tests\horizontal-common.spec.ts:64:5 › narrow library batch actions scroll and ordinary button clicks remain usable (9.1s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:44:55] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 22 [chromium] › tests\media-scan-display.spec.ts:4:5 › a scanned movie appears when full library is entered before startup hydration settles (9.5s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:01] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  x  18 [chromium] › tests\hero-channel.spec.ts:37:5 › real unconfigured movie channel renders scoped rail and view-all opens complete scope (32.7s)
+(node:35768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:10] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 23 [chromium] › tests\media-settings.spec.ts:45:5 › browse, edit and add are separate; cancel never writes and created source is selected (20.6s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:16] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  x  20 [chromium] › tests\horizontal-common.spec.ts:34:5 › home retained rails and channel rail retain drag, wheel, keys and card clicks (32.3s)
+  ok 24 [chromium] › tests\media-settings.spec.ts:78:5 › scan names its target, blocks disabled sources and concurrent clicks, then restores eligible actions (17.2s)
+(node:21920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:19] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 25 [chromium] › tests\media-settings.spec.ts:110:5 › long paths fit narrow windows; disabled scan links back to the corresponding source (15.2s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:25] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 28 [chromium] › tests\media-settings.spec.ts:139:5 › quoted media file input becomes an explicit folder confirmation and scan errors explain recovery (17.7s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:37] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 26 [chromium] › tests\media-settings.spec.ts:126:5 › WebDAV without a library stays visible in scan and leads to its directory wizard (22.5s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:38] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 31 [chromium] › tests\media-sources.spec.ts:180:5 › unreadable playback credentials are reported as reauthentication, not a missing video or player (686ms)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 32 [chromium] › tests\media-sources.spec.ts:188:5 › partial zero-result scan is a failure requiring retry, not an empty library (611ms)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:39] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 33 [chromium] › tests\media-sources.spec.ts:202:5 › incomplete zero-result WebDAV batch stays in progress instead of reporting scan success (717ms)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:40] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:50] "GET /index.html HTTP/1.1" 304 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:50] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:45:50] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 30 [chromium] › tests\media-sources.spec.ts:141:5 › WebDAV UI verifies a saved source through real IPC and reports successful PROPFIND (23.0s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:00] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 27 [chromium] › tests\media-sources.spec.ts:62:5 › local source: create, disable, re-enable, invalid edit recovery and persistence after reload (42.1s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:01] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 29 [chromium] › tests\media-sources.spec.ts:97:5 › WebDAV source: reject bare host, save encrypted credentials, edit base URL and create remote root (38.3s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:03] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:04] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:04] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:04] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:04] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:04] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:04] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:04] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:04] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:04] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:04] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 35 [chromium] › tests\personal-pages.spec.ts:30:5 › history is a paginated secondary page and opens the selected work (12.2s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:12] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 34 [chromium] › tests\media-sources.spec.ts:219:5 › pasting a quoted Chinese video path scans its folder and persists a linked work (32.7s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:13] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:15] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 37 [chromium] › tests\personal-pages.spec.ts:71:5 › cinema settings persist after reload and switch semantics match the applied effects (14.9s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:18] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 36 [chromium] › tests\personal-pages.spec.ts:45:5 › albums support create, search, add, rename, remove and confirmed delete (19.7s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:20] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:20] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:20] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:20] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:20] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:20] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:20] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:20] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:21] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:21] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:21] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 38 [chromium] › tests\personal-pages.spec.ts:85:5 › unavailable personal IPC shows retry feedback and never fabricates albums (12.0s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:24] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:25] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:25] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:25] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:25] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:25] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:25] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:25] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:25] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:25] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:25] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 42 [chromium] › tests\search.spec.ts:3:5 › command palette searches runtime library works (7.2s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:32] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 39 [chromium] › tests\scan-plan.spec.ts:33:5 › save and pause scan plan preserve progress and display application runtime requirement (19.7s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:33] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 40 [chromium] › tests\scan-plan.spec.ts:50:5 › directory-only batch is pending rather than empty and backend import is not called twice (18.7s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:37] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 44 [chromium] › tests\smoke.spec.ts:3:5 › starts, loads the home page, and exposes core navigation (9.3s)
+  ok 43 [chromium] › tests\search.spec.ts:21:5 › desktop search queries the database and ignores late responses and old snapshots (10.3s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:42] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  x  41 [chromium] › tests\scan-plan.spec.ts:59:5 › scheduled completion refreshes plan and scan result (31.6s)
+(node:13428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:53] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:53] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:53] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:53] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:53] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:53] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:53] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:53] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:53] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:54] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:54] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 45 [chromium] › tests\tmdb-metadata.spec.ts:42:5 › secure key configuration, empty input protection and authentication feedback (18.2s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:46:55] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 47 [chromium] › tests\tmdb-metadata.spec.ts:69:5 › candidate search, explicit confirmation and refresh of queue and real details (18.7s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:01] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 46 [chromium] › tests\tmdb-metadata.spec.ts:56:5 › old-library batch entry queues all works, reports background state and can pause/resume without scanning (22.6s)
+  ok 48 [chromium] › tests\tmdb-metadata.spec.ts:95:5 › automatic ambiguity, empty search, keyboard dismissal and narrow-window layout (11.2s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:05] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 49 [chromium] › tests\tmdb-metadata.spec.ts:107:5 › closing a pending search never resurrects the dialog or changes metadata (22.5s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:18] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 52 [chromium] › tests\tmdb-metadata.spec.ts:134:47 › background batch completion refreshes the visible library without reopening settings (14.7s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:19] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 51 [chromium] › tests\tmdb-metadata.spec.ts:116:47 › metadata confirmation refreshes the preserved channel view (18.5s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:23] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 50 [chromium] › tests\tmdb-metadata.spec.ts:116:47 › metadata confirmation refreshes the preserved library view (24.7s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:25] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:26] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:26] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:26] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:26] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:26] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:26] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:26] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:26] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:26] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:26] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 54 [chromium] › tests\tmdb-metadata.spec.ts:156:5 › external metadata is displayed as text in cards and Hero (14.1s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:34] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 55 [chromium] › tests\ui-hierarchy.spec.ts:15:5 › avatar exposes only the user menu; homepage keeps the cinema hierarchy (12.8s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 53 [chromium] › tests\tmdb-metadata.spec.ts:134:47 › background batch completion refreshes the visible channel without reopening settings (18.4s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:36] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 59 [chromium] › tests\ui-hierarchy.spec.ts:157:5 › cinema preview buttons select current built-in Hero presets (12.6s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:49] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 56 [chromium] › tests\ui-hierarchy.spec.ts:39:5 › independent settings categories retain controls and clean up media/debug panels (26.3s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:52] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 57 [chromium] › tests\ui-hierarchy.spec.ts:88:5 › menu history opens an independent page; about remains accessible without favorites (19.7s)
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [15/Nov/2026 22:47:53] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  ok 58 [chromium] › tests\ui-hierarchy.spec.ts:111:5 › messages, settings, profile and personal pages replace each other instead of stacking (26.7s)
+  ok 60 [chromium] › tests\ui-hierarchy.spec.ts:170:5 › settings stay usable in a narrow window and navigation does not idle away (15.2s)
+  ok 62 [chromium] › tests\window-chrome.spec.ts:3:5 › transparent chrome dispatches native operations and keeps accessible keyboard controls (15.3s)
+  ok 61 [chromium] › tests\ui-hierarchy.spec.ts:187:5 › return restores cinema scroll and channel; empty-library action opens the new media settings (20.7s)
+
+
+  1) [chromium] › tests\detail-presentation.spec.ts:36:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: expect(locator).not.toHaveClass(expected) failed
+
+    Locator: locator('body')
+    Expected pattern: not /booting/
+    Received string: "booting"
+
+    Call log:
+      - Expect "not toHaveClass" locator('body') with timeout 30000ms
+      - waiting for locator('body')
+        61 × locator resolved to <body class="booting">…</body>
+           - unexpected value "booting"
+      - Test timeout of 30000ms exceeded.
+
+
+      12 |   });
+      13 |   await page.goto(target,{waitUntil:'domcontentloaded'});
+    > 14 |   await expect(page.locator('body')).not.toHaveClass(/booting/,{timeout:30000});
+         |                                          ^
+      15 |   await page.evaluate(({img})=>{
+      16 |     const g=window as any;g.detailCalls=[];
+      17 |     g.testWork={id:'series:901',kind:'series',title:'星际之旅',original:'The Voyage',year:2025,rating:8.6,quality:'4K',tmdbId:901,scrapeState:'confirmed',presentationCached:true,
+        at setup (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:14:42)
+        at D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:37:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\detail-presentation-offici-ed6d5-nd-exact-playback-selection-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\detail-presentation-offici-ed6d5-nd-exact-playback-selection-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\desktop-regression\detail-presentation-offici-ed6d5-nd-exact-playback-selection-chromium\error-context.md
+
+  2) [chromium] › tests\detail-presentation.spec.ts:51:5 › cast, external collection navigation and Escape returns through detail history 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: expect(locator).not.toHaveClass(expected) failed
+
+    Locator: locator('body')
+    Expected pattern: not /booting/
+    Received string: "booting"
+
+    Call log:
+      - Expect "not toHaveClass" locator('body') with timeout 30000ms
+      - waiting for locator('body')
+        61 × locator resolved to <body class="booting">…</body>
+           - unexpected value "booting"
+      - Test timeout of 30000ms exceeded.
+
+
+      12 |   });
+      13 |   await page.goto(target,{waitUntil:'domcontentloaded'});
+    > 14 |   await expect(page.locator('body')).not.toHaveClass(/booting/,{timeout:30000});
+         |                                          ^
+      15 |   await page.evaluate(({img})=>{
+      16 |     const g=window as any;g.detailCalls=[];
+      17 |     g.testWork={id:'series:901',kind:'series',title:'星际之旅',original:'The Voyage',year:2025,rating:8.6,quality:'4K',tmdbId:901,scrapeState:'confirmed',presentationCached:true,
+        at setup (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:14:42)
+        at D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:52:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\detail-presentation-cast-e-79e27-urns-through-detail-history-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\detail-presentation-cast-e-79e27-urns-through-detail-history-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\desktop-regression\detail-presentation-cast-e-79e27-urns-through-detail-history-chromium\error-context.md
+
+  3) [chromium] › tests\detail-presentation.spec.ts:70:5 › actor profile and outside-library works open, remain browse-only and return one level at a time 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: expect(locator).not.toHaveClass(expected) failed
+
+    Locator: locator('body')
+    Expected pattern: not /booting/
+    Received string: "booting"
+
+    Call log:
+      - Expect "not toHaveClass" locator('body') with timeout 30000ms
+      - waiting for locator('body')
+        61 × locator resolved to <body class="booting">…</body>
+           - unexpected value "booting"
+      - Test timeout of 30000ms exceeded.
+
+
+      12 |   });
+      13 |   await page.goto(target,{waitUntil:'domcontentloaded'});
+    > 14 |   await expect(page.locator('body')).not.toHaveClass(/booting/,{timeout:30000});
+         |                                          ^
+      15 |   await page.evaluate(({img})=>{
+      16 |     const g=window as any;g.detailCalls=[];
+      17 |     g.testWork={id:'series:901',kind:'series',title:'星际之旅',original:'The Voyage',year:2025,rating:8.6,quality:'4K',tmdbId:901,scrapeState:'confirmed',presentationCached:true,
+        at setup (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:14:42)
+        at D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:71:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\detail-presentation-actor--22c92--return-one-level-at-a-time-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\detail-presentation-actor--22c92--return-one-level-at-a-time-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\desktop-regression\detail-presentation-actor--22c92--return-one-level-at-a-time-chromium\error-context.md
+
+  4) [chromium] › tests\detail-presentation.spec.ts:85:5 › still viewer supports arrow buttons and left/right keys; Escape returns to the work detail 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: expect(locator).not.toHaveClass(expected) failed
+
+    Locator: locator('body')
+    Expected pattern: not /booting/
+    Received string: "booting"
+
+    Call log:
+      - Expect "not toHaveClass" locator('body') with timeout 30000ms
+      - waiting for locator('body')
+        61 × locator resolved to <body class="booting">…</body>
+           - unexpected value "booting"
+      - Test timeout of 30000ms exceeded.
+
+
+      12 |   });
+      13 |   await page.goto(target,{waitUntil:'domcontentloaded'});
+    > 14 |   await expect(page.locator('body')).not.toHaveClass(/booting/,{timeout:30000});
+         |                                          ^
+      15 |   await page.evaluate(({img})=>{
+      16 |     const g=window as any;g.detailCalls=[];
+      17 |     g.testWork={id:'series:901',kind:'series',title:'星际之旅',original:'The Voyage',year:2025,rating:8.6,quality:'4K',tmdbId:901,scrapeState:'confirmed',presentationCached:true,
+        at setup (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:14:42)
+        at D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:86:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\detail-presentation-still--813cf--returns-to-the-work-detail-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\detail-presentation-still--813cf--returns-to-the-work-detail-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\desktop-regression\detail-presentation-still--813cf--returns-to-the-work-detail-chromium\error-context.md
+
+  5) [chromium] › tests\detail-presentation.spec.ts:130:5 › desktop and narrow layout remain scrollable without horizontal page overflow 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: expect(locator).not.toHaveClass(expected) failed
+
+    Locator: locator('body')
+    Expected pattern: not /booting/
+    Received string: "booting"
+
+    Call log:
+      - Expect "not toHaveClass" locator('body') with timeout 30000ms
+      - waiting for locator('body')
+        61 × locator resolved to <body class="booting">…</body>
+           - unexpected value "booting"
+      - Test timeout of 30000ms exceeded.
+
+
+      12 |   });
+      13 |   await page.goto(target,{waitUntil:'domcontentloaded'});
+    > 14 |   await expect(page.locator('body')).not.toHaveClass(/booting/,{timeout:30000});
+         |                                          ^
+      15 |   await page.evaluate(({img})=>{
+      16 |     const g=window as any;g.detailCalls=[];
+      17 |     g.testWork={id:'series:901',kind:'series',title:'星际之旅',original:'The Voyage',year:2025,rating:8.6,quality:'4K',tmdbId:901,scrapeState:'confirmed',presentationCached:true,
+        at setup (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:14:42)
+        at D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:132:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\detail-presentation-deskto-88fff-ut-horizontal-page-overflow-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\detail-presentation-deskto-88fff-ut-horizontal-page-overflow-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\desktop-regression\detail-presentation-deskto-88fff-ut-horizontal-page-overflow-chromium\error-context.md
+
+  6) [chromium] › tests\hero-channel.spec.ts:37:5 › real unconfigured movie channel renders scoped rail and view-all opens complete scope 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('#navLinks [data-view="movie"]')
+        - locator resolved to <a href="#" class="nav-link" data-view="movie">电影</a>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <section id="heroStage" class="hero-stage" aria-hidden="true"></section> from <main id="main">…</main> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <section id="heroStage" class="hero-stage" aria-hidden="true"></section> from <main id="main">…</main> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        12 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <section id="heroStage" class="hero-stage" aria-hidden="true"></section> from <main id="main">…</main> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      43 |     return items[0].title;
+      44 |   });
+    > 45 |   await page.locator('#navLinks [data-view="movie"]').click();
+         |                                                       ^
+      46 |   await expect(page.locator('#chanTitle')).toHaveText(expected);
+      47 |   await expect(page.locator('.chan-rails')).toContainText('最近入库');
+      48 |   await expect(page.locator('.chan-rails .card')).toHaveCount(2);
+        at D:\MyCinema.worktrees\lumora-jarvis-integration\tests\hero-channel.spec.ts:45:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\hero-channel-real-unconfig-83f4c-ew-all-opens-complete-scope-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\hero-channel-real-unconfig-83f4c-ew-all-opens-complete-scope-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\desktop-regression\hero-channel-real-unconfig-83f4c-ew-all-opens-complete-scope-chromium\error-context.md
+
+  7) [chromium] › tests\horizontal-common.spec.ts:34:5 › home retained rails and channel rail retain drag, wheel, keys and card clicks 
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\horizontal-common-home-ret-ddd9b--wheel-keys-and-card-clicks-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\horizontal-common-home-ret-ddd9b--wheel-keys-and-card-clicks-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\desktop-regression\horizontal-common-home-ret-ddd9b--wheel-keys-and-card-clicks-chromium\error-context.md
+
+  8) [chromium] › tests\scan-plan.spec.ts:59:5 › scheduled completion refreshes plan and scan result 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.goto: Test timeout of 30000ms exceeded.
+    Call log:
+      - navigating to "http://127.0.0.1:18765/index.html", waiting until "load"
+
+
+      2 |
+      3 | async function openScan(page: Page) {
+    > 4 |   await page.goto('/index.html');
+        |              ^
+      5 |   await expect(page.locator('body')).not.toHaveClass(/booting/, { timeout: 30000 });
+      6 |   // Slow startup may reach the existing cinema idle timeout. Real pointer
+      7 |   // movement wakes navigation before Playwright performs its click hit-test.
+        at openScan (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\scan-plan.spec.ts:4:14)
+        at D:\MyCinema.worktrees\lumora-jarvis-integration\tests\scan-plan.spec.ts:60:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\scan-plan-scheduled-comple-c4e35-reshes-plan-and-scan-result-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    output\playwright\desktop-regression\scan-plan-scheduled-comple-c4e35-reshes-plan-and-scan-result-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\desktop-regression\scan-plan-scheduled-comple-c4e35-reshes-plan-and-scan-result-chromium\error-context.md
+
+  8 failed
+    [chromium] › tests\detail-presentation.spec.ts:36:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection 
+    [chromium] › tests\detail-presentation.spec.ts:51:5 › cast, external collection navigation and Escape returns through detail history 
+    [chromium] › tests\detail-presentation.spec.ts:70:5 › actor profile and outside-library works open, remain browse-only and return one level at a time 
+    [chromium] › tests\detail-presentation.spec.ts:85:5 › still viewer supports arrow buttons and left/right keys; Escape returns to the work detail 
+    [chromium] › tests\detail-presentation.spec.ts:130:5 › desktop and narrow layout remain scrollable without horizontal page overflow 
+    [chromium] › tests\hero-channel.spec.ts:37:5 › real unconfigured movie channel renders scoped rail and view-all opens complete scope 
+    [chromium] › tests\horizontal-common.spec.ts:34:5 › home retained rails and channel rail retain drag, wheel, keys and card clicks 
+    [chromium] › tests\scan-plan.spec.ts:59:5 › scheduled completion refreshes plan and scan result 
+  54 passed (4.8m)

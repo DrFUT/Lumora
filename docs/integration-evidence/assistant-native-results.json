@@ -1,0 +1,357 @@
+{
+  "fixture": "local HTTP; NOT external model acceptance",
+  "dataDir": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\.integration-runtime\\assistant-zZOcBw",
+  "results": [
+    {
+      "name": "three same-process real Tauri WebViews",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "isolated SQLite is authoritative; old localStorage preserved",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "UI provider save/overwrite and live HTTP connection",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "native DPAPI secret envelope and redacted snapshot",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "initial empty-session send and streaming completion",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Enter/Shift+Enter and ordered multi-turn context",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "rename dialog",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "history switching and context isolation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "delete dialog and no orphan messages",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "provider persistence failure preserves prior endpoint and credential",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "six shared states and floating/embedded/hidden/restore",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "stream continuity across carrier switches/main close/assistant close/reload",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "real request cancellation retains partial output",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "normalized http-error",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "normalized malformed",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "normalized empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "normalized model-error",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "normalized truncated",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "normalized timeout",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "native interaction does not write legacy localStorage",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "UI theme/motion/status/mode settings",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Quick Panel keyboard and submit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "request after error recovers",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "long conversation keeps navigation and composer in viewport",
+      "status": "PASS",
+      "detail": "{\"height\":860,\"width\":1380,\"scrollHeight\":860,\"scrollWidth\":1380,\"header\":0,\"composer\":802.0000228881836}"
+    },
+    {
+      "name": "checkpoint failure releases active request",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "carrier persistence failure rolls back state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Win32 floating visibility/topmost/no non-client frame and desktop transparency",
+      "status": "PASS",
+      "detail": "{\"y\":80,\"topmost\":true,\"x\":40,\"visible\":true,\"clientWidth\":250,\"dpi\":120,\"width\":250,\"height\":300,\"caption\":true,\"title\":\"Jarvis Companion\",\"clientHeight\":300}"
+    },
+    {
+      "name": "real native pointer drag and durable position",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "native topmost off/on",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "bounded soak 60s",
+      "status": "PASS",
+      "detail": "3 stable WebViews, no unsolicited model request; memory samples recorded"
+    },
+    {
+      "name": "native compact window retains bounded layout",
+      "status": "PASS",
+      "detail": "{\"height\":583,\"width\":742,\"scrollHeight\":583,\"scrollWidth\":742,\"header\":0,\"composer\":525.2000045776367}"
+    },
+    {
+      "name": "normal exit/restart restores conversations/settings/provider without resending",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "explicit exit cancels in-flight request and restores interrupted state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "forced-exit recovery preserves partial and never auto resubmits",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "hiding last carrier preserves a visible recovery entry",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "assistant close when Companion hidden restores main entry",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "UI clear provider removes encrypted credential",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "background-disabled main close exits all windows",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "samples": [
+    {
+      "at": 1794747384910,
+      "handles": 497,
+      "windows": [
+        {
+          "y": 130,
+          "topmost": true,
+          "x": 105,
+          "visible": true,
+          "clientWidth": 250,
+          "dpi": 120,
+          "width": 250,
+          "height": 300,
+          "caption": true,
+          "title": "Jarvis Companion",
+          "clientHeight": 300
+        },
+        {
+          "y": 224,
+          "topmost": false,
+          "x": 224,
+          "visible": true,
+          "clientWidth": 2000,
+          "dpi": 120,
+          "width": 2018,
+          "height": 1135,
+          "caption": true,
+          "title": "Lumora · Jarvis Integration",
+          "clientHeight": 1125
+        },
+        {
+          "y": 20,
+          "topmost": false,
+          "x": 15,
+          "visible": true,
+          "clientWidth": 882,
+          "dpi": 120,
+          "width": 900,
+          "height": 700,
+          "caption": true,
+          "title": "Lumora · Jarvis Assistant",
+          "clientHeight": 653
+        },
+        {
+          "y": 0,
+          "topmost": true,
+          "x": 0,
+          "visible": false,
+          "clientWidth": 0,
+          "dpi": 120,
+          "width": 0,
+          "height": 0,
+          "caption": false,
+          "title": "MSCTFIME UI",
+          "clientHeight": 0
+        },
+        {
+          "y": 0,
+          "topmost": true,
+          "x": 0,
+          "visible": false,
+          "clientWidth": 0,
+          "dpi": 120,
+          "width": 0,
+          "height": 0,
+          "caption": false,
+          "title": "Default IME",
+          "clientHeight": 0
+        }
+      ],
+      "treeWorkingSet": 1047838720,
+      "spriteVisible": null,
+      "threads": 48,
+      "privateBytes": 13004800,
+      "cornerColor": "",
+      "processTreeCount": 10,
+      "workingSet": 49913856,
+      "transparentCorner": null
+    },
+    {
+      "at": 1794747415694,
+      "handles": 496,
+      "windows": [
+        {
+          "y": 130,
+          "topmost": true,
+          "x": 105,
+          "visible": true,
+          "clientWidth": 250,
+          "dpi": 120,
+          "width": 250,
+          "height": 300,
+          "caption": true,
+          "title": "Jarvis Companion",
+          "clientHeight": 300
+        },
+        {
+          "y": 224,
+          "topmost": false,
+          "x": 224,
+          "visible": true,
+          "clientWidth": 2000,
+          "dpi": 120,
+          "width": 2018,
+          "height": 1135,
+          "caption": true,
+          "title": "Lumora · Jarvis Integration",
+          "clientHeight": 1125
+        },
+        {
+          "y": 20,
+          "topmost": false,
+          "x": 15,
+          "visible": true,
+          "clientWidth": 882,
+          "dpi": 120,
+          "width": 900,
+          "height": 700,
+          "caption": true,
+          "title": "Lumora · Jarvis Assistant",
+          "clientHeight": 653
+        },
+        {
+          "y": 0,
+          "topmost": true,
+          "x": 0,
+          "visible": false,
+          "clientWidth": 0,
+          "dpi": 120,
+          "width": 0,
+          "height": 0,
+          "caption": false,
+          "title": "MSCTFIME UI",
+          "clientHeight": 0
+        },
+        {
+          "y": 0,
+          "topmost": true,
+          "x": 0,
+          "visible": false,
+          "clientWidth": 0,
+          "dpi": 120,
+          "width": 0,
+          "height": 0,
+          "caption": false,
+          "title": "Default IME",
+          "clientHeight": 0
+        }
+      ],
+      "treeWorkingSet": 1073369088,
+      "spriteVisible": null,
+      "threads": 46,
+      "privateBytes": 12992512,
+      "cornerColor": "",
+      "processTreeCount": 10,
+      "workingSet": 49905664,
+      "transparentCorner": null
+    }
+  ],
+  "requests": 16
+}

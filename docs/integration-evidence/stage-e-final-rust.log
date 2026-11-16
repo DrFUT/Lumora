@@ -1,0 +1,162 @@
+   Compiling app v1.1.2 (D:\MyCinema.worktrees\lumora-jarvis-integration\src-tauri)
+warning: function `open` is never used
+   --> src\lumora_player.rs:706:14
+    |
+706 | pub async fn open(manager:Arc<PlayerManager>,app:AppHandle,paths:BridgePaths,gateway:WebDavGatewayManager,work_id:Option<Value>,epi...
+    |              ^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `GetProcessTimes` redeclared with a different signature
+   --> src\player_policy.rs:483:5
+    |
+483 | /     fn GetProcessTimes(
+484 | |         handle: *mut std::ffi::c_void,
+485 | |         creation: *mut u64,
+486 | |         exit: *mut u64,
+487 | |         kernel: *mut u64,
+488 | |         user: *mut u64,
+489 | |     ) -> i32;
+    | |_____________^ this signature doesn't match the previous declaration
+    |
+   ::: src\native_player\metrics.rs:54:9
+    |
+ 54 | /         fn GetProcessTimes(
+ 55 | |             process: *mut c_void,
+ 56 | |             creation: *mut FileTime,
+ 57 | |             exit: *mut FileTime,
+ 58 | |             kernel: *mut FileTime,
+ 59 | |             user: *mut FileTime,
+ 60 | |         ) -> i32;
+    | |_________________- `GetProcessTimes` previously declared here
+    |
+    = note: expected `unsafe extern "system" fn(*mut c_void, *mut FileTime, *mut FileTime, *mut FileTime, *mut FileTime) -> i32`
+               found `unsafe extern "system" fn(*mut c_void, *mut u64, *mut u64, *mut u64, *mut u64) -> i32`
+    = note: `#[warn(clashing_extern_declarations)]` on by default
+
+warning: `app` (lib test) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.78s
+     Running unittests src\lib.rs (.integration-build\debug\deps\app_lib-821a0b2346f8a10d.exe)
+
+running 118 tests
+test acceptance_play::tests::default_off_without_reading_environment ... ok
+test data_root_tests::rejects_relative_and_empty_overrides ... ok
+test acceptance_play::tests::incomplete_trigger_fails ... ok
+test acceptance_play::tests::explicit_isolation_required ... ok
+test data_root_tests::default_keeps_normal_user_directory ... ok
+test jarvis::capabilities::tests::task_restore_does_not_resume_effects ... ok
+test jarvis::capabilities::stage3_review_tests::task_context_is_scoped_and_redacted ... ok
+test jarvis::capabilities::stage3_review_tests::task_context_preserves_real_ids_for_followup_intent ... ok
+test acceptance_play::tests::repeated_trigger_fails_before_io ... ok
+test data_root_tests::accepts_explicit_absolute_directory ... ok
+test jarvis::capabilities::tests::descriptors_have_closed_object_schemas ... ok
+test jarvis::player_api::integration_tests::validates_real_control_result ... ok
+test jarvis::capabilities::tests::confirmation_expires_and_cannot_replay ... ok
+test jarvis::capabilities::tests::intent_is_strict_not_executable_text ... ok
+test jarvis::provider::byte_tests::malformed_and_model_error_are_normalized ... ok
+test jarvis::engine::tests::includes_current_turn_and_keeps_partial_on_cancel ... ok
+test jarvis::integration::tests::context_rejects_fake_tv_and_unknown_fields ... ok
+test jarvis::integration::tests::initial_context_does_not_claim_lumora_is_available ... ok
+test jarvis::model::tests::hidden_restores_previous_carrier ... ok
+test jarvis::model::tests::context_skips_partial_and_bounds_history ... ok
+test jarvis::engine::tests::context_is_scoped_to_conversation_and_history_survives_switch ... ok
+test jarvis::model::tests::unknown_display_is_rejected ... ok
+test jarvis::player_api::integration_tests::external_playback_never_invents_telemetry ... ok
+test jarvis::player_api::integration_tests::native_timeout_is_unknown_not_failed_success ... ok
+test acceptance_play::tests::invalid_identity_fails_before_io ... ok
+test jarvis::engine::tests::crud_and_busy_guards ... ok
+test jarvis::capabilities::tests::unknown_and_extra_fields_are_denied ... ok
+test jarvis::provider::tests::parses_crlf ... ok
+test jarvis::integration::tests::stale_context_is_unavailable ... ok
+test jarvis::player_api::integration_tests::raw_native_snapshot_preserves_actual_media_and_position ... ok
+test jarvis::capabilities::tests::schema_bounds_and_types ... ok
+test jarvis::capabilities::tests::ids_cannot_be_paths_or_commands ... ok
+test jarvis::tasks::stage3_review_tests::irreversible_persist_failure_is_outcome_unknown ... ok
+test jarvis::model::tests::clamp_respects_negative_monitor_origin ... ok
+test jarvis::provider::tests::rejects_bad_endpoint ... ok
+test jarvis::tasks::stage3_review_tests::persist_failure_never_leaves_task_running ... ok
+test jarvis::provider::tests::bounds_unterminated_frame ... ok
+test jarvis::provider::byte_tests::utf8_survives_each_possible_network_split ... ok
+test lumora_player::native_tests::close_invalidates_a_resolving_open ... ok
+test lumora_player::jarvis_guard_tests::approval_guard_distinguishes_missing_and_explicit_idle ... ok
+test lumora_player::native_tests::session_and_command_validation_precedes_dispatch ... ok
+test native_player::cinema_input::tests::polling_emits_only_keyboard_edges ... ok
+test lumora_player::native_tests::uuids_and_utc_timestamps_satisfy_existing_history_envelope ... ok
+test native_player::cinema_input::tests::visible_controls_with_native_host_focus_still_route_shortcuts ... ok
+test native_player::history::tests::utc_validation_matches_calendar_overflow_and_midnight_rules ... ok
+test native_player::metrics::tests::nvidia_first_gpu_fields_retain_percent_and_megabyte_units ... ok
+test native_player::metrics::tests::process_cpu_uses_elapsed_process_time_with_c01_clamp ... ok
+test native_player::history::tests::canonical_numbers_preserve_js_thresholds_and_even_halfway_rounding ... ok
+test native_player::queued_window::tests::cancelled_queue_never_creates_windows ... ok
+test native_player::metrics::tests::cached_samples_and_disposal_do_not_wait_for_next_telemetry_interval ... ok
+test native_player::queued_window::tests::dropped_receiver_rolls_back_created_windows ... ok
+test native_player::queued_window::tests::successful_delivery_keeps_windows ... ok
+test native_player::queued_window::tests::timeout_during_creation_rolls_back ... ok
+test native_player::windows::focus_tests::hidden_or_background_overlay_never_steals_focus ... ok
+test player::tests::local_file_uri_decodes_windows_path_without_losing_unicode_or_special_chars ... ok
+test player::tests::malformed_local_file_uri_is_rejected ... ok
+test player::tests::all_levels_miss_yields_not_found ... ok
+test player::tests::manual_hit_takes_priority ... ok
+test jarvis::capabilities::native_controls_tests::native_numeric_control_schema ... ok
+test player::tests::remote_media_url_is_passed_through_unchanged ... ok
+test player::tests::scan_can_find_real_potplayer ... ok
+test player::tests::unc_file_uri_keeps_server_and_share_as_windows_path ... ok
+test player::tests::launch_bogus_exe_reports_failed ... ok
+test player_policy::tests::cleanup_policy_has_no_termination_or_name_wide_command_path ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::cleanup_refuses_pid_creation_path_args_and_parent_mismatches ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::default_policy_keeps_manual_selection_and_original_adapter_arguments ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::default_policy_still_passes_missing_or_malformed_config_to_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::even_matching_child_identity_cannot_authorize_window_cleanup ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::executable_cannot_be_rewritten_between_hash_and_spawn ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::explicit_stub_launch_records_exact_path_hash_argv_and_handle_identity ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::injected_spawn_failure_has_no_success_record_or_discovery_fallback ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::invalid_pe_rejects_before_spawn_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::invalid_uri_does_not_spawn_and_retains_error_record ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::junction_in_executable_ancestry_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::pre_spawn_audit_failure_refuses_to_call_spawn ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::same_path_preexisting_process_is_not_owned_by_this_run ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_directory_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_empty_player_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_flag_errors_do_not_call_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_invalid_hash_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_legacy_wrong_key_cannot_reenter_real_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_malformed_config_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_missing_hash_baseline_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_missing_player_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_nonexistent_player_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_relative_player_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_unreadable_config_rejects_without_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::strict_wrong_hash_rejects_and_records_measured_identity ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test player_policy::tests::unavailable_audit_directory_fails_before_any_spawn_or_discovery ... ignored, requires explicit harmless fixture and isolated evidence root; use strict-player harness
+test updater_tests::manifest_requires_a_well_formed_sha256_field ... ok
+test updater_tests::signed_release_version_must_match_exactly_once ... ok
+test updater_tests::payload_hash_is_checked_against_the_downloaded_bytes ... ok
+test launcher::tests::incomplete_directory_never_selected ... ok
+test native_player::queued_window::handshake_tests::expired_receiver_cannot_accept_a_buffered_window_result ... ok
+test native_player::metrics::tests::real_process_cpu_clock_is_monotonic_for_this_pid ... ok
+test player::tests::config_roundtrip ... ok
+test launcher::tests::interrupted_switch_is_quarantined ... ok
+test launcher::tests::edited_checksum_and_invalid_versions_are_rejected ... ok
+test player::tests::manual_miss_falls_through_not_manual ... ok
+test launcher::tests::failed_persistence_keeps_recovery_and_generation ... ok
+test jarvis::credentials::tests::fixture_roundtrip ... ok
+test acceptance_play::tests::isolation_strict_config_and_output_are_enforced ... ok
+test launcher::tests::corrupt_latest_uses_previous_both_corrupt_stop ... ok
+test jarvis::store::migration_tests::refuses_future_version_without_changing_it ... ok
+test launcher::tests::failed_atomic_replace_preserves_both_commits ... ok
+test jarvis::store::migration_tests::migration_failure_rolls_back_schema ... ok
+test launcher::tests::sealed_payload_detects_missing_changed_and_extra_files ... ok
+test launcher::tests::alternating_slots_keep_previous_commit ... ok
+test jarvis::configuration_tests::database_failure_keeps_previous_endpoint_and_key ... ok
+test jarvis::store::tests::transaction_order_recovery_and_cascade ... ok
+test launcher::tests::payload_repair_retains_old_bytes_and_recovers_interrupted_rename ... ok
+test jarvis::store::migration_tests::migrates_v1_without_losing_messages ... ok
+test player::tests::webdav_gateway_starts_on_loopback_and_is_owned_by_manager ... ok
+test native_player::metrics::tests::slow_gpu_process_is_terminated_within_the_probe_deadline ... ok
+test player::tests::player_exit_releases_only_its_gateway ... ok
+test playback_history::tests::production_identity_failure_never_launches_or_writes_a_started_receipt ... ok
+test playback_history::tests::production_launch_ipc_preserves_selected_identity_and_replays_receipt ... ok
+test playback_history::tests::production_launch_reports_database_failure_and_retries_unchanged_event ... ok
+
+test result: ok. 92 passed; 0 failed; 26 ignored; 0 measured; 0 filtered out; finished in 5.03s
+
