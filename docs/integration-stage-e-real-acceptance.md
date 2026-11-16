@@ -5,6 +5,7 @@
 | 项目 | 结果 | 实际范围/证据 |
 | --- | --- | --- |
 | 最终 Node | PASS | 93/93，tests/*.test.mjs、tests/jarvis/*.test.mjs、prototype/cinema/*.test.mjs；stage-e-final-node.log |
+| 原有 Cloud Node 独立测试 | PASS | 41/41；stage-e-cloud.log，本地/临时fixture，无外部服务请求验收 |
 | 最终 Rust/Tauri 库 | PASS | 92 passed /26 ignored /0 failed；stage-e-final-rust.log。忽略项不计验收通过 |
 | 真实 Tauri/WebView2 Assistant/Companion | PASS | 38/38；assistant-native-results.json |
 | 真实开发 exe + libmpv | PASS | 33/33；先前 stage-e-player-run5.log |

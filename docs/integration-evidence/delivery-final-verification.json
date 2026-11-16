@@ -1,0 +1,11 @@
+{
+  "artifactFilesChecked": 640,
+  "mismatches": [],
+  "exe": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\integration\\Lumora-Jarvis-1.1.2-dev-51b7c6b2cf79\\app.exe",
+  "sha256": "51b7c6b2cf79091160e61195d5a471b42ff9955e78fa86d1fb6145291f959a28",
+  "peVersion": "1.1.2",
+  "productName": "Lumora Jarvis Integration",
+  "baseline": "76f5b5d8f2fdb2255f8d054005919cd22dc1107f",
+  "applicationSourceCommit": "73f225a",
+  "testEvidenceCommit": "3453a9d"
+}
