@@ -4,7 +4,7 @@
 
 - Worktree：`D:\MyCinema.worktrees\lumora-jarvis-integration`
 - Branch：`integration/lumora-jarvis-v1.1.1`
-- Source HEAD：`ef0385db69790e30854f4a43796106320a2e7a7d`（报告提交后会更新为最终提交）
+- Application source HEAD：`ef0385db69790e30854f4a43796106320a2e7a7d`；本阶段报告提交见 `git log`
 - 旧基线：`ef0385db69790e30854f4a43796106320a2e7a7d`
 - 新包：`output/integration/Lumora-Jarvis-1.1.2-dev-stage12-0d153c944b4b/`
 - exe SHA-256：`0d153c944b4b7ba3696debb0d83f4e56b1dabfc88c62bb8913a4802c45d006e6`；旧包 SHA-256：`51b7c6b2cf79091160e61195d5a471b42ff9955e78fa86d1fb6145291f959a28`
