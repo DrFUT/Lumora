@@ -1,0 +1,18 @@
+PASS official111 actual WebView2 startup
+PASS official111 real source/library APIs create representative configuration
+PASS official111 graceful exit
+PASS official111 generates actual history and schema10
+PASS complete appdata and WebView profile backup byte-for-byte verified
+PASS rc1-copy actual WebView2 startup
+PASS RC1 reads all official111 database rows and schema unchanged
+PASS RC1 retains official111 UI preferences
+PASS RC1 retains full official111 localStorage
+PASS RC1 retains player configuration
+PASS Jarvis initializes separately without claiming old Jarvis data
+PASS rc1-copy graceful exit
+PASS immutable pre-upgrade backup remains unchanged
+PASS official111-restore actual WebView2 startup
+PASS official111 restarts using restored backup with exact database content
+PASS restored UI preferences
+PASS official111-restore graceful exit
+PASS backup still unchanged after restore rehearsal

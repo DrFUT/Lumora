@@ -1,0 +1,185 @@
+{
+  "rc1Files": 644,
+  "rc1ManifestSha256": "6719bddb45287ac7d3a8d5f9031d055cfce682bc754ed1da35b9b437b50e7c3e",
+  "manifestMismatches": [],
+  "oldInstaller": {
+    "path": "D:\\MyCinema\\.worktrees\\lumora-release-candidate\\.release-dev\\cargo-target\\release\\nsis\\x64\\installer.nsi",
+    "sha256": "d944cc62e68a9494732fe561823afb02feeccac88872e2fee128a66c84a52228",
+    "defines": {
+      "MANUFACTURER": "mycinema",
+      "PRODUCTNAME": "MyCinema",
+      "VERSION": "1.1.1",
+      "BUNDLEID": "com.mycinema.app",
+      "INSTALLMODE": "currentUser",
+      "UNINSTALLERSIGNCOMMAND": "",
+      "INSTALLWEBVIEW2MODE": "downloadBootstrapper"
+    },
+    "resolved": {
+      "uninstallKey": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\MyCinema",
+      "locationKey": "Software\\mycinema\\MyCinema",
+      "defaultDirectory": "$LOCALAPPDATA\\MyCinema",
+      "shortcut": "MyCinema.lnk"
+    },
+    "legacyProductAlias": null,
+    "excerpts": [
+      {
+        "line": 219,
+        "text": "  ReadRegStr $R0 SHCTX \"${UNINSTKEY}\" \"\""
+      },
+      {
+        "line": 220,
+        "text": "  ReadRegStr $R1 SHCTX \"${UNINSTKEY}\" \"UninstallString\""
+      },
+      {
+        "line": 230,
+        "text": "    ReadRegStr $R0 SHCTX \"${UNINSTKEY}\" \"DisplayVersion\""
+      },
+      {
+        "line": 354,
+        "text": "      ReadRegStr $4 SHCTX \"${MANUPRODUCTKEY}\" \"\""
+      },
+      {
+        "line": 355,
+        "text": "      ReadRegStr $R1 SHCTX \"${UNINSTKEY}\" \"UninstallString\""
+      },
+      {
+        "line": 487,
+        "text": "      StrCpy $INSTDIR \"$LOCALAPPDATA\\${PRODUCTNAME}\""
+      },
+      {
+        "line": 612,
+        "text": "  System::Call 'kernel32::CreateMutexW(p 0, i 0, w \"Local\\${BUNDLEID}.installer\") p .r0 ?e'"
+      },
+      {
+        "line": 2827,
+        "text": "  RMDir /r \"$INSTDIR\\.staging\""
+      },
+      {
+        "line": 2828,
+        "text": "  RMDir /r \"$INSTDIR\\.updates\""
+      },
+      {
+        "line": 2830,
+        "text": "  RMDir /r \"$INSTDIR\\.damaged\""
+      },
+      {
+        "line": 2834,
+        "text": "  RMDir /r /REBOOTOK \"$INSTDIR\\versions\""
+      },
+      {
+        "line": 3852,
+        "text": "    DeleteRegKey SHCTX \"${UNINSTKEY}\""
+      },
+      {
+        "line": 3871,
+        "text": "  ReadRegStr $4 SHCTX \"${MANUPRODUCTKEY}\" \"\""
+      }
+    ]
+  },
+  "rc1Installer": {
+    "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\.integration-rc1-build\\release\\nsis\\x64\\installer.nsi",
+    "sha256": "ddab5ae4091a411bced6f460e2550f55df1489b0b3faa35d7d34b72b4ec77399",
+    "defines": {
+      "MANUFACTURER": "mycinema",
+      "PRODUCTNAME": "Lumora",
+      "VERSION": "1.1.2",
+      "BUNDLEID": "com.mycinema.app",
+      "INSTALLMODE": "currentUser",
+      "UNINSTALLERSIGNCOMMAND": "",
+      "INSTALLWEBVIEW2MODE": "downloadBootstrapper"
+    },
+    "resolved": {
+      "uninstallKey": "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Lumora",
+      "locationKey": "Software\\mycinema\\Lumora",
+      "defaultDirectory": "$LOCALAPPDATA\\Lumora",
+      "shortcut": "Lumora.lnk"
+    },
+    "legacyProductAlias": true,
+    "excerpts": [
+      {
+        "line": 219,
+        "text": "  ReadRegStr $R0 SHCTX \"${UNINSTKEY}\" \"\""
+      },
+      {
+        "line": 220,
+        "text": "  ReadRegStr $R1 SHCTX \"${UNINSTKEY}\" \"UninstallString\""
+      },
+      {
+        "line": 230,
+        "text": "    ReadRegStr $R0 SHCTX \"${UNINSTKEY}\" \"DisplayVersion\""
+      },
+      {
+        "line": 354,
+        "text": "      ReadRegStr $4 SHCTX \"${MANUPRODUCTKEY}\" \"\""
+      },
+      {
+        "line": 355,
+        "text": "      ReadRegStr $R1 SHCTX \"${UNINSTKEY}\" \"UninstallString\""
+      },
+      {
+        "line": 487,
+        "text": "      StrCpy $INSTDIR \"$LOCALAPPDATA\\${PRODUCTNAME}\""
+      },
+      {
+        "line": 612,
+        "text": "  System::Call 'kernel32::CreateMutexW(p 0, i 0, w \"Local\\${BUNDLEID}.installer\") p .r0 ?e'"
+      },
+      {
+        "line": 2828,
+        "text": "  RMDir /r \"$INSTDIR\\.staging\""
+      },
+      {
+        "line": 2829,
+        "text": "  RMDir /r \"$INSTDIR\\.updates\""
+      },
+      {
+        "line": 2831,
+        "text": "  RMDir /r \"$INSTDIR\\.damaged\""
+      },
+      {
+        "line": 2835,
+        "text": "  RMDir /r /REBOOTOK \"$INSTDIR\\versions\""
+      },
+      {
+        "line": 3854,
+        "text": "    DeleteRegKey SHCTX \"${UNINSTKEY}\""
+      },
+      {
+        "line": 3873,
+        "text": "  ReadRegStr $4 SHCTX \"${MANUPRODUCTKEY}\" \"\""
+      }
+    ]
+  },
+  "databaseChangesSince111": "",
+  "rc1Config": {
+    "productName": "Lumora",
+    "version": "1.1.2",
+    "identifier": "com.mycinema.app",
+    "build": {
+      "frontendDist": "../.integration-rc1-dist",
+      "beforeBuildCommand": "node tools/integration-rc1-frontend.mjs"
+    },
+    "app": {
+      "windows": [
+        {
+          "title": "Lumora",
+          "width": 1600,
+          "height": 900,
+          "resizable": true,
+          "fullscreen": false,
+          "decorations": false
+        }
+      ]
+    },
+    "plugins": {
+      "updater": {
+        "endpoints": []
+      }
+    },
+    "bundle": {
+      "createUpdaterArtifacts": false
+    }
+  },
+  "upgradeIdentityMatch": false,
+  "finding": "Static installer identity regression: RC1 reads only Lumora registry paths; official 1.1.1 writes MyCinema. BUNDLEID equality protects a mutex, not previous-install discovery. Actual NSIS upgrade NOT TESTED."
+}

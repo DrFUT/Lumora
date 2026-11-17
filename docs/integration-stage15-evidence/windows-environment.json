@@ -1,0 +1,16 @@
+{
+  "vmServices": [],
+  "sandbox": false,
+  "webview": [
+    "157.0.4341.46",
+    "SetupMetrics"
+  ],
+  "os": {
+    "ProductName": "Windows 10 Home China",
+    "DisplayVersion": "24H2",
+    "CurrentBuild": "26100",
+    "UBR": 4652
+  },
+  "elevated": false,
+  "vmCommands": []
+}

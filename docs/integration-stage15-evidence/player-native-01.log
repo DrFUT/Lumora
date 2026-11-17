@@ -1,0 +1,16 @@
+PASS live Desktop and observed idle
+PASS raw player IPC remains restricted
+PASS actual Lumora library query
+PASS actual Desktop detail navigation
+PASS Desktop home navigation
+PASS same-process libmpv actual video
+PASS actual media identity/title
+PASS published Cinema UI V2 loaded
+PASS Cinema controls are an owned same-PID top-level window
+PASS actual foreground belongs to host/controls pair
+Error: timeout native reveal 
+    at until (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/integration-stage15-player-acceptance.mjs:11:174)
+    at async click (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/stage15-cinema-native.mjs:20:46)
+    at async Module.cinemaNative (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/stage15-cinema-native.mjs:22:15)
+    at async file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/integration-stage15-player-acceptance.mjs:32:2
+EVIDENCE D:\MyCinema.worktrees\lumora-jarvis-integration\output\playwright\stage15-player-native-01

@@ -1,0 +1,11 @@
+tests/player-integration.test.mjs
+tests/playback-business.test.mjs
+tests/media-sources.test.mjs
+D:\MyCinema.worktrees\lumora-jarvis-integration\prototype\cinema\cinema-v2.test.mjs
+D:\MyCinema.worktrees\lumora-jarvis-integration\prototype\cinema\player.test.mjs
+D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\frontend-build.test.mjs
+D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\media-library.test.mjs
+D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\navigation-guard.test.mjs
+D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\rc1-assets.test.mjs
+D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\state.test.mjs
+D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\task-ui.test.mjs

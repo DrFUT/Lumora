@@ -1,0 +1,7 @@
+PASS official111 actual WebView2 startup
+page.evaluate: Object
+    at invoke (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\integration-stage15-data-compatibility.mjs:20:34)
+    at D:\MyCinema.worktrees\lumora-jarvis-integration\tests\jarvis\integration-stage15-data-compatibility.mjs:29:8 {
+  log: [],
+  name: 'Error'
+}

@@ -1,0 +1,40 @@
+PASS three same-process real Tauri WebViews
+PASS isolated SQLite is authoritative; old localStorage preserved
+PASS UI provider save/overwrite and live HTTP connection
+PASS native DPAPI secret envelope and redacted snapshot
+PASS initial empty-session send and streaming completion
+PASS Enter/Shift+Enter and ordered multi-turn context
+PASS rename dialog
+PASS history switching and context isolation
+PASS delete dialog and no orphan messages
+PASS provider persistence failure preserves prior endpoint and credential
+PASS six shared states and floating/embedded/hidden/restore
+PASS stream continuity across carrier switches/main close/assistant close/reload
+PASS real request cancellation retains partial output
+PASS normalized http-error
+PASS normalized malformed
+PASS normalized empty
+PASS normalized model-error
+PASS normalized truncated
+PASS normalized timeout
+PASS native interaction does not write legacy localStorage
+PASS UI theme/motion/status/mode settings
+PASS Quick Panel keyboard and submit
+PASS request after error recovers
+PASS long conversation keeps navigation and composer in viewport {"height":860,"width":1380,"scrollHeight":860,"scrollWidth":1380,"header":0,"composer":802.0000228881836}
+PASS checkpoint failure releases active request
+PASS carrier persistence failure rolls back state
+PASS Win32 floating visibility/topmost/no non-client frame and desktop transparency {"y":80,"topmost":true,"x":40,"visible":true,"clientWidth":250,"dpi":120,"width":250,"height":300,"caption":true,"title":"Jarvis Companion","clientHeight":300}
+PASS real native pointer drag and durable position
+PASS native topmost off/on
+SOAK 2s workingSet=38948864 treeWorkingSet=947490816 treeProcesses=9
+SOAK 34s workingSet=38981632 treeWorkingSet=952250368 treeProcesses=9
+PASS bounded soak 60s 3 stable WebViews, no unsolicited model request; memory samples recorded
+PASS native compact window retains bounded layout {"height":583,"width":742,"scrollHeight":583,"scrollWidth":742,"header":0,"composer":525.2000045776367}
+PASS normal exit/restart restores conversations/settings/provider without resending
+PASS explicit exit cancels in-flight request and restores interrupted state
+PASS forced-exit recovery preserves partial and never auto resubmits
+PASS hiding last carrier preserves a visible recovery entry
+PASS assistant close when Companion hidden restores main entry
+PASS UI clear provider removes encrypted credential
+PASS background-disabled main close exits all windows

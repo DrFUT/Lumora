@@ -1,0 +1,62 @@
+{
+  "workspacesAndPackagesUnchanged": true,
+  "comparisons": {
+    "main": true,
+    "jarvis": true,
+    "tags": true,
+    "stage12": true,
+    "rc1": true
+  },
+  "applicationInputFiles": 768,
+  "applicationInputMismatches": [],
+  "historicalExtraProtectionMismatches": {
+    "main": [],
+    "jarvis": []
+  },
+  "desktop": {
+    "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\playwright\\stage15-desktop\\results.json",
+    "sha256": "b5b41c8ccfe2322410a8abb63afc4e77b8a5238ee49057f95516bbff0d2f499f",
+    "counts": {
+      "PASS": 14,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "NOT TESTED": 0
+    }
+  },
+  "assistant": {
+    "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\playwright\\stage15-assistant\\integration-assistant-native-results.json",
+    "sha256": "ee6378326b7d8efdfff688b60eb9503e477cf585e93c32ee248f9171a1d647b2",
+    "counts": {
+      "PASS": 38,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "NOT TESTED": 0
+    }
+  },
+  "player": {
+    "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\playwright\\stage15-player-native-08\\results.json",
+    "sha256": "948c00131bface40d8908e084836f606260cc3fe65941eb4fccc3e0de4bb1294",
+    "counts": {
+      "PASS": 32,
+      "FAIL": 0,
+      "BLOCKED": 1,
+      "NOT TESTED": 0
+    }
+  },
+  "authenticData": {
+    "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\playwright\\stage15-authentic-data-06\\results.json",
+    "sha256": "b0bb1427aa973d205c218f64f11bc4e24ea7bd10dacd09037fa2d7e3cee79549",
+    "counts": {
+      "PASS": 21,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "NOT TESTED": 0
+    }
+  },
+  "node": {
+    "pass": 68,
+    "fail": 0,
+    "skipped": 0,
+    "path": "docs/integration-stage15-evidence/node-regression.log"
+  }
+}

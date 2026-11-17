@@ -1,0 +1,15 @@
+docs/plans/2026-11-17-stage15-final-acceptance.md
+docs/integration-stage-1.5-final-report.md
+docs/integration-stage-1.5.0-environment-baseline.md
+docs/integration-stage-1.5.1-cinema-ui-acceptance.md
+docs/integration-stage-1.5.2-windows-install-lifecycle.md
+docs/integration-stage-1.5.3-user-data-migration.md
+docs/integration-stage-1.5.4-signing-distribution.md
+docs/integration-stage-1.5.5-final-regression.md
+tests/jarvis/integration-stage15-data-compatibility.mjs
+tests/jarvis/integration-stage15-player-acceptance.mjs
+tests/jarvis/stage15-cinema-native.mjs
+tools/integration-stage15-protection.py
+tools/integration-stage15-package-audit.py
+tools/integration-stage15-window.ps1
+docs/integration-stage15-evidence/ (new audit records/logs; large original data-02 diff retained locally)

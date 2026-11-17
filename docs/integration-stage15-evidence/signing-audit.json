@@ -1,0 +1,24 @@
+{
+  "signTool": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\signtool.exe",
+  "privateSigningCertificates": 0,
+  "files": [
+    {
+      "sha256": "71BE06E8EB6B3DF626A46D31EFA7778CBDB678E9DC265698F5A88E73F6C6402C",
+      "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\release-candidate\\Lumora-1.1.2-rc1\\portable\\app.exe",
+      "status": "NotSigned",
+      "version": "1.1.2"
+    },
+    {
+      "sha256": "0BCA00E56751832B59FF9C4C00887C26277543C927D5D34C0739F4D18F549A51",
+      "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\release-candidate\\Lumora-1.1.2-rc1\\installer\\Lumora_1.1.2_x64-setup.exe",
+      "status": "NotSigned",
+      "version": "1.1.2"
+    },
+    {
+      "sha256": "459439354B049FD90D7E0B5E28200D3B3954F7F42FD5BB39DCFE68E25E948453",
+      "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\release-candidate\\Lumora-1.1.2-rc1\\installer\\lumora-launcher.exe",
+      "status": "NotSigned",
+      "version": "1.1.2"
+    }
+  ]
+}

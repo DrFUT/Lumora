@@ -1,0 +1,22 @@
+PASS live Desktop and observed idle
+PASS raw player IPC remains restricted
+PASS actual Lumora library query
+PASS actual Desktop detail navigation
+PASS Desktop home navigation
+PASS same-process libmpv actual video
+PASS actual media identity/title
+PASS published Cinema UI V2 loaded
+PASS Cinema controls are an owned same-PID top-level window
+FAIL actual foreground belongs to host/controls pair
+AssertionError [ERR_ASSERTION]: actual foreground belongs to host/controls pair {"foreground":{"hwnd":1116168,"pid":42260,"root":1116168,"owner":0,"visible":true,"title":"Sid Meier's Civilization VI (DX12)","className":"WinClass_FXS","rect":{"L":0,"T":0,"R":2560,"B":1440}},"target":527534,"host":592428}
+    at check (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/integration-stage15-player-acceptance.mjs:12:132)
+    at Module.cinemaNative (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/stage15-cinema-native.mjs:17:34)
+    at async file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/integration-stage15-player-acceptance.mjs:33:6 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+EVIDENCE D:\MyCinema.worktrees\lumora-jarvis-integration\output\playwright\stage15-player-native-06

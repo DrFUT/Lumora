@@ -1,0 +1,760 @@
+{
+  "note": "Local retained originals; hashes captured after test completion. Source scripts and reports committed separately. Backups remain at paths documented in data report.",
+  "files": [
+    {
+      "path": "docs/integration-stage15-evidence/assistant.log",
+      "bytes": 2511,
+      "sha256": "633e294191533d66c2c2105ec4b74ea8f0dd0e00dffee394b9de43a5c942b6e7"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/data-compatibility-01.log",
+      "bytes": 343,
+      "sha256": "6b42defa5e2fd48ba7ca84fc3444be6249b3372a6a96304f70c6ef3a2f777f25"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/data-compatibility-02.log",
+      "bytes": 41231,
+      "sha256": "95f08d8b931ec07a3b37fceaa73585cf15e5685d41f904214e6937d0d5707091"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/data-compatibility-03.log",
+      "bytes": 326,
+      "sha256": "16d9d58303b8c51b69a36b067ef93ad91bc33cbe417a487c700fd8f0c788bfce"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/data-compatibility-04.log",
+      "bytes": 921,
+      "sha256": "4c5d80b04c500f60d9bb780e1633f4c3be06ebbeef5430b6f763f40ce3544c98"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/data-compatibility-05.log",
+      "bytes": 198,
+      "sha256": "0a08008a93e15c687f580ab3d31474134fd6cc1a57055c29167e8fe1cc5b3d4e"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/data-compatibility-06.log",
+      "bytes": 1127,
+      "sha256": "4b60d1c16509976250089a27cf38dbd140fd76a0ede4a1a3876e5532637e7a84"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/desktop.log",
+      "bytes": 490,
+      "sha256": "fb0711758b2d9588ce6503653b0166bb1dec216ee22ffc0036b46a2949d16954"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/node-cases.txt",
+      "bytes": 763,
+      "sha256": "1960086afafcc739c5e680710cbe98145b8e51228752e4737683dfe792542091"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/node-regression.log",
+      "bytes": 6154,
+      "sha256": "080e4e9c23f45cfbae0330fe386ba150ca4a43be61b957c61b9587f62ada8efb"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/official111-extract.log",
+      "bytes": 199,
+      "sha256": "b4efb715eb9baa986367ed0043a4d45703c75484b8052e20a6db435fbe10e108"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/official111-source.json",
+      "bytes": 262,
+      "sha256": "90e455e14967c04f86fd29be0be71918146b27b5023711e53dcb1a242e1388bf"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/package-audit-v2.json",
+      "bytes": 5683,
+      "sha256": "1015affc46b631fa3800c9b949d93f57817e97bb003f7a730096ec369f345cdf"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/package-audit.json",
+      "bytes": 5682,
+      "sha256": "74ab2e02d42dab2306e8b41a88566a1b7ab69a4491fdfc594af4eaa74ae3a716"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/player-diagnostic.log",
+      "bytes": 6995,
+      "sha256": "10a4559b6cc305e7bf59477aad7af6e44a10ac06d57dcf5c0e4acd3e539c8bfe"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/player-native-01.log",
+      "bytes": 1060,
+      "sha256": "3dbf39dd5b62a4435f95d1a4db6cee1f7f803509904f568fb22a759311d05845"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/player-native-02.log",
+      "bytes": 1060,
+      "sha256": "2c0b5313d01018407801c59d76e4cc27fe01a3256c30a31f4d8150d6863ed8f4"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/player-native-03.log",
+      "bytes": 1011,
+      "sha256": "64c7463dc1186c94c94c62dcfbb2045e71a39724ec87e011d8591da9285af7f0"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/player-native-04.log",
+      "bytes": 1165,
+      "sha256": "2cdb1208e6c46341b09916187cd9e23bfeeb2f10328a1f857814ee2dbf74a9d1"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/player-native-05.log",
+      "bytes": 1468,
+      "sha256": "699b440849fbbe068d4af4eef27ac73681509c2ffc9ecfd51beb4fa16c5911ca"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/player-native-06.log",
+      "bytes": 1339,
+      "sha256": "b0f34410d7d9d428e332de43be97f750b9895a7daac23379c543b9ee3cb2e119"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/player-native-07.log",
+      "bytes": 1670,
+      "sha256": "c7c23623410c4d7343b7af3acb6f576ddf8b2a3f5b6e5c2a22b91ba5b249140d"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/player-native-08.log",
+      "bytes": 1388,
+      "sha256": "457c8d5da12eff98b81a5e327bd66f946126c0db6fb88060a428d9ebe9a6989e"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/process-identity-diagnostic.json",
+      "bytes": 213,
+      "sha256": "465cd2d2e46f9eb81d59215a56e3ffd694e8307a6d6a886cc5e44b02f4619ed5"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/protection-before.json",
+      "bytes": 173611,
+      "sha256": "c7f57fd36dc89bd49701dec8d233662c154dcf639a913da2dbd5035da59321e0"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/protection-final.json",
+      "bytes": 173611,
+      "sha256": "c7f57fd36dc89bd49701dec8d233662c154dcf639a913da2dbd5035da59321e0"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/signing-audit.json",
+      "bytes": 1055,
+      "sha256": "5ab8beabe75d11d4ee2b9d3f588fca8af0efc1635c7f5869e915d6f1fc62dcfb"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/verification-summary.json",
+      "bytes": 1830,
+      "sha256": "1c55d4b68aae8cf1f66ee756012ae61e56f55471f5503ee3730101f6b8517fdb"
+    },
+    {
+      "path": "docs/integration-stage15-evidence/windows-environment.json",
+      "bytes": 294,
+      "sha256": "2a87fa4e37b7938aabcec150a60e04ebc2c83d840b05d099b237a16b78248117"
+    },
+    {
+      "path": "output/playwright/stage15-assistant/integration-assistant-assistant.png",
+      "bytes": 289385,
+      "sha256": "27786010f5f198e6ac986b2fdcbda92f0ee0f604caed91aaa4fa30520f530b4c"
+    },
+    {
+      "path": "output/playwright/stage15-assistant/integration-assistant-companion.png",
+      "bytes": 55652,
+      "sha256": "f04299574f3e1187328a0a8025af0afb9b9351ca6ced72bd2f68d84f50f0af24"
+    },
+    {
+      "path": "output/playwright/stage15-assistant/integration-assistant-desktop-companion.png",
+      "bytes": 43557,
+      "sha256": "4f2ac9ee9cc9bbd387faacf2aba800f02936e7d8250a63b34e19cd749d2ec97d"
+    },
+    {
+      "path": "output/playwright/stage15-assistant/integration-assistant-native-results.json",
+      "bytes": 8900,
+      "sha256": "ee6378326b7d8efdfff688b60eb9503e477cf585e93c32ee248f9171a1d647b2"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-01/library-api.json",
+      "bytes": 281,
+      "sha256": "7be33d2842ed189d4b2fb30ade4833235e8f7e55b831d65d425cf1f3d0028339"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-01/official111-stderr.log",
+      "bytes": 115,
+      "sha256": "2dc889f6b4e330e3fe78ec8a7ed092d6ceef99348ca262ae007890f1f8f9aa93"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-01/results.json",
+      "bytes": 1256,
+      "sha256": "dbb99d2cacf4d250f7dc42180426f3e997f01e3588200eae029b2f17a6e920e3"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-01/source-api.json",
+      "bytes": 248,
+      "sha256": "7e9ef3b9bcafefdcdcdc7e916e228a64d32823cab884d2f9d3ff841f39ab1f6b"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/backup-manifest.json",
+      "bytes": 34150,
+      "sha256": "6d92b491facf5c3e267fc792dcdfda0491551c322f41bd6fad76b5fc7bac5496"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/library-api.json",
+      "bytes": 281,
+      "sha256": "c1b73500e2585cd7265924a9a88dace603ac6b29e8a5ba452e5a5ee533dfa148"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/official111-database.json",
+      "bytes": 37819,
+      "sha256": "7540785f198605ec1aed3ee08372134b3a8537cc4050032d595994f992923190"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/official111-desktop.png",
+      "bytes": 1077819,
+      "sha256": "708256cfb5e100fb00faacadf362119a5bf5c62243e764f4af1b918732343b59"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/official111-localstorage.json",
+      "bytes": 793906,
+      "sha256": "4bace87ef399c573b980b0bf2732a61baf74875c525b1ffcda7a02f0029bf721"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/official111-stderr.log",
+      "bytes": 115,
+      "sha256": "1448c55c3088f2a2348324068f787851cfe476742f163836835e25c3e0eee6b0"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/rc1-copy-stderr.log",
+      "bytes": 115,
+      "sha256": "cb77870fe5404d1940e2fa9ab4065ce006b4b32cba24c3a68b7a8bceb4725508"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/rc1-database.json",
+      "bytes": 37819,
+      "sha256": "7540785f198605ec1aed3ee08372134b3a8537cc4050032d595994f992923190"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/results.json",
+      "bytes": 22686,
+      "sha256": "ff4e0b1364cb1f7d93b9e3b665a53912fcce044bb6fcef1696c5c70d90b8a9cd"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/scan-api.json",
+      "bytes": 640,
+      "sha256": "b0f64ae83d99e8173b31ab91ea17a47f33f9070ac4bbdf79d79c13345df81c4f"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-02/source-api.json",
+      "bytes": 248,
+      "sha256": "7e9ef3b9bcafefdcdcdc7e916e228a64d32823cab884d2f9d3ff841f39ab1f6b"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-03/backup-manifest.json",
+      "bytes": 35249,
+      "sha256": "3ca1da705d55174dedf408e8c188692a3acabac1ab7c07bfc9f113210ecd982b"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-03/library-api.json",
+      "bytes": 281,
+      "sha256": "fd0e40a5aa3676b88b9faa8bf57387f198db2c2f477016ed4f5881d0720656fe"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-03/official111-database.json",
+      "bytes": 39172,
+      "sha256": "ef63a44393f2cb500bbaa31d51d91aa92e9bd65b560df260fbedbba2c164e921"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-03/official111-desktop.png",
+      "bytes": 2137977,
+      "sha256": "4930566fa0ac06973b0efef0e47e4c15d578568dd39e70aae05018dc0845fa9a"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-03/official111-localstorage.json",
+      "bytes": 597445,
+      "sha256": "cc58f25896855a6983c53a117eb3915d4cdd2fc51dcb5c87462de33ca3150043"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-03/official111-stderr.log",
+      "bytes": 115,
+      "sha256": "1d6c5f921ac86205c75a0c2f46ff4ec63f6b5e792d2d409c6ef4ae3cfb2a56c6"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-03/results.json",
+      "bytes": 1903,
+      "sha256": "2468eb0d1d16a0ce71a7a2b6dfd36922bacf9f284de3f09dd886ccb7ac1c121e"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-03/scan-api.json",
+      "bytes": 640,
+      "sha256": "b0f64ae83d99e8173b31ab91ea17a47f33f9070ac4bbdf79d79c13345df81c4f"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-03/source-api.json",
+      "bytes": 248,
+      "sha256": "7e9ef3b9bcafefdcdcdc7e916e228a64d32823cab884d2f9d3ff841f39ab1f6b"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/backup-manifest.json",
+      "bytes": 34307,
+      "sha256": "c21da2a56e7f28dc76dc49b01f94b6f8a97dac4137c54ef798d79878e129ccc2"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/library-api.json",
+      "bytes": 281,
+      "sha256": "26ec380f267c1f030dda2cf05e7d8d2167e6bc89f7e87d4f35d9e5b848c9e0c1"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/official111-database.json",
+      "bytes": 38723,
+      "sha256": "2e0c474322c8b35bee2be4063ccd872113f33760e982effdcab550a20a72953a"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/official111-desktop.png",
+      "bytes": 1119550,
+      "sha256": "3a16fae1df523e7cfa981df5d57cba25f090d328a063c8411f7c19889023751c"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/official111-localstorage.json",
+      "bytes": 793906,
+      "sha256": "56c6498a10b1746c90e816940805cf38ff60acadb9d6dfae73f4d72354a43a87"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/official111-restore-stderr.log",
+      "bytes": 115,
+      "sha256": "8f1a1cf4e7683c55c288c6274f9791c4f71f33876ee56f0442050d4de88acf3d"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/official111-stderr.log",
+      "bytes": 115,
+      "sha256": "4793f2aca43b5de96486ec003adc95b5e6185394a1370504f019e37b705b56c7"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/rc1-copy-stderr.log",
+      "bytes": 115,
+      "sha256": "74bc6da3f79f4072cdbd70a9ea4a1a998ec40cd94ef428968b2cf171ef0d0ee8"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/rc1-database.json",
+      "bytes": 38723,
+      "sha256": "2e0c474322c8b35bee2be4063ccd872113f33760e982effdcab550a20a72953a"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/rc1-localstorage.json",
+      "bytes": 793906,
+      "sha256": "aa7efef9b02079a2ab56c846facf83a2401f3c22c1e111ccfbfc846ab00418e5"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/rc1-retained-data.png",
+      "bytes": 1565390,
+      "sha256": "c6dd3f8d0acb94c30b1f4a449eae1ff9d7dd47e97a3f498c105bf75e68a744fe"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/results.json",
+      "bytes": 2661,
+      "sha256": "2176013878a5130a9e1be964585c07a3acfdc1425cebd593e87dd3ce6ec4d1d1"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/scan-api.json",
+      "bytes": 640,
+      "sha256": "b0f64ae83d99e8173b31ab91ea17a47f33f9070ac4bbdf79d79c13345df81c4f"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-04/source-api.json",
+      "bytes": 248,
+      "sha256": "7e9ef3b9bcafefdcdcdc7e916e228a64d32823cab884d2f9d3ff841f39ab1f6b"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-05/library-api.json",
+      "bytes": 281,
+      "sha256": "a9df500d2e0a6b94352f83b11ad5c2eb02ff68f0a95175e7724f2bd12007b769"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-05/official111-desktop.png",
+      "bytes": 1078387,
+      "sha256": "a13ea48ee16f33efa4e07149d396795efc59d362a69f365b9d165df1248ef8db"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-05/official111-localstorage.json",
+      "bytes": 793906,
+      "sha256": "b736645e55a589fb86ff9e131fdc6d0faf1d3dbe4ce1d78e95d774523b3b92ef"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-05/official111-owned-processes.json",
+      "bytes": 66,
+      "sha256": "fed2f8d16b4ee22414c995464c9f667ebd6fcd51c1964e6b4372d7a66a0d3654"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-05/official111-stderr.log",
+      "bytes": 115,
+      "sha256": "64a81bf0bd6823edb2b4281971dbb8058f000157c91968346a5dfc9fc3fb606a"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-05/results.json",
+      "bytes": 1637,
+      "sha256": "023644ca7ae3a8e3fb391fbdafbf40f0f49c071b78095061941843b18c2dd54f"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-05/scan-api.json",
+      "bytes": 640,
+      "sha256": "b0f64ae83d99e8173b31ab91ea17a47f33f9070ac4bbdf79d79c13345df81c4f"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-05/source-api.json",
+      "bytes": 248,
+      "sha256": "7e9ef3b9bcafefdcdcdc7e916e228a64d32823cab884d2f9d3ff841f39ab1f6b"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/backup-manifest.json",
+      "bytes": 34161,
+      "sha256": "5878b5e8cc3bd37257594b23c35c9f89f3071ed3b907dc2966ae5aca3c8a47cc"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/library-api.json",
+      "bytes": 281,
+      "sha256": "e5475408702962fd660ecc9d6c0f96022c9603621f0bd1c2265fdf4045f93276"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/official111-database.json",
+      "bytes": 40076,
+      "sha256": "e60abfe3b27a0fb9a88c3f9763aca11eb00b52b0f888f835aef34e0dd91bc71b"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/official111-desktop.png",
+      "bytes": 1078762,
+      "sha256": "b5a1e9a7cc3cc20bfd088a93bb6828098842112f88ab4ceaebf3b4477899d035"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/official111-localstorage.json",
+      "bytes": 793906,
+      "sha256": "714c555e11b45f3a48b74864853393c277bec603af16440b705cf531da73569a"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/official111-owned-processes.json",
+      "bytes": 893,
+      "sha256": "f586e518fa616b2e26b3f553c5392e1708718e09f3a8a0c28a6843771726969c"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/official111-restore-owned-processes.json",
+      "bytes": 1824,
+      "sha256": "23293ba470ffb130bb0a7d7ea2f270f4b3b2a018e9668aaeb74f0bd2efb0311a"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/official111-restore-stderr.log",
+      "bytes": 115,
+      "sha256": "b572f1397381ac8f6673904cdb573d24dffa008a7cf0b0287b264a1b317f0588"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/official111-stderr.log",
+      "bytes": 115,
+      "sha256": "6d6e663f6ee62b265c3bd6a42caa7497233b7565cfd2e4c0cd4255119c47aa2b"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/rc1-copy-owned-processes.json",
+      "bytes": 1214,
+      "sha256": "1d9eddd12015cc30bff88a05466a2d9359c5f33cf769df26305baaa62e17a4bb"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/rc1-copy-stderr.log",
+      "bytes": 115,
+      "sha256": "7668b398ce1243d705d9623370f592fd91e7e684c6ca3ad870833e0efeaa0d2d"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/rc1-database.json",
+      "bytes": 40076,
+      "sha256": "e60abfe3b27a0fb9a88c3f9763aca11eb00b52b0f888f835aef34e0dd91bc71b"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/rc1-localstorage.json",
+      "bytes": 793906,
+      "sha256": "77dadfe8931e9e99e5336b129bcbcd70bb09ee44fd030fe228ec2de9bb55dae0"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/rc1-retained-data.png",
+      "bytes": 1603650,
+      "sha256": "b4a715b604574cc4f54e974a02fde4d3e7d7db8489de4d1d8de150b8739dba2f"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/results.json",
+      "bytes": 8550,
+      "sha256": "b0bb1427aa973d205c218f64f11bc4e24ea7bd10dacd09037fa2d7e3cee79549"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/scan-api.json",
+      "bytes": 640,
+      "sha256": "b0f64ae83d99e8173b31ab91ea17a47f33f9070ac4bbdf79d79c13345df81c4f"
+    },
+    {
+      "path": "output/playwright/stage15-authentic-data-06/source-api.json",
+      "bytes": 248,
+      "sha256": "7e9ef3b9bcafefdcdcdc7e916e228a64d32823cab884d2f9d3ff841f39ab1f6b"
+    },
+    {
+      "path": "output/playwright/stage15-desktop/desktop-real.png",
+      "bytes": 1172028,
+      "sha256": "07708e807308034007ac429f6f9fc5d3c0b7b929e22ad9158d7e4146564b7f39"
+    },
+    {
+      "path": "output/playwright/stage15-desktop/results.json",
+      "bytes": 1483,
+      "sha256": "b5b41c8ccfe2322410a8abb63afc4e77b8a5238ee49057f95516bbff0d2f499f"
+    },
+    {
+      "path": "output/playwright/stage15-desktop/stderr.log",
+      "bytes": 230,
+      "sha256": "af93b9da98528025d881667e1ee39212abef20f90c6d477e6d352661520d78eb"
+    },
+    {
+      "path": "output/playwright/stage15-player-diagnostic/actual-native-video.png",
+      "bytes": 1093244,
+      "sha256": "87ba6510aaedecd4da6fccc395cf70074ca2e584b66eff46f79ab3cb1f89d1c4"
+    },
+    {
+      "path": "output/playwright/stage15-player-diagnostic/assistant-real-player.png",
+      "bytes": 480862,
+      "sha256": "555d1c84516e4c66ef6c804f6e0fffdac5270d8a65f318a0f8c5343fe2fb8070"
+    },
+    {
+      "path": "output/playwright/stage15-player-diagnostic/cinema-ui-v2.png",
+      "bytes": 7663,
+      "sha256": "815d39f1f1a47896b89577a45436d5ce6b49abe41385779f529115c8bd1e882c"
+    },
+    {
+      "path": "output/playwright/stage15-player-diagnostic/desktop-embedded.png",
+      "bytes": 1097037,
+      "sha256": "7318ba446a2ccc17717d3ee3f9d61de97843e7e735755d306c6d0cf2c3bdb587"
+    },
+    {
+      "path": "output/playwright/stage15-player-diagnostic/results.json",
+      "bytes": 23797,
+      "sha256": "949f4885d8979e4870b53a1ae267085c207a2d9f967951a8d45ac67764246e6d"
+    },
+    {
+      "path": "output/playwright/stage15-player-diagnostic/window-diagnostic-error.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "output/playwright/stage15-player-diagnostic/window-diagnostic.json",
+      "bytes": 5742,
+      "sha256": "461f6386564678ea4cf4c68baabade7d38baa89276a4d39932494e9c7f8707b1"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-01/native-input.json",
+      "bytes": 36669,
+      "sha256": "213c3d09238107da9a3e2202fa1fbdd8320910c942ee56275962d4c68df63b4a"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-01/results.json",
+      "bytes": 6482,
+      "sha256": "afd3dab6a2ff969d7fd929c57015643cd391336164412be04910b442ad71b6e6"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-01/window-topology.json",
+      "bytes": 9915,
+      "sha256": "2d33bd3e64341657d82352c813ad492e665e7dbc466ba015fbc780ccb5aaf96b"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-02/cinema-diagnostics.json",
+      "bytes": 996,
+      "sha256": "b14e8507ff68098b585eb24a4070f0a01e542031f69164e0ae16e45805c8c4a3"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-02/native-input.json",
+      "bytes": 61180,
+      "sha256": "5b59d1aecc38c2bd35a32b924544298c2693c689f0ab39bdc55ec6e51071e562"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-02/results.json",
+      "bytes": 6482,
+      "sha256": "cf8be5d58a9cd1a4d214046a073d1fe8684b5cda0c412c89b824ddbf34650bad"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-02/window-topology.json",
+      "bytes": 9919,
+      "sha256": "fbf6980ed5897b56f00f64b4760aa2ae127dbe7bdbd1c30f26706f5d62a62176"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-03/cinema-diagnostics.json",
+      "bytes": 1368,
+      "sha256": "adbc0d4cf817ddeace58d0f33db6f9415ab9b9bc325784f8c354306f83a0ea60"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-03/native-input.json",
+      "bytes": 36647,
+      "sha256": "841d636a8a074fd8f2017ac05543790d56482fe70722038dc2c0c840dd8446e8"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-03/results.json",
+      "bytes": 6500,
+      "sha256": "1e7d5fb5b6b18fe4b06fd9ebd368f165d836b0ab8ce5351408f62db56730604d"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-03/window-topology.json",
+      "bytes": 9926,
+      "sha256": "c334c343fcbfef52b9ae1d9bff6ff787a339bdd525a8f94ec333b8aedc872e10"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-04/cinema-diagnostics.json",
+      "bytes": 1768,
+      "sha256": "8f990824c6da40daacc6fce68391cc979c57c3139f3247f297c86640f14008e0"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-04/native-cinema-info.png",
+      "bytes": 99673,
+      "sha256": "b94b56e5aaab83332f42530ba270d0aeb6f59c0dec27efd2500603ac9bb2316f"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-04/native-input.json",
+      "bytes": 244912,
+      "sha256": "2a2341b08c3b47f76acc5c8353bd93fbd62a4b592d971aa19339198bb41a2481"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-04/results.json",
+      "bytes": 6989,
+      "sha256": "47d1cadc142b933751fff5da340b2425044e5c35d5b64a16ff367367cf9b50cf"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-04/window-topology.json",
+      "bytes": 9918,
+      "sha256": "ab7e20fb64e57a2038d451351445857a2f8ed9772c647e0d4340581cd5ef0168"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-05/cinema-after-native.png",
+      "bytes": 7663,
+      "sha256": "815d39f1f1a47896b89577a45436d5ce6b49abe41385779f529115c8bd1e882c"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-05/cinema-diagnostics.json",
+      "bytes": 7214,
+      "sha256": "a79d23271e6219e761aae001225b99b7cf3662a3ac2ab860da1b31cfd4142afc"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-05/native-cinema-info.png",
+      "bytes": 99262,
+      "sha256": "3e9eb18267e70c7a749aaac72109aa8663023bd3dda149521be1954f247e22e7"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-05/native-input.json",
+      "bytes": 576777,
+      "sha256": "2cec4562460e627a14be40023f7f1a22c45b772f266642da0f71c0b0920457db"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-05/results.json",
+      "bytes": 7829,
+      "sha256": "e03fa7cbae8f1d98757b352d0ba85bd51aff38eb7916b46ac3a929105c93e527"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-05/window-topology.json",
+      "bytes": 9943,
+      "sha256": "838e71fdb6801f324cdf4b368230839a11bdb767c64be35deb970d70a7d5e31d"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-06/cinema-after-native.png",
+      "bytes": 27024,
+      "sha256": "9ef94eb7ed76dd43c7b12a4bf687c010a00a222dad2076abcd2df2549fac654e"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-06/cinema-diagnostics.json",
+      "bytes": 1509,
+      "sha256": "2842c32c399b09b0085121f5be08d6641a57092a5acf6811010601b9f549e884"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-06/native-input.json",
+      "bytes": 12144,
+      "sha256": "f9fa5aee1bbad4d5e148639ad0b68f90ce4d3367294d831f19e36cf29ac02cb1"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-06/results.json",
+      "bytes": 6663,
+      "sha256": "9e9d9ea0737f958cd9ee421fb81b044285d552e2d03cbe32406678b413096f7d"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-06/window-topology.json",
+      "bytes": 9855,
+      "sha256": "5f086b496210e62404769b51fc1835a9982aeee300d4eaeb069656acac379b3d"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-07/actual-native-video.png",
+      "bytes": 1086720,
+      "sha256": "981500426fb3fe6620708a37147ada8c21d9c7e5b6afe34d7bdc76d90f6cb0a2"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-07/assistant-real-player.png",
+      "bytes": 485235,
+      "sha256": "23b2d4e7bd605e3b49e7e83aaa2166c7711aea019cf87d21557ba1e14e19b1aa"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-07/cinema-after-native.png",
+      "bytes": 28388,
+      "sha256": "44335999e759e1452cadf735227ee3e141a4b9b91742640e87476cefa00cd6ad"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-07/cinema-diagnostics.json",
+      "bytes": 1249,
+      "sha256": "c485c454546a16365ebf8311d6660362de7e79885b6c4c669bc5b06d166499d7"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-07/cinema-ui-v2.png",
+      "bytes": 7663,
+      "sha256": "815d39f1f1a47896b89577a45436d5ce6b49abe41385779f529115c8bd1e882c"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-07/desktop-embedded.png",
+      "bytes": 1101600,
+      "sha256": "9f6722dcd1a91819cda97d88f9d2a25a2f8d0f8b6d24e429a3c285f04cf10a90"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-07/native-input.json",
+      "bytes": 12238,
+      "sha256": "5df7a84f9c2164b99a503652cf59446f8e992658391ab6292597157fc0c0516d"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-07/results.json",
+      "bytes": 11756,
+      "sha256": "6ac467f72b53a6d00b42144c0a402daabd6f56fadbadefb1e2fdcabe09f3a0fd"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-07/window-topology.json",
+      "bytes": 9971,
+      "sha256": "75c7ef9c7c0e3a93b5811de615a6613eb191a820aa26cba19f8d9906908d5979"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-08/actual-native-video.png",
+      "bytes": 1111070,
+      "sha256": "0d7fba97d70fad90acd63fe3ecdf8051e39efdac16cf707916314125f94cf507"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-08/assistant-real-player.png",
+      "bytes": 480832,
+      "sha256": "01094c569a980695c9e447649d14e9690e51934bd078d6ca4c13dd94a231c66a"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-08/cinema-after-native.png",
+      "bytes": 30061,
+      "sha256": "9f52e08b177e4e8513f7e0633048d19bec412ee258bffaa394c6359cf1f478d0"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-08/cinema-diagnostics.json",
+      "bytes": 1264,
+      "sha256": "9575409b77614b588529c2b34ac29c040da7cf75ed91ea79bed8656c99dc93cb"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-08/cinema-ui-v2.png",
+      "bytes": 7663,
+      "sha256": "815d39f1f1a47896b89577a45436d5ce6b49abe41385779f529115c8bd1e882c"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-08/desktop-embedded.png",
+      "bytes": 7394,
+      "sha256": "5653115b182165de0848bbbfa0971cc83d17aa394d499212932c07038a378fa5"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-08/native-input.json",
+      "bytes": 12257,
+      "sha256": "0e8bcf2f8bb41fcc8d4d2da3c5209651bd0ba6e33238b3cf7166a03a93dfffcb"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-08/results.json",
+      "bytes": 10959,
+      "sha256": "948c00131bface40d8908e084836f606260cc3fe65941eb4fccc3e0de4bb1294"
+    },
+    {
+      "path": "output/playwright/stage15-player-native-08/window-topology.json",
+      "bytes": 9989,
+      "sha256": "dbd191c287b1b0e7148ff3e09bce171625673199a2c7782f0819ac59f2f78573"
+    }
+  ]
+}
