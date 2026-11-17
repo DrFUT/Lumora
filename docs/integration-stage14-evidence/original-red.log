@@ -1,0 +1,51 @@
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:24] "GET /index.html HTTP/1.1" 200 -
+
+Running 1 test using 1 worker
+
+(node:40560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] "GET /index.html HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] "GET /app.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] code 404, message File not found
+[WebServer] ::ffff:127.0.0.1 - - [17/Nov/2026 10:16:26] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  x  1 [chromium] › tests\detail-presentation.spec.ts:36:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection (8.5s)
+
+
+  1) [chromium] › tests\detail-presentation.spec.ts:36:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      44 |   await expect(page.locator('.detail-episode').last()).toBeDisabled();
+      45 |   await page.locator('.detail-episode').first().click();
+    > 46 |   await expect.poll(()=>page.evaluate(()=>(window as any).detailCalls.filter((c:any)=>c.cmd==='playback_update').length)).toBe(1);
+         |                                                                                                                           ^
+      47 |   const calls=await page.evaluate(()=>(window as any).detailCalls);
+      48 |   expect(calls.find((c:any)=>c.cmd==='play_launch').args).toEqual({workId:'series:901',episodeId:201});
+      49 |   expect(calls.find((c:any)=>c.cmd==='playback_update').args.episodeId).toBe(201);
+        at D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:46:123
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\stage14-original-red\detail-presentation-offici-ed6d5-nd-exact-playback-selection-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    output\playwright\stage14-original-red\detail-presentation-offici-ed6d5-nd-exact-playback-selection-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\stage14-original-red\detail-presentation-offici-ed6d5-nd-exact-playback-selection-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\detail-presentation.spec.ts:36:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection 

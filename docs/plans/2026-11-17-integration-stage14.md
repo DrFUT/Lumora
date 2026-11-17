@@ -1,0 +1,10 @@
+# Stage 1.4 implementation plan
+Spec: user Integration Stage 1.4, candidate assessment only. Execute inline with executing-plans.
+Goal: correct test fixture, determine concurrency boundary, create and accept isolated Lumora 1.1.2 RC1.
+Constraints: protect main/original Jarvis/TV/all old outputs; no reset/clean/stash/merge/push/tag/release. Same 1.1.2 numeric version authorized for unique RC path; no upload. No test timeout/assertion relaxation.
+1. Baseline: snapshot protected source/dirty/tag/complete Stage12 package; verify all raw historical result JSON/logs, build/signing/resources.
+2. Fixture RED→GREEN: preserve original file; original test unchanged RED; implement proper exact event DTO fixture; preserve exact episode selection and once-only compensation assertions; add saved receipt/no duplicate write and unchanged-event retry coverage, malformed receipt feedback. Product code untouched.
+3. Concurrency: collect resource/script/timer/rAF/document visibility timeline in test fixture, separate 1 vs 2/4 workers with same assertions/timeouts; isolate contexts/profile and server/port. Diagnose point of failure before harness fix. Real Tauri independent launches remain separate; don't infer no product bug from non-reproduction.
+4. Candidate only after 2/3: independent staging/target/config/output, product Lumora/version1.1.2, official identity and resources without profile migration; disable candidate updater artifacts; compile release and launcher, try NSIS if available. Review package for credentials/user data/mock paths/debug dependencies. Record source commit and SHA manifest.
+5. RC native acceptance: use isolated app data and actual release exe/bundled runtimes; startup/restart/settings/lifecycle, Assistant/SSE(local fixture explicit), Player/Cinema/Jarvis; record HWND blocks honestly. No production test hooks enabled to cheat acceptance.
+6. Final report: evidence status tables, historical vs fresh, protection/manifest/source verification, fresh final review via skill, local commits only. PARTIAL if material uncertainty.

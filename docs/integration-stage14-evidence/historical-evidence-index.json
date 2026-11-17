@@ -1,0 +1,37 @@
+{
+  "assistant": {
+    "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\playwright\\stage13-assistant\\integration-assistant-native-results.json",
+    "keys": [
+      "fixture",
+      "dataDir",
+      "results",
+      "samples",
+      "requests"
+    ]
+  },
+  "playerSoak": {
+    "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\playwright\\player-1794823720149\\results.json",
+    "keys": [
+      "exe",
+      "sha256",
+      "dataDir",
+      "soakStarted",
+      "soakEnded",
+      "soakSamples",
+      "soakErrors",
+      "fixture",
+      "checks"
+    ]
+  },
+  "startup": {
+    "path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\docs\\integration-stage13-evidence\\startup-runs.json",
+    "keys": [
+      "exe",
+      "exeSha256",
+      "runs",
+      "pass",
+      "fail",
+      "records"
+    ]
+  }
+}

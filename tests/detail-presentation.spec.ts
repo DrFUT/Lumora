@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,type Page} from './fixtures/desktop-diagnostics';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const img='https://image.tmdb.org/t/p/';
@@ -22,7 +22,18 @@ async function setup(page:Page,target='/index.html') {
       related:[{id:'movie:902',tmdbId:902,title:'星际之旅：启程',year:'2021',poster:img+'w500/poster.jpg'},{tmdbId:903,title:'星际之旅：归航',year:'2027',poster:img+'w500/poster.jpg'}],
       seasons:[{number:1,name:'第一季'},{number:2,name:'第二季'}],
       episodes:[...Array.from({length:28},(_,i)=>({id:100+i,seasonNumber:1,episodeNumber:i+1,title:'航行日志 '+(i+1),overview:'在未知星海中，一次新的探索即将开始。',runtime:45,still:img+'w780/episode.jpg',available:true})),{id:201,seasonNumber:2,episodeNumber:3,title:'新的信号',available:true},{seasonNumber:2,episodeNumber:4,title:'未入库',available:false}]};
+    // Contract introduced by 28e17ea: Rust owns history; retry uses an immutable event.
+    g.historyFixture={saved:false,retryFails:false,event:{schemaVersion:1,event_id:'3b826099-1ffc-4813-a06f-522d35a4a2f2',session_id:'459d0f72-37f9-442a-a971-c9fc4e19f3b1',work_id:901,work_kind:'series',media_file_id:1201,episode_id:201,played_at:1794873600,time_source:'player_launch'}};
     g.LUMORA={invokeSafe:async(cmd:string,args:any)=>{g.detailCalls.push({cmd,args});
+      if(cmd==='play_launch') {
+        if(args.workId!=='series:901'||args.episodeId!==201)return {ok:false,error:{code:'not_found'}};
+        const f=g.historyFixture;return {ok:true,data:{ok:true,historySaved:f.saved,historyEvent:f.event}};
+      }
+      if(cmd==='playback_update') {
+        const f=g.historyFixture;
+        if(JSON.stringify(args)!==JSON.stringify({event:f.event}))throw new Error('history retry must preserve exact event');
+        return f.retryFails?{ok:false,error:{code:'internal'}}:{ok:true,data:{ok:true,sessionId:f.event.session_id}};
+      }
       if(cmd==='work_get') return {ok:true,data:{work:args.id==='movie:902'?{...g.testWork,id:'movie:902',title:'星际之旅：启程',kind:'movie',episodes:[],seasons:[]}:g.testWork}};
       if(cmd==='catalog_browse'&&args.request.action==='person')return {ok:true,data:{person:{id:args.request.tmdbId,name:'林远',birthday:'1990-01-02',placeOfBirth:'上海',department:'Acting',profile:img+'w185/person0.jpg',biography:'林远是一位来自上海的演员。',works:[{...g.testWork,id:'tmdb:movie:905',external:true,kind:'movie',title:'星际之外',tmdbId:905,artwork:{poster:img+'w500/poster.jpg'},year:2024}]}}};
       if(cmd==='catalog_browse'&&args.request.action==='work')return {ok:true,data:{work:{...g.testWork,id:`tmdb:${args.request.kind}:${args.request.tmdbId}`,external:true,tmdbId:args.request.tmdbId,kind:'movie',title:'星际之旅：归航',cast:[],related:[],stills:[],seasons:[],episodes:[],presentationCached:true}}};
@@ -46,8 +57,31 @@ test('official logos, sharp backdrop, full episode rail, seasons and exact playb
   await expect.poll(()=>page.evaluate(()=>(window as any).detailCalls.filter((c:any)=>c.cmd==='playback_update').length)).toBe(1);
   const calls=await page.evaluate(()=>(window as any).detailCalls);
   expect(calls.find((c:any)=>c.cmd==='play_launch').args).toEqual({workId:'series:901',episodeId:201});
-  expect(calls.find((c:any)=>c.cmd==='playback_update').args.episodeId).toBe(201);
+  expect(calls.find((c:any)=>c.cmd==='playback_update').args.event.episode_id).toBe(201);
+  expect(calls.find((c:any)=>c.cmd==='playback_update').args).toEqual({event:await page.evaluate(()=>(window as any).historyFixture.event)});
 });
+test('successful native history receipt never submits a duplicate frontend history write',async({page})=>{
+  await setup(page);
+  await page.evaluate(()=>(window as any).historyFixture.saved=true);
+  await page.locator('[data-detail-season]').selectOption('2');
+  await page.locator('.detail-episode').first().click();
+  await expect.poll(()=>page.evaluate(()=>eval('playBusy'))).toBe(false);
+  const calls=await page.evaluate(()=>(window as any).detailCalls);
+  expect(calls.filter((c:any)=>c.cmd==='play_launch').map((c:any)=>c.args)).toEqual([{workId:'series:901',episodeId:201}]);
+  expect(calls.filter((c:any)=>c.cmd==='playback_update')).toHaveLength(0);
+  await expect(page.locator('#toast')).not.toContainText('保存失败');
+});
+
+test('failed history retry reports failure without relaunching or losing exact episode identity',async({page})=>{
+  await setup(page);await page.evaluate(()=>(window as any).historyFixture.retryFails=true);
+  await page.locator('[data-detail-season]').selectOption('2');await page.locator('.detail-episode').first().click();
+  await expect(page.locator('#toast')).toContainText('最近播放记录保存失败');
+  const calls=await page.evaluate(()=>(window as any).detailCalls);
+  expect(calls.filter((c:any)=>c.cmd==='play_launch').map((c:any)=>c.args)).toEqual([{workId:'series:901',episodeId:201}]);
+  expect(calls.filter((c:any)=>c.cmd==='playback_update')).toHaveLength(1);
+  expect(calls.find((c:any)=>c.cmd==='playback_update').args).toEqual({event:await page.evaluate(()=>(window as any).historyFixture.event)});
+});
+
 test('cast, external collection navigation and Escape returns through detail history',async({page})=>{
   await setup(page);
   await expect(page.locator('.detail-person')).toHaveCount(5);
@@ -127,7 +161,7 @@ test('failed official logo keeps the readable title and cached details work offl
   await expect(page.locator('.detail-episode')).toHaveCount(28);
   expect(await page.evaluate(()=>(window as any).detailCalls.some((c:any)=>c.cmd==='work_presentation_refresh'))).toBe(false);
 });
-test('desktop and narrow layout remain scrollable without horizontal page overflow',async({page})=>{
+test('desktop and narrow layout remain scrollable without horizontal page overflow',async({page},testInfo)=>{
   await page.setViewportSize({width:1600,height:1000});
   await setup(page);
   await expect(page.locator('[data-fav], [data-detail-album]')).toHaveCount(0);
@@ -150,15 +184,15 @@ test('desktop and narrow layout remain scrollable without horizontal page overfl
   await expect(page.getByRole('dialog',{name:'加入专辑'})).toBeVisible();
   await page.keyboard.press('Escape');
   expect(await page.evaluate(()=>(window as any).detailCalls.some((c:any)=>c.cmd==='play_launch'))).toBe(false);
-  await page.screenshot({path:'.rc-runtime/detail-desktop-fixture.png'});
+  await page.screenshot({path:testInfo.outputPath('detail-desktop-fixture.png')});
   await page.locator('.detail-scroll').evaluate(el=>el.scrollTop=650);
-  await page.screenshot({path:'.rc-runtime/detail-sections-fixture.png'});
+  await page.screenshot({path:testInfo.outputPath('detail-sections-fixture.png')});
   await page.setViewportSize({width:480,height:860});
   await page.locator('.detail-scroll').evaluate(el=>el.scrollTop=0);
   expect(await page.locator('.detail-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
   await expect(page.locator('.detail-actions [data-play]')).toBeVisible();
   await checkPlacement();
-  await page.screenshot({path:'.rc-runtime/detail-narrow-fixture.png'});
+  await page.screenshot({path:testInfo.outputPath('detail-narrow-fixture.png')});
 });
 
 test('static file URL can render and select cached episodes without a server',async({page})=>{
