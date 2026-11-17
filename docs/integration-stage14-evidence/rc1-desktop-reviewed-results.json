@@ -1,0 +1,63 @@
+{
+  "exe": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\release-candidate\\Lumora-1.1.2-rc1\\portable\\app.exe",
+  "sha256": "71be06e8eb6b3df626a46d31efa7778cbdb678e9dc265698f5a88e73f6c6402c",
+  "dataDir": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\.integration-runtime\\rc1-desktop-whxPX6",
+  "results": [
+    {
+      "name": "real release starts and embeds Companion",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop core navigation present",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop movie navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop series navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop documentary navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop variety navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "home returns",
+      "status": "PASS"
+    },
+    {
+      "name": "search displays actual SQLite work",
+      "status": "PASS"
+    },
+    {
+      "name": "real service detail and playback entry",
+      "status": "PASS"
+    },
+    {
+      "name": "recent history empty state from real service",
+      "status": "PASS"
+    },
+    {
+      "name": "settings apply",
+      "status": "PASS"
+    },
+    {
+      "name": "normal process exit",
+      "status": "PASS"
+    },
+    {
+      "name": "settings persist across real restart",
+      "status": "PASS"
+    },
+    {
+      "name": "normal process exit",
+      "status": "PASS"
+    }
+  ]
+}

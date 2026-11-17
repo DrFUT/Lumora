@@ -1,0 +1,52 @@
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:51] "GET /index.html HTTP/1.1" 200 -
+
+Running 1 test using 1 worker
+
+(node:14144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] "GET /index.html HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] "GET /styles.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] "GET /player-integration.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] "GET /data/ui.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] "GET /artwork.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] "GET /mock.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] "GET /app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] "GET /personal.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] "GET /player-integration.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] code 404, message File not found
+[WebServer] 127.0.0.1 - - [17/Nov/2026 11:50:52] "GET /tv-gate0.mjs HTTP/1.1" 404 -
+  x  1 [chromium] › tests\detail-presentation.spec.ts:293:5 › history fixture rejects an in-place mutation of the returned receipt (2.2s)
+
+
+  1) [chromium] › tests\detail-presentation.spec.ts:293:5 › history fixture rejects an in-place mutation of the returned receipt 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+      Object {
+    -   "canonicalPlayedAt": 1794873600,
+    -   "rejected": true,
+    -   "sameReference": false,
+    +   "canonicalPlayedAt": 1794873601,
+    +   "rejected": false,
+    +   "sameReference": true,
+      }
+
+      299 |   return {sameReference:event===g.historyFixture.event,canonicalPlayedAt:g.historyFixture.event.played_at,rejected};
+      300 |  });
+    > 301 |  expect(actual).toEqual({sameReference:false,canonicalPlayedAt:1794873600,rejected:true});
+          |                 ^
+      302 | });
+      303 |
+        at D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:301:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\stage14-review-mutation-red\detail-presentation-histor-91140-ion-of-the-returned-receipt-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\stage14-review-mutation-red\detail-presentation-histor-91140-ion-of-the-returned-receipt-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\detail-presentation.spec.ts:293:5 › history fixture rejects an in-place mutation of the returned receipt 

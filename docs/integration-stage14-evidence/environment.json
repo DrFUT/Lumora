@@ -1,0 +1,16 @@
+{
+  "Windows": {
+    "UBR": 4652,
+    "ProductName": "Windows 10 Home China",
+    "DisplayVersion": "24H2",
+    "Build": "26100"
+  },
+  "Rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "WebView2": [
+    "157.0.4341.46",
+    "SetupMetrics"
+  ],
+  "Python": "Python 3.14.0",
+  "Node": "v24.21.0",
+  "Tauri": "tauri-cli 2.12.0"
+}

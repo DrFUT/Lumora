@@ -1,0 +1,5 @@
+PASS real release starts and embeds Companion
+PASS Desktop core navigation present
+Error: target channel not reached: movie
+    at until (file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/integration-rc1-desktop-acceptance.mjs:8:179)
+    at async file:///D:/MyCinema.worktrees/lumora-jarvis-integration/tests/jarvis/integration-rc1-desktop-acceptance.mjs:20:176

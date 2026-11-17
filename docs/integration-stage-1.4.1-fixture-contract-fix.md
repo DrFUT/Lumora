@@ -15,3 +15,7 @@
 定向修正后同一4 Worker×2轮17项测试得到34/34 PASS，见 `queue128-detail-w4-v2.log`。初次新增测试使用 window.playBusy 访问 lexical 变量错误，已改为读取实际 lexical playBusy，原失败日志 `fixture-green.log` 保留。全集结果在1.4.2和最终报告记录。
 
 其他 Desktop spec 仅将固定截图路径改为 testInfo.outputPath，以免覆盖历史证据或并发争用；没有改业务预期、等待时长或跳过项。
+
+## 独立审查补强
+
+审查发现初版canonical/receipt共享引用，可能漏掉前端原地改写事件。review-mutation-red.log确认篡改played_at会同时改掉预期值而被错误接受。现基准事件Object.freeze、响应structuredClone、调用参数structuredClone快照；原地篡改必须被拒绝。另补缺失/畸形receipt反馈与不重新launch断言。详情20/20PASS，最新四Worker全集67/67PASS（full-w4-reviewed.log）。所有旧失败日志和fixture仍保留，业务源码未改。

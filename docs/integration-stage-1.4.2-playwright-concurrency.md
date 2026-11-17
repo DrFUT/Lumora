@@ -23,3 +23,7 @@ Python3.14 ThreadingHTTPServer/TCPServer 默认 request_queue_size=5。Windows �
 设置 NODE_PATH=D:/MyCinema/node_modules、LUMORA_DESKTOP_RUN=新的唯一名称、LUMORA_DESKTOP_PORT=空闲独立端口，运行 `node D:/MyCinema/node_modules/@playwright/test/cli.js test --config playwright.stage14.config.ts --workers 1`。需要持续trace/video时显式设置LUMORA_DESKTOP_CAPTURE=1。新配置为本阶段审计入口，原默认playwright.config.ts保留原样，不能声称默认入口已通过或已消除全部环境边界。
 
 本轮原生控制组6/6、RC1新Profile6/6及版本化布局2/2启动成功，未复现真实Tauri booting失败。这是该机器该构建的观察结果，不能当成所有Windows机器无启动缺陷的证明。
+
+## 审查修正后的最后一次全量
+
+full-w4-reviewed.log：四Worker67/67PASS，2.6分钟；包含新增3项审查回归，原有horizontal-common测试、原业务断言和30秒总预算未改。前序63/64和54/64等失败均保留，不重写为PASS。横向拖拽在本轮未复现，不代表它已有已确认根因或修复。此前实例捕获/并行编译等负载差异只提示环境边界，不足以单独宣称唯一原因。

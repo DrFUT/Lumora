@@ -1,0 +1,24 @@
+{
+  "reviewHead": "e2307b2fc70a070ccc53d2b28e39ac9edde3b175",
+  "workingTree": "",
+  "rcFiles": 644,
+  "manifestListedFiles": 643,
+  "manifestMismatches": [],
+  "buildInputMismatches": [],
+  "applicationBusinessChangesSinceBase": "",
+  "nativeResults": {
+    "assistant": {
+      "PASS": 38
+    },
+    "desktop": {
+      "PASS": 14
+    },
+    "player": {
+      "PASS": 31,
+      "BLOCKED": 1
+    }
+  },
+  "exeSha256": "71be06e8eb6b3df626a46d31efa7778cbdb678e9dc265698f5a88e73f6c6402c",
+  "installerSha256": "0bca00e56751832b59ff9c4c00887c26277543c927d5d34c0739f4d18f549a51",
+  "defaultDesktopKnownFailure": "horizontal-common.spec.ts:34: unchanged30s overall test budget; both final w1/w4 63PASS1FAIL; no all-green claim"
+}

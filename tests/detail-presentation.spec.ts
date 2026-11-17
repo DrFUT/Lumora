@@ -23,11 +23,11 @@ async function setup(page:Page,target='/index.html') {
       seasons:[{number:1,name:'第一季'},{number:2,name:'第二季'}],
       episodes:[...Array.from({length:28},(_,i)=>({id:100+i,seasonNumber:1,episodeNumber:i+1,title:'航行日志 '+(i+1),overview:'在未知星海中，一次新的探索即将开始。',runtime:45,still:img+'w780/episode.jpg',available:true})),{id:201,seasonNumber:2,episodeNumber:3,title:'新的信号',available:true},{seasonNumber:2,episodeNumber:4,title:'未入库',available:false}]};
     // Contract introduced by 28e17ea: Rust owns history; retry uses an immutable event.
-    g.historyFixture={saved:false,retryFails:false,event:{schemaVersion:1,event_id:'3b826099-1ffc-4813-a06f-522d35a4a2f2',session_id:'459d0f72-37f9-442a-a971-c9fc4e19f3b1',work_id:901,work_kind:'series',media_file_id:1201,episode_id:201,played_at:1794873600,time_source:'player_launch'}};
-    g.LUMORA={invokeSafe:async(cmd:string,args:any)=>{g.detailCalls.push({cmd,args});
+    g.historyFixture={saved:false,retryFails:false,event:Object.freeze({schemaVersion:1,event_id:'3b826099-1ffc-4813-a06f-522d35a4a2f2',session_id:'459d0f72-37f9-442a-a971-c9fc4e19f3b1',work_id:901,work_kind:'series',media_file_id:1201,episode_id:201,played_at:1794873600,time_source:'player_launch'})};
+    g.LUMORA={invokeSafe:async(cmd:string,args:any)=>{g.detailCalls.push({cmd,args:structuredClone(args)});
       if(cmd==='play_launch') {
         if(args.workId!=='series:901'||args.episodeId!==201)return {ok:false,error:{code:'not_found'}};
-        const f=g.historyFixture;return {ok:true,data:{ok:true,historySaved:f.saved,historyEvent:f.event}};
+        const f=g.historyFixture;return {ok:true,data:{ok:true,historySaved:f.saved,historyEvent:f.receiptOverride==='missing'?undefined:f.receiptOverride==='malformed'?{episode_id:201}:structuredClone(f.event)}};
       }
       if(cmd==='playback_update') {
         const f=g.historyFixture;
@@ -287,4 +287,25 @@ test('buttons keep arrow keys and keyboard clicks are not swallowed after a drag
   expect(await page.locator('[data-still]').first().evaluate(el=>!el.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true})))).toBe(false);
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-still-viewer]')).toHaveCount(1);
+});
+
+// Adversarial control: corrupt a received DTO in-place; canonical receipt must survive.
+test('history fixture rejects an in-place mutation of the returned receipt',async({page})=>{
+ await setup(page);
+ const actual=await page.evaluate(async()=>{
+  const g=window as any,launch=await g.LUMORA.invokeSafe('play_launch',{workId:'series:901',episodeId:201});
+  const event=launch.data.historyEvent;event.played_at++;
+  let rejected=false;try{await g.LUMORA.invokeSafe('playback_update',{event});}catch{rejected=true;}
+  return {sameReference:event===g.historyFixture.event,canonicalPlayedAt:g.historyFixture.event.played_at,rejected};
+ });
+ expect(actual).toEqual({sameReference:false,canonicalPlayedAt:1794873600,rejected:true});
+});
+
+for(const receiptOverride of ['missing','malformed'])test(receiptOverride+' history receipt reports failed persistence and never relaunches',async({page})=>{
+ await setup(page);await page.evaluate(value=>(window as any).historyFixture.receiptOverride=value,receiptOverride);
+ await page.locator('[data-detail-season]').selectOption('2');await page.locator('.detail-episode').first().click();
+ await expect(page.locator('#toast')).toContainText('最近播放记录保存失败');
+ const calls=await page.evaluate(()=>(window as any).detailCalls);
+ expect(calls.filter((c:any)=>c.cmd==='play_launch').map((c:any)=>c.args)).toEqual([{workId:'series:901',episodeId:201}]);
+ expect(calls.filter((c:any)=>c.cmd==='playback_update')).toHaveLength(receiptOverride==='missing'?0:1);
 });

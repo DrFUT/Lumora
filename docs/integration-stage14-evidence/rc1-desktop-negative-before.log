@@ -1,0 +1,14 @@
+PASS real release starts and embeds Companion
+PASS Desktop core navigation present
+PASS Desktop movie navigation
+PASS Desktop series navigation
+PASS Desktop documentary navigation
+PASS Desktop variety navigation
+PASS home returns
+PASS search displays actual SQLite work
+PASS real service detail and playback entry
+PASS recent history empty state from real service
+PASS settings apply
+PASS normal process exit
+PASS settings persist across real restart
+PASS normal process exit

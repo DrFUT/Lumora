@@ -1,0 +1,26 @@
+{
+  "main": {
+    "headUnchanged": true,
+    "branchUnchanged": true,
+    "statusUnchanged": true,
+    "hashMismatches": []
+  },
+  "jarvis": {
+    "headUnchanged": true,
+    "branchUnchanged": true,
+    "statusUnchanged": true,
+    "hashMismatches": []
+  },
+  "stage12": {
+    "files": 641,
+    "allHashesUnchanged": true
+  },
+  "rc1": {
+    "files": 644,
+    "manifestMismatches": [],
+    "inputMismatches": [],
+    "exeSha256": "71be06e8eb6b3df626a46d31efa7778cbdb678e9dc265698f5a88e73f6c6402c"
+  },
+  "tagsUnchanged": true,
+  "businessChangesSinceBase": ""
+}

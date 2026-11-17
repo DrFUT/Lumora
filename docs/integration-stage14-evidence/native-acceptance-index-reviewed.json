@@ -1,0 +1,12 @@
+{
+  "previousIndex": "native-acceptance-index.json",
+  "previousDesktopScriptArchive": "rc1-desktop-acceptance-before-review.mjs.txt",
+  "previousScriptCommit": "e2307b2",
+  "note": "Previous results retained; current channel acceptance supersedes initial click-only checks",
+  "desktop": {
+    "script": "tests\\jarvis\\integration-rc1-desktop-acceptance.mjs",
+    "scriptSha256": "d94a33dc8ced35d122c2feb820b488089d54fded38b571b648758b75e83bab1f",
+    "results": "docs\\integration-stage14-evidence\\rc1-desktop-reviewed-results.json",
+    "resultSha256": "81dcabf6067ae7cf8949849bcf3a8c3a0b27999d62408287625f0a931664e13b"
+  }
+}

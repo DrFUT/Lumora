@@ -1,0 +1,33 @@
+{
+  "applicationSourceCommit": "13f8d01930c1beb72e56510ca69d542127a2c6de",
+  "reviewedRange": "3125c59..e2307b2",
+  "reviewImportantFindings": 2,
+  "reviewFixPasses": 1,
+  "fixedFindings": 2,
+  "desktopFullLatest": {
+    "pass": 67,
+    "fail": 0,
+    "workers": 4,
+    "log": "full-w4-reviewed.log"
+  },
+  "detailFocused": {
+    "pass": 20,
+    "fail": 0
+  },
+  "desktopNativeReviewed": {
+    "pass": 14,
+    "fail": 0
+  },
+  "negativeControls": {
+    "receiptInPlaceMutationBefore": "FAIL(expected independent receipt was not protected)",
+    "navigationHandlerRemovedBefore": "false PASS (weak harness)",
+    "navigationHandlerRemovedAfter": "expected FAIL (target page not reached)"
+  },
+  "externalModel": "BLOCKED",
+  "cinemaForeground": "BLOCKED",
+  "status": "PARTIAL",
+  "protection": "protection-final.json",
+  "nativeEvidence": "native-acceptance-index-reviewed.json",
+  "historicalNativeIndex": "native-acceptance-index.json refers to e2307b2 scripts; original desktop script archived",
+  "retainedOriginalCounts": "earlier w1/w4 each63PASS1FAIL of64; not rewritten"
+}
