@@ -2,7 +2,15 @@
 
 ## 结论：BLOCKED
 
-本阶段起点为 `0cca03142a11ae756ff56ea08a3ac436ba761e0d`；实现提交为 `2ce1aaf`，最终交付报告提交为 `276780b`。修改只发生在 `D:\MyCinema.worktrees\lumora-jarvis-integration`，未修改主仓库、原 Jarvis Worktree 或 TV Mode。
+本阶段起点为 `0cca03142a11ae756ff56ea08a3ac436ba761e0d`；实现提交为 `2ce1aaf`，最终交付报告提交为 `def4ddb`。修改只发生在 `D:\MyCinema.worktrees\lumora-jarvis-integration`，未修改主仓库、原 Jarvis Worktree 或 TV Mode。
+
+### 修改文件
+
+- `src-tauri/nsis/installer.nsi`
+- `src-tauri/src/native_player/cinema_input.rs`
+- `tests/installer-identity-stage16.test.mjs`
+- `tests/cinema-wake-stage16.test.mjs`
+- Stage 1.6 baseline/design/acceptance/final reports under `docs/`
 
 ### 已完成
 
