@@ -1,0 +1,26 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {stageRcFrontend} from '../../tools/integration-rc1-frontend.mjs';
+test('RC assets preserve runtime UI and exclude test code without touching sources or old output',()=>{
+ mkdirSync(resolve('.integration-runtime'),{recursive:true});
+ const root=mkdtempSync(resolve('.integration-runtime/rc-assets-'));
+ mkdirSync(join(root,'prototype/cinema'),{recursive:true});mkdirSync(join(root,'jarvis'));
+ const html='<html><body>Lumora</body></html>';
+ writeFileSync(join(root,'prototype/index.html'),html);
+ writeFileSync(join(root,'prototype/cinema/panel.js'),'native');
+ writeFileSync(join(root,'prototype/cinema/player.test.mjs'),'TEST SECRET');
+ writeFileSync(join(root,'prototype/mock.js'),'UI compatibility');
+ writeFileSync(join(root,'jarvis/embedded.js'),'embedded');
+ const {out}=stageRcFrontend(root);
+ assert.equal(readFileSync(join(root,'prototype/index.html'),'utf8'),html);
+ assert.ok(existsSync(join(root,'prototype/cinema/player.test.mjs')));
+ assert.equal(readFileSync(join(out,'cinema/panel.js'),'utf8'),'native');
+ assert.equal(readFileSync(join(out,'mock.js'),'utf8'),'UI compatibility');
+ assert.equal(existsSync(join(out,'cinema/player.test.mjs')),false);
+ assert.equal(readFileSync(join(out,'index.html'),'utf8').match(/jarvis\/embedded.js/g).length,1);
+ assert.throws(()=>stageRcFrontend(root),/existing_rc_frontend/);
+ const manifest=JSON.parse(readFileSync(join(out,'asset-manifest.json'),'utf8'));
+ assert.ok(manifest.files.every(f=>f.sha256.length===64&&!f.path.includes('.test.')));
+});
