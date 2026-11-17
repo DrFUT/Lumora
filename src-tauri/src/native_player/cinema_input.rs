@@ -77,6 +77,7 @@ unsafe extern "system" {
 unsafe extern "system" {
     fn GetCurrentThreadId() -> u32;
     fn GetModuleHandleW(name: *const u16) -> isize;
+    fn GetTickCount64() -> u64;
 }
 struct Context {
     app: AppHandle,
@@ -84,6 +85,7 @@ struct Context {
     overlay: AtomicIsize,
     visible: AtomicBool,
     wake_pending: AtomicBool,
+    wake_deadline: AtomicU64,
     focused: AtomicBool,
     captured: AtomicU64,
     thread: AtomicU32,
@@ -112,8 +114,9 @@ pub fn debug() -> serde_json::Value {
 }
 fn own(c: &Context, h: isize) -> bool {
     let root = unsafe { GetAncestor(h, 2) };
-    root != 0
-        && (root == c.host.load(Ordering::Relaxed) || root == c.overlay.load(Ordering::Relaxed))
+    (h != 0 && (h == c.host.load(Ordering::Relaxed) || h == c.overlay.load(Ordering::Relaxed)))
+        || (root != 0
+            && (root == c.host.load(Ordering::Relaxed) || root == c.overlay.load(Ordering::Relaxed)))
 }
 fn needs_native_keys(visible: bool, foreground: isize, host: isize, overlay: isize) -> bool {
     // A visible overlay may not own keyboard focus after restoring the native
@@ -171,7 +174,21 @@ unsafe extern "system" fn mouse(code: i32, w: usize, l: isize) -> isize {
                     && point.y >= origin.y
                     && point.x < origin.x + rect.right
                     && point.y < origin.y + rect.bottom
-                    && !c.wake_pending.swap(true, Ordering::SeqCst)
+                    && {
+                        // A successful native emit can still be missed while
+                        // WebView2 is transitioning its transparent hit-test
+                        // state.  Retry at a bounded rate until the frontend
+                        // acknowledges the wake by making the overlay visible.
+                        let now = unsafe { GetTickCount64() };
+                        let deadline = c.wake_deadline.load(Ordering::Relaxed);
+                        if now >= deadline {
+                            c.wake_pending.store(true, Ordering::SeqCst);
+                            c.wake_deadline.store(now.saturating_add(250), Ordering::SeqCst);
+                            true
+                        } else {
+                            false
+                        }
+                    }
                 {
                     emit(c, json!({"kind":"activity"}));
                 }
@@ -269,6 +286,7 @@ pub fn visible(value: bool) {
     if let Some(c) = CONTEXT.get() {
         c.visible.store(value, Ordering::SeqCst);
         c.wake_pending.store(false, Ordering::SeqCst);
+        c.wake_deadline.store(0, Ordering::SeqCst);
     }
 }
 pub fn start(app: AppHandle, host: isize, overlay: isize) -> Result<(), String> {
@@ -283,6 +301,7 @@ pub fn start(app: AppHandle, host: isize, overlay: isize) -> Result<(), String> 
         overlay: AtomicIsize::new(overlay),
         visible: AtomicBool::new(true),
         wake_pending: AtomicBool::new(false),
+        wake_deadline: AtomicU64::new(0),
         focused: AtomicBool::new(true),
         captured: AtomicU64::new(0),
         thread: AtomicU32::new(0),
