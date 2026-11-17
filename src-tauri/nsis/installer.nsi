@@ -68,6 +68,11 @@ ${StrLoc}
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCTNAME}"
 !define MANUKEY "Software\${MANUFACTURER}"
 !define MANUPRODUCTKEY "${MANUKEY}\${PRODUCTNAME}"
+; Lumora 1.1.1 was shipped as MyCinema.  Keep the public identity Lumora,
+; but read the old current-user installer identity during a one-time upgrade.
+!define LEGACY_PRODUCTNAME "MyCinema"
+!define LEGACY_UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${LEGACY_PRODUCTNAME}"
+!define LEGACY_MANUPRODUCTKEY "${MANUKEY}\${LEGACY_PRODUCTNAME}"
 !define UNINSTALLERSIGNCOMMAND "{{uninstaller_sign_cmd}}"
 !define ESTIMATEDSIZE "{{estimated_size}}"
 !define STARTMENUFOLDER "{{start_menu_folder}}"
@@ -82,6 +87,9 @@ Var InstallMutex
 Var InstallFileLock
 Var UnVersionHandle
 Var UnVersionName
+Var ExistingUninstallKey
+Var ExistingProductKey
+Var LegacyInstallDetected
 
 Name "${PRODUCTNAME}"
 BrandingText "${COPYRIGHT}"
@@ -222,8 +230,8 @@ Function PageReinstall
   wix_loop_done:
 
   ; Check if there is an existing installation, if not, abort the reinstall page
-  ReadRegStr $R0 SHCTX "${UNINSTKEY}" ""
-  ReadRegStr $R1 SHCTX "${UNINSTKEY}" "UninstallString"
+  ReadRegStr $R0 SHCTX "$ExistingUninstallKey" ""
+  ReadRegStr $R1 SHCTX "$ExistingUninstallKey" "UninstallString"
   ${IfThen} "$R0$R1" == "" ${|} Abort ${|}
 
   ; Compare this installar version with the existing installation
@@ -233,7 +241,7 @@ Function PageReinstall
   ${If} $WixMode = 1
     ReadRegStr $R0 HKLM "$R6" "DisplayVersion"
   ${Else}
-    ReadRegStr $R0 SHCTX "${UNINSTKEY}" "DisplayVersion"
+    ReadRegStr $R0 SHCTX "$ExistingUninstallKey" "DisplayVersion"
   ${EndIf}
   ${IfThen} $R0 == "" ${|} StrCpy $R4 "$(unknown)" ${|}
 
@@ -357,8 +365,8 @@ Function PageLeaveReinstall
       ReadRegStr $R1 HKLM "$R6" "UninstallString"
       ExecWait '$R1' $0
     ${Else}
-      ReadRegStr $4 SHCTX "${MANUPRODUCTKEY}" ""
-      ReadRegStr $R1 SHCTX "${UNINSTKEY}" "UninstallString"
+      ReadRegStr $4 SHCTX "$ExistingProductKey" ""
+      ReadRegStr $R1 SHCTX "$ExistingUninstallKey" "UninstallString"
       ${IfThen} $UpdateMode = 1 ${|} StrCpy $R1 "$R1 /UPDATE" ${|} ; append /UPDATE
       ${IfThen} $PassiveMode = 1 ${|} StrCpy $R1 "$R1 /P" ${|} ; append /P
       StrCpy $R1 "$R1 _?=$4" ; append uninstall directory
@@ -478,6 +486,7 @@ Function .onInit
   !endif
 
   !insertmacro SetContext
+  Call SelectExistingInstall
 
   ${If} $INSTDIR == "${PLACEHOLDER_INSTALL_DIR}"
     ; Set default install location
@@ -504,6 +513,24 @@ Function .onInit
   !if "${INSTALLMODE}" == "both"
     !insertmacro MULTIUSER_INIT
   !endif
+FunctionEnd
+
+; Select the current Lumora identity first, then fall back to the 1.1.1
+; MyCinema identity.  This only reads HKCU/HKSHCTX and never removes anything.
+Function SelectExistingInstall
+  StrCpy $ExistingUninstallKey "${UNINSTKEY}"
+  StrCpy $ExistingProductKey "${MANUPRODUCTKEY}"
+  StrCpy $LegacyInstallDetected 0
+  ReadRegStr $0 SHCTX "$ExistingUninstallKey" "UninstallString"
+  ${If} $0 == ""
+    ReadRegStr $0 SHCTX "${LEGACY_UNINSTKEY}" "UninstallString"
+    ReadRegStr $1 SHCTX "${LEGACY_MANUPRODUCTKEY}" ""
+    ${If} "$0$1" != ""
+      StrCpy $ExistingUninstallKey "${LEGACY_UNINSTKEY}"
+      StrCpy $ExistingProductKey "${LEGACY_MANUPRODUCTKEY}"
+      StrCpy $LegacyInstallDetected 1
+    ${EndIf}
+  ${EndIf}
 FunctionEnd
 
 
@@ -619,6 +646,8 @@ Section WebView2
 SectionEnd
 
 Section Install
+  ; Capture the previous entry before writing the new Lumora registry values.
+  ReadRegStr $OldMainBinaryName SHCTX "$ExistingUninstallKey" "MainBinaryName"
   System::Call 'kernel32::CreateMutexW(p 0, i 0, w "Local\${BUNDLEID}.installer") p .r0 ?e'
   Pop $1
   StrCpy $InstallMutex $0
@@ -674,7 +703,7 @@ Section Install
   IfFileExists "$INSTDIR\launcher-state.0.json" legacy_done
   IfFileExists "$INSTDIR\app.exe" 0 legacy_done
   !insertmacro CheckIfAppIsRunning "$INSTDIR\app.exe" "${PRODUCTNAME}"
-  ReadRegStr $2 SHCTX "${UNINSTKEY}" "DisplayVersion"
+  ReadRegStr $2 SHCTX "$ExistingUninstallKey" "DisplayVersion"
   InitPluginsDir
   File "/oname=$PLUGINSDIR\lumora-launcher.exe" "${LAUNCHERSRCPATH}"
   ExecWait '$\"$PLUGINSDIR\lumora-launcher.exe$\" --lumora-migrate $\"$INSTDIR$\" $\"$2$\"' $0
@@ -782,7 +811,6 @@ Section Install
   !endif
 
   ; Remove old main binary if it doesn't match new main binary name
-  ReadRegStr $OldMainBinaryName SHCTX "${UNINSTKEY}" "MainBinaryName"
   ${If} $OldMainBinaryName != ""
   ${AndIf} $OldMainBinaryName != "${MAINBINARYNAME}.exe"
     Delete "$INSTDIR\$OldMainBinaryName"
@@ -827,6 +855,11 @@ Section Install
   !ifmacrodef NSIS_HOOK_POSTINSTALL
     !insertmacro NSIS_HOOK_POSTINSTALL
   !endif
+
+  ; The current Lumora identity and launcher are now present.  Only at this
+  ; success boundary is it safe to remove the legacy MyCinema registration.
+  Call MigrateLegacyShortcuts
+  Call CleanupLegacyIdentity
 
   ; Auto close this page for passive mode
   ${If} $PassiveMode = 1
@@ -996,9 +1029,64 @@ Section Uninstall
 SectionEnd
 
 Function RestorePreviousInstallLocation
-  ReadRegStr $4 SHCTX "${MANUPRODUCTKEY}" ""
-  StrCmp $4 "" +2 0
+  ReadRegStr $4 SHCTX "$ExistingProductKey" ""
+  ${If} $4 == ""
+    ReadRegStr $4 SHCTX "$ExistingUninstallKey" "InstallLocation"
+  ${EndIf}
+  ${If} $4 != ""
     StrCpy $INSTDIR $4
+  ${EndIf}
+FunctionEnd
+
+Function MigrateLegacyShortcuts
+  ${If} $LegacyInstallDetected != 1
+    Return
+  ${EndIf}
+  ; Compare shortcut targets before removing a legacy name.  A user shortcut
+  ; with the same name but a different target is left untouched.
+  ${If} $OldMainBinaryName == ""
+    StrCpy $R6 "$INSTDIR\app.exe"
+  ${Else}
+    StrCpy $R6 "$INSTDIR\$OldMainBinaryName"
+  ${EndIf}
+
+  !insertmacro IsShortcutTarget "$DESKTOP\${LEGACY_PRODUCTNAME}.lnk" "$R6"
+  Pop $0
+  ${If} $0 = 1
+    Delete "$DESKTOP\${LEGACY_PRODUCTNAME}.lnk"
+    CreateShortcut "$DESKTOP\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+    !insertmacro SetLnkAppUserModelId "$DESKTOP\${PRODUCTNAME}.lnk"
+  ${EndIf}
+
+  !insertmacro IsShortcutTarget "$SMPROGRAMS\${LEGACY_PRODUCTNAME}.lnk" "$R6"
+  Pop $0
+  ${If} $0 = 1
+    Delete "$SMPROGRAMS\${LEGACY_PRODUCTNAME}.lnk"
+    CreateShortcut "$SMPROGRAMS\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+    !insertmacro SetLnkAppUserModelId "$SMPROGRAMS\${PRODUCTNAME}.lnk"
+  ${EndIf}
+
+  !insertmacro IsShortcutTarget "$SMPROGRAMS\${LEGACY_PRODUCTNAME}\${LEGACY_PRODUCTNAME}.lnk" "$R6"
+  Pop $0
+  ${If} $0 = 1
+    Delete "$SMPROGRAMS\${LEGACY_PRODUCTNAME}\${LEGACY_PRODUCTNAME}.lnk"
+    CreateDirectory "$SMPROGRAMS\${LEGACY_PRODUCTNAME}"
+    CreateShortcut "$SMPROGRAMS\${LEGACY_PRODUCTNAME}\${PRODUCTNAME}.lnk" "$INSTDIR\${MAINBINARYNAME}.exe"
+    !insertmacro SetLnkAppUserModelId "$SMPROGRAMS\${LEGACY_PRODUCTNAME}\${PRODUCTNAME}.lnk"
+  ${EndIf}
+FunctionEnd
+
+Function CleanupLegacyIdentity
+  ${If} $LegacyInstallDetected != 1
+    Return
+  ${EndIf}
+  ; Verify both current registration and location before deleting old keys.
+  ReadRegStr $0 SHCTX "${UNINSTKEY}" "UninstallString"
+  ReadRegStr $1 SHCTX "${MANUPRODUCTKEY}" ""
+  ${If} "$0$1" != ""
+    DeleteRegKey SHCTX "${LEGACY_UNINSTKEY}"
+    DeleteRegKey SHCTX "${LEGACY_MANUPRODUCTKEY}"
+  ${EndIf}
 FunctionEnd
 
 Function Skip
