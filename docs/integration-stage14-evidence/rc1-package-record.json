@@ -1,0 +1,8 @@
+{
+  "out": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\release-candidate\\Lumora-1.1.2-rc1",
+  "files": 644,
+  "manifestSha256": "6719bddb45287ac7d3a8d5f9031d055cfce682bc754ed1da35b9b437b50e7c3e",
+  "exeSha256": "71be06e8eb6b3df626a46d31efa7778cbdb678e9dc265698f5a88e73f6c6402c",
+  "installerSha256": "0bca00e56751832b59ff9c4c00887c26277543c927d5d34c0739f4d18f549a51",
+  "sourceHead": "13f8d01930c1beb72e56510ca69d542127a2c6de"
+}

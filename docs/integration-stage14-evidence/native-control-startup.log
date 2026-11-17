@@ -1,0 +1,7 @@
+PASS run=1 duration=6468ms
+PASS run=2 duration=4032ms
+PASS run=3 duration=4652ms
+PASS run=4 duration=4573ms
+PASS run=5 duration=3829ms
+PASS run=6 duration=3706ms
+{"runs":6,"pass":6,"fail":0}

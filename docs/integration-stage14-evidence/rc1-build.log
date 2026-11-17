@@ -1,0 +1,14 @@
+        Warn --no-sign flag detected: Signing will be skipped.
+        Info Looking up installed tauri packages to check mismatched versions...
+        Warn The bundle identifier "com.mycinema.app" set in `"--config" identifier` ends with `.app`. This is not recommended because it conflicts with the application bundle extension on macOS.
+     Running beforeBuildCommand `node tools/integration-rc1-frontend.mjs`
+{
+  out: 'D:\\MyCinema.worktrees\\lumora-jarvis-integration\\.integration-rc1-dist',
+  count: 37
+}
+error: the argument '--bins' cannot be used multiple times
+
+Usage: cargo.exe build [OPTIONS]
+
+For more information, try '--help'.
+       Error failed to build app: failed to build app

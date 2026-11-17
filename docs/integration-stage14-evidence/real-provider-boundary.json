@@ -1,0 +1,16 @@
+[
+  {
+    "identity": "com.lumora.jarvis.integration",
+    "databaseExists": true,
+    "configuredExternalProvider": false,
+    "keyConfigured": false,
+    "modelConfigured": false,
+    "endpointConfigured": false,
+    "endpointIsLocalFixture": false
+  },
+  {
+    "identity": "com.mycinema.app",
+    "databaseExists": false,
+    "configuredExternalProvider": false
+  }
+]

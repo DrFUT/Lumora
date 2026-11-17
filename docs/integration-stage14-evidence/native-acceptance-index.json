@@ -1,0 +1,81 @@
+{
+  "exe": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\release-candidate\\Lumora-1.1.2-rc1\\portable\\app.exe",
+  "exeSha256": "71be06e8eb6b3df626a46d31efa7778cbdb678e9dc265698f5a88e73f6c6402c",
+  "runs": [
+    {
+      "name": "startup",
+      "script": "tools/integration-stage14-startup.mjs",
+      "scriptSha256": "fe659249b3b3859d63a0a52e1003676346834bd869a7d78580156bc1fe8df890",
+      "resultPath": "docs\\integration-stage14-evidence\\rc1-startup-results.json",
+      "resultSha256": "2f5a6f3018ffb6c536d4e66ed988171f411d12ed74dd38b10813621f06ed04d1",
+      "images": []
+    },
+    {
+      "name": "assistant",
+      "script": "tests/jarvis/integration-rc1-assistant-acceptance.mjs",
+      "scriptSha256": "474bcb54dfa2e48391cc9346a4dbb1f3d6a9887e84150f9c0faafd1a3f2a9a83",
+      "resultPath": "docs\\integration-stage14-evidence\\rc1-assistant-results.json",
+      "resultSha256": "9135992edaf31755d62ef62c16892ec70a8122eadc7eea929ad7620c95cf229f",
+      "images": [
+        {
+          "path": "output\\playwright\\stage14-rc1-assistant\\integration-assistant-assistant.png",
+          "sha256": "893b8c0ccd69ac8e93e0ea74a36c9d8fdd5adb0c447c48de2d819b9e59aa5398"
+        },
+        {
+          "path": "output\\playwright\\stage14-rc1-assistant\\integration-assistant-companion.png",
+          "sha256": "f04299574f3e1187328a0a8025af0afb9b9351ca6ced72bd2f68d84f50f0af24"
+        },
+        {
+          "path": "output\\playwright\\stage14-rc1-assistant\\integration-assistant-desktop-companion.png",
+          "sha256": "ba5ffb7cf021b2326fdd762799e5c7ca8af63fe8a97364bf4cdd00420fd203ff"
+        }
+      ]
+    },
+    {
+      "name": "player",
+      "script": "tests/jarvis/integration-rc1-player-acceptance.mjs",
+      "scriptSha256": "359faab410273177c0bbdb8a2ec74b0bf06f16b735ad4cdbba320bbdc1abe57b",
+      "resultPath": "docs\\integration-stage14-evidence\\rc1-player-results.json",
+      "resultSha256": "2ec2dcd6cae596a91cf57f98f187d3e865a84e565e86714280fb1db51c91bbf5",
+      "images": [
+        {
+          "path": "output\\playwright\\stage14-rc1-player\\actual-native-video.png",
+          "sha256": "8fb7417049d8c8c84597fa1d88b489c5087b35866f51129978db36c2c9462426"
+        },
+        {
+          "path": "output\\playwright\\stage14-rc1-player\\assistant-real-player.png",
+          "sha256": "d38809e2ec58c4f945a35e29a198d2ec1ebff26bfec2b918fb15490347fdcd71"
+        },
+        {
+          "path": "output\\playwright\\stage14-rc1-player\\cinema-ui-v2.png",
+          "sha256": "815d39f1f1a47896b89577a45436d5ce6b49abe41385779f529115c8bd1e882c"
+        },
+        {
+          "path": "output\\playwright\\stage14-rc1-player\\desktop-embedded.png",
+          "sha256": "652ece9440372d6b579036f59218a8b9b2eb912b3109146711226fe4bf1f8566"
+        }
+      ]
+    },
+    {
+      "name": "desktop",
+      "script": "tests/jarvis/integration-rc1-desktop-acceptance.mjs",
+      "scriptSha256": "01e7690bd0e530e889663aba14c01e00ce9228e17b3a62f3f7fd022f2a1810c8",
+      "resultPath": "docs\\integration-stage14-evidence\\rc1-desktop-results.json",
+      "resultSha256": "2bb1f0994c99623886a247da2f8ac763b787c923aa49a9bde5587c914de7e561",
+      "images": [
+        {
+          "path": "output\\playwright\\stage14-rc1-desktop\\desktop-real.png",
+          "sha256": "19c064a8ff44b4bd01647e5443370ea8176e44b16d98bf5898c78e77733fb83f"
+        }
+      ]
+    },
+    {
+      "name": "layout-startup",
+      "script": "tools/integration-stage14-startup.mjs",
+      "scriptSha256": "fe659249b3b3859d63a0a52e1003676346834bd869a7d78580156bc1fe8df890",
+      "resultPath": "docs\\integration-stage14-evidence\\rc1-layout-startup-results.json",
+      "resultSha256": "2b8a3f4702ea993d8117920f647620959cd3898bcbc9801e1094f094f82be9a7",
+      "images": []
+    }
+  ]
+}

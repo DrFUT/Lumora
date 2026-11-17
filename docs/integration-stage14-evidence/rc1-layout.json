@@ -1,0 +1,20 @@
+{
+  "root": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\.integration-runtime\\rc1-layout-99103dea-853f-4942-bf3b-59c6e9af3a25",
+  "launcher": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\.integration-runtime\\rc1-layout-99103dea-853f-4942-bf3b-59c6e9af3a25\\app.exe",
+  "checks": [
+    {
+      "operation": "--lumora-prepare-payload",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "operation": "--lumora-publish-payload",
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "seal": true,
+      "inventory": true
+    }
+  ]
+}

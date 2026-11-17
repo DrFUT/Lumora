@@ -1,0 +1,6 @@
+        Info Patching D:\MyCinema.worktrees\lumora-jarvis-integration\.integration-rc1-build\release\app.exe with bundle type information: nsis
+        Info Target: x64
+     Running makensis to produce D:\MyCinema.worktrees\lumora-jarvis-integration\.integration-rc1-build\release\bundle\nsis\Lumora_1.1.2_x64-setup.exe
+    Finished 1 bundle at:
+        D:\MyCinema.worktrees\lumora-jarvis-integration\.integration-rc1-build\release\bundle\nsis\Lumora_1.1.2_x64-setup.exe (39.73 MiB)
+

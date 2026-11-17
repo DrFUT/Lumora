@@ -1,0 +1,342 @@
+        Warn --no-sign flag detected: Signing will be skipped.
+        Info Looking up installed tauri packages to check mismatched versions...
+        Warn The bundle identifier "com.mycinema.app" set in `"--config" identifier` ends with `.app`. This is not recommended because it conflicts with the application bundle extension on macOS.
+     Running beforeBuildCommand `node tools/integration-rc1-verify-assets.mjs`
+RC frontend manifest verified: 37 files, preserved without copying.
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling windows-link v0.2.1
+   Compiling serde_core v1.0.229
+   Compiling icu_properties_data v2.3.0
+   Compiling icu_normalizer_data v2.3.0
+   Compiling siphasher v1.0.4
+   Compiling cfg-if v1.0.5
+   Compiling phf_shared v0.13.1
+   Compiling syn v3.0.6
+   Compiling syn v2.0.119
+   Compiling fastrand v2.5.0
+   Compiling phf_generator v0.13.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling zmij v1.0.23
+   Compiling thiserror v2.0.21
+   Compiling find-msvc-tools v0.1.14
+   Compiling shlex v2.0.1
+   Compiling smallvec v1.16.2
+   Compiling cc v1.5.1
+   Compiling version_check v0.9.5
+   Compiling parking_lot_core v0.9.12
+   Compiling windows-sys v0.61.2
+   Compiling synstructure v0.14.0
+   Compiling serde v1.0.229
+   Compiling memchr v2.8.3
+   Compiling phf_macros v0.13.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.3
+   Compiling zerovec-derive v0.11.6
+   Compiling serde_derive v1.0.229
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.3
+   Compiling thiserror-impl v2.0.21
+   Compiling zerovec v0.11.8
+   Compiling typeid v1.0.3
+   Compiling num-conv v0.2.2
+   Compiling time-core v0.1.9
+   Compiling tinystr v0.8.4
+   Compiling phf_codegen v0.13.1
+   Compiling litemap v0.8.3
+   Compiling itoa v1.0.18
+   Compiling getrandom v0.4.3
+   Compiling strsim v0.11.1
+   Compiling writeable v0.6.4
+   Compiling ident_case v1.0.1
+   Compiling erased-serde v0.4.10
+   Compiling darling_core v0.24.1
+   Compiling icu_locale_core v2.3.0
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling libc v0.2.189
+   Compiling utf8_iter v1.0.4
+   Compiling icu_collections v2.3.0
+   Compiling icu_provider v2.3.1
+   Compiling autocfg v1.5.1
+   Compiling scopeguard v1.2.0
+   Compiling new_debug_unreachable v1.0.6
+   Compiling anyhow v1.0.104
+   Compiling lock_api v0.4.14
+   Compiling phf v0.13.1
+   Compiling string_cache_codegen v0.6.1
+   Compiling precomputed-hash v0.1.1
+   Compiling serde_json v1.0.151
+   Compiling web_atoms v0.2.6
+   Compiling darling_macro v0.24.1
+   Compiling parking_lot v0.12.5
+   Compiling icu_normalizer v2.3.0
+   Compiling darling v0.24.1
+   Compiling serde_with_macros v3.24.0
+   Compiling icu_properties v2.3.0
+   Compiling semver v1.0.28
+   Compiling once_cell v1.21.4
+   Compiling winnow v1.0.4
+   Compiling toml_parser v1.1.3+spec-1.1.0
+   Compiling idna_adapter v1.2.2
+   Compiling string_cache v0.9.0
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling serde_spanned v1.1.1
+   Compiling toml_writer v1.1.2+spec-1.1.0
+   Compiling percent-encoding v2.3.2
+   Compiling bytes v1.12.1
+   Compiling dtoa v1.0.11
+   Compiling log v0.4.34
+   Compiling dtoa-short v0.3.5
+   Compiling toml v1.1.6+spec-1.1.0
+   Compiling form_urlencoded v1.2.2
+   Compiling uuid v1.26.1
+   Compiling idna v1.1.0
+   Compiling indexmap v1.9.3
+   Compiling tendril v0.5.1
+   Compiling selectors v0.38.0
+   Compiling aho-corasick v1.1.5
+   Compiling cssparser-macros v0.7.1
+   Compiling derive_more-impl v2.1.1
+   Compiling alloc-no-stdlib v3.0.0
+   Compiling regex-syntax v0.8.11
+   Compiling camino v1.2.6
+   Compiling bitflags v2.13.2
+   Compiling derive_more v2.1.1
+   Compiling cssparser v0.37.0
+   Compiling alloc-stdlib v0.3.0
+   Compiling regex-automata v0.4.18
+   Compiling markup5ever v0.39.0
+   Compiling url v2.5.8
+   Compiling winapi-util v0.1.11
+   Compiling serde_derive_internals v0.29.1
+   Compiling servo_arc v0.4.3
+   Compiling fnv v1.0.7
+   Compiling deranged v0.5.8
+   Compiling bit-vec v0.8.0
+   Compiling web-time v1.1.0
+   Compiling powerfmt v0.2.0
+   Compiling equivalent v1.0.2
+   Compiling pin-project-lite v0.2.17
+   Compiling schemars v0.8.22
+   Compiling rustc-hash v2.1.3
+   Compiling hashbrown v0.17.1
+   Compiling hashbrown v0.12.3
+   Compiling indexmap v2.14.2
+   Compiling regex v1.13.1
+   Compiling time v0.3.55
+   Compiling schemars_derive v0.8.22
+   Compiling cfb v0.14.0
+   Compiling bit-set v0.8.0
+   Compiling same-file v1.0.6
+   Compiling html5ever v0.39.0
+   Compiling brotli-decompressor v6.0.1
+   Compiling jsonptr v0.7.1
+   Compiling cargo-platform v0.1.9
+   Compiling quick-xml v0.42.0
+   Compiling generic-array v0.14.7
+   Compiling base64 v0.23.1
+   Compiling dyn-clone v1.0.20
+   Compiling foldhash v0.2.0
+   Compiling dunce v1.0.5
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling plist v1.10.1
+   Compiling dom_query v0.28.0
+   Compiling http v1.5.0
+   Compiling cargo_metadata v0.19.2
+   Compiling json-patch v4.2.0
+   Compiling brotli v9.0.0
+   Compiling serde-untagged v0.1.9
+   Compiling walkdir v2.5.0
+   Compiling infer v0.22.0
+   Compiling urlpattern v0.6.0
+   Compiling serde_with v3.24.0
+   Compiling glob v0.3.4
+   Compiling ctor v1.0.13
+   Compiling vswhom-sys v0.1.3
+   Compiling tauri-utils v2.10.0
+   Compiling windows-targets v0.52.6
+   Compiling windows-implement v0.60.2
+   Compiling windows-interface v0.59.3
+   Compiling windows-result v0.4.1
+   Compiling windows-strings v0.5.1
+   Compiling crc32fast v1.5.2
+   Compiling windows-core v0.62.2
+   Compiling windows-sys v0.59.0
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.3
+   Compiling futures-core v0.3.32
+   Compiling tokio v1.53.1
+   Compiling winreg v0.55.0
+   Compiling vswhom v0.1.0
+   Compiling rustc_version v0.4.1
+   Compiling simd-adler32 v0.3.10
+   Compiling option-ext v0.2.0
+   Compiling dirs-sys v0.5.0
+   Compiling embed-resource v3.0.11
+   Compiling ring v0.17.14
+   Compiling windows-threading v0.2.1
+   Compiling adler2 v2.0.1
+   Compiling heck v0.5.0
+   Compiling windows-future v0.3.2
+   Compiling tauri-winres v0.3.6
+   Compiling dirs v7.0.0
+   Compiling windows-collections v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling cargo_toml v1.0.1
+   Compiling tracing-core v0.1.36
+   Compiling time-macros v0.2.32
+   Compiling typenum v1.20.1
+   Compiling zeroize v1.9.0
+   Compiling rustls-pki-types v1.15.0
+   Compiling tauri-build v2.7.0
+   Compiling tracing v0.1.44
+   Compiling windows v0.62.2
+   Compiling miniz_oxide v0.9.1
+   Compiling webview2-com-sys v0.39.1
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling crossbeam-utils v0.8.23
+   Compiling raw-window-handle v0.6.2
+   Compiling flate2 v1.1.10
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling http-body v1.1.0
+   Compiling dpi v0.1.2
+   Compiling futures-macro v0.3.32
+   Compiling cookie v0.18.2
+   Compiling httparse v1.10.1
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.32
+   Compiling rustls v0.23.45
+   Compiling futures-util v0.3.32
+   Compiling rustls-webpki v0.103.15
+   Compiling tauri v2.12.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling tauri-plugin v2.7.0
+   Compiling webview2-com-macros v0.8.1
+   Compiling windows-version v0.1.7
+   Compiling subtle v2.6.1
+   Compiling tower-service v0.3.3
+   Compiling bitflags v1.3.2
+   Compiling try-lock v0.2.5
+   Compiling want v0.3.1
+   Compiling png v0.17.16
+   Compiling webview2-com v0.39.1
+   Compiling digest v0.10.7
+   Compiling crossbeam-channel v0.5.17
+   Compiling futures-channel v0.3.32
+   Compiling tauri-runtime v2.12.0
+   Compiling cpufeatures v0.2.17
+   Compiling wry v0.57.0
+   Compiling byteorder v1.5.0
+   Compiling atomic-waker v1.1.2
+   Compiling zerocopy v0.8.63
+   Compiling hyper v1.10.1
+   Compiling ico v0.5.0
+   Compiling sha2 v0.10.9
+   Compiling png v0.18.1
+   Compiling sync_wrapper v1.0.2
+   Compiling ahash v0.8.12
+   Compiling windows_x86_64_msvc v0.53.1
+   Compiling tauri-runtime-wry v2.12.0
+   Compiling ipnet v2.12.0
+   Compiling unicode-segmentation v1.13.3
+   Compiling base64 v0.22.1
+   Compiling tower-layer v0.3.3
+   Compiling muda v0.20.0
+   Compiling getrandom v0.3.4
+   Compiling tower v0.5.3
+   Compiling hyper-util v0.1.20
+   Compiling tauri-codegen v2.7.0
+   Compiling tao v0.37.1
+   Compiling tokio-rustls v0.26.4
+   Compiling softbuffer v0.4.8
+   Compiling webpki-roots v1.0.12
+   Compiling keyboard-types v0.8.3
+   Compiling serialize-to-javascript-impl v0.1.2
+   Compiling pkg-config v0.3.33
+   Compiling futures-sink v0.3.32
+   Compiling vcpkg v0.2.15
+   Compiling serialize-to-javascript v0.1.2
+   Compiling tokio-util v0.7.18
+   Compiling libsqlite3-sys v0.30.1
+   Compiling hyper-rustls v0.27.9
+   Compiling tauri-macros v2.7.0
+   Compiling tower-http v0.6.11
+   Compiling window-vibrancy v0.8.1
+   Compiling tauri-plugin-log v2.10.0
+   Compiling tauri-plugin-updater v2.10.1
+   Compiling http-body-util v0.1.4
+   Compiling serde_repr v0.1.21
+   Compiling mime v0.3.17
+   Compiling cfb v0.7.3
+   Compiling windows-targets v0.53.5
+   Compiling hashbrown v0.14.5
+   Compiling rustls-platform-verifier v0.7.0
+   Compiling ryu v1.0.23
+   Compiling serde_urlencoded v0.7.1
+   Compiling tempfile v3.27.0
+   Compiling reqwest v0.13.4
+   Compiling hashlink v0.9.1
+   Compiling windows-sys v0.60.2
+   Compiling infer v0.19.0
+   Compiling zip v4.6.1
+   Compiling app v1.1.2 (D:\MyCinema.worktrees\lumora-jarvis-integration\src-tauri)
+   Compiling fern v0.7.1
+   Compiling minisign-verify v0.2.5
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling rusqlite v0.32.1
+   Compiling reqwest v0.12.28
+warning: function `open` is never used
+   --> src\lumora_player.rs:706:14
+    |
+706 | pub async fn open(manager:Arc<PlayerManager>,app:AppHandle,paths:BridgePaths,gateway:WebDavGatewayManager,work_id:Option<Value>,epi...
+    |              ^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `discover_scan` is never used
+   --> src\player.rs:394:4
+    |
+394 | fn discover_scan() -> Option<PathBuf> {
+    |    ^^^^^^^^^^^^^
+
+warning: `GetProcessTimes` redeclared with a different signature
+   --> src\player_policy.rs:483:5
+    |
+483 | /     fn GetProcessTimes(
+484 | |         handle: *mut std::ffi::c_void,
+485 | |         creation: *mut u64,
+486 | |         exit: *mut u64,
+487 | |         kernel: *mut u64,
+488 | |         user: *mut u64,
+489 | |     ) -> i32;
+    | |_____________^ this signature doesn't match the previous declaration
+    |
+   ::: src\native_player\metrics.rs:54:9
+    |
+ 54 | /         fn GetProcessTimes(
+ 55 | |             process: *mut c_void,
+ 56 | |             creation: *mut FileTime,
+ 57 | |             exit: *mut FileTime,
+ 58 | |             kernel: *mut FileTime,
+ 59 | |             user: *mut FileTime,
+ 60 | |         ) -> i32;
+    | |_________________- `GetProcessTimes` previously declared here
+    |
+    = note: expected `unsafe extern "system" fn(*mut c_void, *mut FileTime, *mut FileTime, *mut FileTime, *mut FileTime) -> i32`
+               found `unsafe extern "system" fn(*mut c_void, *mut u64, *mut u64, *mut u64, *mut u64) -> i32`
+    = note: `#[warn(clashing_extern_declarations)]` on by default
+
+warning: linker stdout: 正在创建库 D:/MyCinema.worktrees/lumora-jarvis-integration/.integration-rc1-build\release\deps\app_lib.dll.lib 和对象 D:/MyCinema.worktrees/lumora-jarvis-integration/.integration-rc1-build\release\deps\app_lib.dll.exp
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `app` (lib) generated 4 warnings
+    Finished `release` profile [optimized] target(s) in 7m 45s
+       Built application at: D:\MyCinema.worktrees\lumora-jarvis-integration\.integration-rc1-build\release\app.exe

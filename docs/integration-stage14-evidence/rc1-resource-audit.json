@@ -1,0 +1,14 @@
+{
+  "files": 644,
+  "listedFiles": 643,
+  "unlisted": [
+    "file-manifest.json"
+  ],
+  "mismatches": [],
+  "forbiddenNames": [],
+  "apiKeyLikePatternFiles": [],
+  "nodeBytes": 87074816,
+  "mpvDlls": 16,
+  "manifestSha256": "6719bddb45287ac7d3a8d5f9031d055cfce682bc754ed1da35b9b437b50e7c3e",
+  "installerBytes": 41661895
+}

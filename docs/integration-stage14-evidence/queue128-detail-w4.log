@@ -1,0 +1,653 @@
+[WebServer] 127.0.0.1 - - [17/Nov/2026 10:26:16] "GET /index.html HTTP/1.1" 200 -
+
+Running 34 tests using 4 workers
+
+(node:33168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [chromium] › tests\detail-presentation.spec.ts:47:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection (0ms)
+  x   2 [chromium] › tests\detail-presentation.spec.ts:85:5 › cast, external collection navigation and Escape returns through detail history (0ms)
+  x   3 [chromium] › tests\detail-presentation.spec.ts:63:5 › successful native history receipt never submits a duplicate frontend history write (0ms)
+  x   4 [chromium] › tests\detail-presentation.spec.ts:75:5 › failed history retry reports failure without relaunching or losing exact episode identity (0ms)
+(node:35380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 [chromium] › tests\detail-presentation.spec.ts:119:5 › still viewer supports arrow buttons and left/right keys; Escape returns to the work detail (0ms)
+  x   6 [chromium] › tests\detail-presentation.spec.ts:104:5 › actor profile and outside-library works open, remain browse-only and return one level at a time (0ms)
+  x   7 [chromium] › tests\detail-presentation.spec.ts:140:5 › missing logo falls back to title and stale enrichment cannot replace another work (0ms)
+  x   8 [chromium] › tests\detail-presentation.spec.ts:152:5 › failed official logo keeps the readable title and cached details work offline (0ms)
+(node:50508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 [chromium] › tests\detail-presentation.spec.ts:198:5 › static file URL can render and select cached episodes without a server (0ms)
+(node:28416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 [chromium] › tests\detail-presentation.spec.ts:164:5 › desktop and narrow layout remain scrollable without horizontal page overflow (0ms)
+  x  11 [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-stills: mouse drag, outside release, wheel, keyboard and hidden scrollbar (0ms)
+  x  12 [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-cast: mouse drag, outside release, wheel, keyboard and hidden scrollbar (0ms)
+(node:17864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-episodes: mouse drag, outside release, wheel, keyboard and hidden scrollbar (0ms)
+  x  14 [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-related-row: mouse drag, outside release, wheel, keyboard and hidden scrollbar (0ms)
+(node:29868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  15 [chromium] › tests\detail-presentation.spec.ts:244:5 › small movement remains a click, dragging does not open, next click works (0ms)
+  x  16 [chromium] › tests\detail-presentation.spec.ts:258:5 › native horizontal wheel passes through; boundaries release vertical page scrolling (0ms)
+(node:29860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:43816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  17 [chromium] › tests\detail-presentation.spec.ts:47:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection (0ms)
+  x  18 [chromium] › tests\detail-presentation.spec.ts:278:5 › buttons keep arrow keys and keyboard clicks are not swallowed after a drag (0ms)
+  x  19 [chromium] › tests\detail-presentation.spec.ts:75:5 › failed history retry reports failure without relaunching or losing exact episode identity (0ms)
+  x  20 [chromium] › tests\detail-presentation.spec.ts:63:5 › successful native history receipt never submits a duplicate frontend history write (0ms)
+(node:10388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  21 [chromium] › tests\detail-presentation.spec.ts:85:5 › cast, external collection navigation and Escape returns through detail history (0ms)
+(node:22696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  22 [chromium] › tests\detail-presentation.spec.ts:104:5 › actor profile and outside-library works open, remain browse-only and return one level at a time (0ms)
+  x  23 [chromium] › tests\detail-presentation.spec.ts:119:5 › still viewer supports arrow buttons and left/right keys; Escape returns to the work detail (0ms)
+  x  24 [chromium] › tests\detail-presentation.spec.ts:140:5 › missing logo falls back to title and stale enrichment cannot replace another work (0ms)
+(node:16880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  25 [chromium] › tests\detail-presentation.spec.ts:152:5 › failed official logo keeps the readable title and cached details work offline (0ms)
+  x  26 [chromium] › tests\detail-presentation.spec.ts:164:5 › desktop and narrow layout remain scrollable without horizontal page overflow (0ms)
+  x  27 [chromium] › tests\detail-presentation.spec.ts:198:5 › static file URL can render and select cached episodes without a server (0ms)
+  x  28 [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-cast: mouse drag, outside release, wheel, keyboard and hidden scrollbar (0ms)
+(node:32432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  29 [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-related-row: mouse drag, outside release, wheel, keyboard and hidden scrollbar (0ms)
+  x  30 [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-stills: mouse drag, outside release, wheel, keyboard and hidden scrollbar (0ms)
+  x  31 [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-episodes: mouse drag, outside release, wheel, keyboard and hidden scrollbar (0ms)
+  x  32 [chromium] › tests\detail-presentation.spec.ts:244:5 › small movement remains a click, dragging does not open, next click works (0ms)
+(node:31424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  33 [chromium] › tests\detail-presentation.spec.ts:278:5 › buttons keep arrow keys and keyboard clicks are not swallowed after a drag (0ms)
+  x  34 [chromium] › tests\detail-presentation.spec.ts:258:5 › native horizontal wheel passes through; boundaries release vertical page scrolling (0ms)
+
+
+  1) [chromium] › tests\detail-presentation.spec.ts:47:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  2) [chromium] › tests\detail-presentation.spec.ts:63:5 › successful native history receipt never submits a duplicate frontend history write 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  3) [chromium] › tests\detail-presentation.spec.ts:75:5 › failed history retry reports failure without relaunching or losing exact episode identity 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  4) [chromium] › tests\detail-presentation.spec.ts:85:5 › cast, external collection navigation and Escape returns through detail history 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  5) [chromium] › tests\detail-presentation.spec.ts:104:5 › actor profile and outside-library works open, remain browse-only and return one level at a time 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  6) [chromium] › tests\detail-presentation.spec.ts:119:5 › still viewer supports arrow buttons and left/right keys; Escape returns to the work detail 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  7) [chromium] › tests\detail-presentation.spec.ts:140:5 › missing logo falls back to title and stale enrichment cannot replace another work 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  8) [chromium] › tests\detail-presentation.spec.ts:152:5 › failed official logo keeps the readable title and cached details work offline 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  9) [chromium] › tests\detail-presentation.spec.ts:164:5 › desktop and narrow layout remain scrollable without horizontal page overflow 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  10) [chromium] › tests\detail-presentation.spec.ts:198:5 › static file URL can render and select cached episodes without a server 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  11) [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-cast: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  12) [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-stills: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  13) [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-related-row: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  14) [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-episodes: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  15) [chromium] › tests\detail-presentation.spec.ts:244:5 › small movement remains a click, dragging does not open, next click works 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  16) [chromium] › tests\detail-presentation.spec.ts:258:5 › native horizontal wheel passes through; boundaries release vertical page scrolling 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  17) [chromium] › tests\detail-presentation.spec.ts:278:5 › buttons keep arrow keys and keyboard clicks are not swallowed after a drag 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  18) [chromium] › tests\detail-presentation.spec.ts:47:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  19) [chromium] › tests\detail-presentation.spec.ts:63:5 › successful native history receipt never submits a duplicate frontend history write 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  20) [chromium] › tests\detail-presentation.spec.ts:75:5 › failed history retry reports failure without relaunching or losing exact episode identity 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  21) [chromium] › tests\detail-presentation.spec.ts:85:5 › cast, external collection navigation and Escape returns through detail history 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  22) [chromium] › tests\detail-presentation.spec.ts:104:5 › actor profile and outside-library works open, remain browse-only and return one level at a time 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  23) [chromium] › tests\detail-presentation.spec.ts:119:5 › still viewer supports arrow buttons and left/right keys; Escape returns to the work detail 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  24) [chromium] › tests\detail-presentation.spec.ts:140:5 › missing logo falls back to title and stale enrichment cannot replace another work 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  25) [chromium] › tests\detail-presentation.spec.ts:152:5 › failed official logo keeps the readable title and cached details work offline 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  26) [chromium] › tests\detail-presentation.spec.ts:164:5 › desktop and narrow layout remain scrollable without horizontal page overflow 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  27) [chromium] › tests\detail-presentation.spec.ts:198:5 › static file URL can render and select cached episodes without a server 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  28) [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-cast: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  29) [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-stills: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  30) [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-related-row: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  31) [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-episodes: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  32) [chromium] › tests\detail-presentation.spec.ts:244:5 › small movement remains a click, dragging does not open, next click works 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  33) [chromium] › tests\detail-presentation.spec.ts:258:5 › native horizontal wheel passes through; boundaries release vertical page scrolling 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  34) [chromium] › tests\detail-presentation.spec.ts:278:5 › buttons keep arrow keys and keyboard clicks are not swallowed after a drag 
+
+    Error: evidence_directory_already_exists
+
+       at ..\playwright.stage14.config.ts:4
+
+      2 | import {existsSync} from 'node:fs';
+      3 | const run=process.env.LUMORA_DESKTOP_RUN;if(!run||!/^[a-z0-9-]+$/.test(run))throw Error('unique LUMORA_DESKTOP_RUN required');
+    > 4 | const outputDir=`output/playwright/stage14-${run}`;if(existsSync(outputDir))throw Error('evidence_directory_already_exists');
+        |                                                                                   ^
+      5 | const port=Number(process.env.LUMORA_DESKTOP_PORT||21403);
+      6 | export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',testIgnore:['**/integration-detail-diagnostic.spec.ts'],fullyParallel:true,retries:0,reporter:'list',outputDir,
+      7 |  use:{baseURL:`http://127.0.0.1:${port}`,trace:'retain-on-failure',screenshot:'only-on-failure',video:'retain-on-failure'},
+        at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\playwright.stage14.config.ts:4:83)
+
+  34 failed
+    [chromium] › tests\detail-presentation.spec.ts:47:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection 
+    [chromium] › tests\detail-presentation.spec.ts:63:5 › successful native history receipt never submits a duplicate frontend history write 
+    [chromium] › tests\detail-presentation.spec.ts:75:5 › failed history retry reports failure without relaunching or losing exact episode identity 
+    [chromium] › tests\detail-presentation.spec.ts:85:5 › cast, external collection navigation and Escape returns through detail history 
+    [chromium] › tests\detail-presentation.spec.ts:104:5 › actor profile and outside-library works open, remain browse-only and return one level at a time 
+    [chromium] › tests\detail-presentation.spec.ts:119:5 › still viewer supports arrow buttons and left/right keys; Escape returns to the work detail 
+    [chromium] › tests\detail-presentation.spec.ts:140:5 › missing logo falls back to title and stale enrichment cannot replace another work 
+    [chromium] › tests\detail-presentation.spec.ts:152:5 › failed official logo keeps the readable title and cached details work offline 
+    [chromium] › tests\detail-presentation.spec.ts:164:5 › desktop and narrow layout remain scrollable without horizontal page overflow 
+    [chromium] › tests\detail-presentation.spec.ts:198:5 › static file URL can render and select cached episodes without a server 
+    [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-cast: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+    [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-stills: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+    [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-related-row: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+    [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-episodes: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+    [chromium] › tests\detail-presentation.spec.ts:244:5 › small movement remains a click, dragging does not open, next click works 
+    [chromium] › tests\detail-presentation.spec.ts:258:5 › native horizontal wheel passes through; boundaries release vertical page scrolling 
+    [chromium] › tests\detail-presentation.spec.ts:278:5 › buttons keep arrow keys and keyboard clicks are not swallowed after a drag 
+    [chromium] › tests\detail-presentation.spec.ts:47:5 › official logos, sharp backdrop, full episode rail, seasons and exact playback selection 
+    [chromium] › tests\detail-presentation.spec.ts:63:5 › successful native history receipt never submits a duplicate frontend history write 
+    [chromium] › tests\detail-presentation.spec.ts:75:5 › failed history retry reports failure without relaunching or losing exact episode identity 
+    [chromium] › tests\detail-presentation.spec.ts:85:5 › cast, external collection navigation and Escape returns through detail history 
+    [chromium] › tests\detail-presentation.spec.ts:104:5 › actor profile and outside-library works open, remain browse-only and return one level at a time 
+    [chromium] › tests\detail-presentation.spec.ts:119:5 › still viewer supports arrow buttons and left/right keys; Escape returns to the work detail 
+    [chromium] › tests\detail-presentation.spec.ts:140:5 › missing logo falls back to title and stale enrichment cannot replace another work 
+    [chromium] › tests\detail-presentation.spec.ts:152:5 › failed official logo keeps the readable title and cached details work offline 
+    [chromium] › tests\detail-presentation.spec.ts:164:5 › desktop and narrow layout remain scrollable without horizontal page overflow 
+    [chromium] › tests\detail-presentation.spec.ts:198:5 › static file URL can render and select cached episodes without a server 
+    [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-cast: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+    [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-stills: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+    [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-related-row: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+    [chromium] › tests\detail-presentation.spec.ts:219:7 › .detail-episodes: mouse drag, outside release, wheel, keyboard and hidden scrollbar 
+    [chromium] › tests\detail-presentation.spec.ts:244:5 › small movement remains a click, dragging does not open, next click works 
+    [chromium] › tests\detail-presentation.spec.ts:258:5 › native horizontal wheel passes through; boundaries release vertical page scrolling 
+    [chromium] › tests\detail-presentation.spec.ts:278:5 › buttons keep arrow keys and keyboard clicks are not swallowed after a drag 

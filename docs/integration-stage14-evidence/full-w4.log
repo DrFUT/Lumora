@@ -1,0 +1,215 @@
+[WebServer] 127.0.0.1 - - [17/Nov/2026 10:50:14] "GET /index.html HTTP/1.1" 200 -
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\fixtures\desktop-diagnostics.ts
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at fixtures\desktop-diagnostics.ts:1
+
+> 1 | import {test as base,expect} from '@playwright/test';
+    | ^
+  2 | import {writeFileSync} from 'node:fs';
+  3 | export {expect};export type {Page} from '@playwright/test';
+  4 | export const test=base.extend<{startupDiagnostics:void}>({
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\fixtures\desktop-diagnostics.ts:1:1)
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\detail-presentation.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\hero-actions.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at hero-actions.spec.ts:1
+
+> 1 | import {test,expect} from '@playwright/test';
+    | ^
+  2 |
+  3 | test('hero plus means album; favorites are absent from menu, filters and batch actions',async({page})=>{
+  4 |   await page.goto('/index.html',{waitUntil:'domcontentloaded'});
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\hero-actions.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\hero-channel.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at hero-channel.spec.ts:1
+
+> 1 | import {test,expect,type Page} from '@playwright/test';
+    | ^
+  2 | async function ready(page:Page) {
+  3 |   await page.goto('/index.html',{waitUntil:'domcontentloaded'});
+  4 |   await expect(page.locator('#navLinks a').first()).toBeVisible({timeout:30000});
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\hero-channel.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\horizontal-common.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at horizontal-common.spec.ts:1
+
+> 1 | import {test,expect,type Page,type Locator} from '@playwright/test';
+    | ^
+  2 |
+  3 | async function ready(page:Page) {
+  4 |   await page.goto('/index.html',{waitUntil:'domcontentloaded'});
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\horizontal-common.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\media-scan-display.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at media-scan-display.spec.ts:1
+
+> 1 | import { test, expect } from '@playwright/test';
+    | ^
+  2 | import { resolve } from 'node:path';
+  3 |
+  4 | test('a scanned movie appears when full library is entered before startup hydration settles', async ({ page }) => {
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\media-scan-display.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\media-settings.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at media-settings.spec.ts:1
+
+> 1 | import { test, expect, type Page } from '@playwright/test';
+    | ^
+  2 |
+  3 | // UI contract fixtures only. Real persistence/credential flows live in media-sources.spec.ts.
+  4 | async function mediaSettings(page: Page) {
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\media-settings.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\media-sources.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at media-sources.spec.ts:1
+
+> 1 | import { test, expect } from '@playwright/test';
+    | ^
+  2 | import { spawn } from 'node:child_process';
+  3 | import { createServer } from 'node:http';
+  4 | import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\media-sources.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\personal-pages.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at personal-pages.spec.ts:1
+
+> 1 | import {test,expect,type Page} from '@playwright/test';
+    | ^
+  2 |
+  3 | async function ready(page:Page){
+  4 |   await page.route(/https:\/\/(images\.unsplash\.com|picsum\.photos|fastly\.picsum\.photos)\//,r=>r.abort());
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\personal-pages.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\scan-plan.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at scan-plan.spec.ts:1
+
+> 1 | import { test, expect, type Page } from '@playwright/test';
+    | ^
+  2 |
+  3 | async function openScan(page: Page) {
+  4 |   await page.goto('/index.html');
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\scan-plan.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\search.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at search.spec.ts:1
+
+> 1 | import { test, expect } from '@playwright/test';
+    | ^
+  2 |
+  3 | test('command palette searches runtime library works', async ({ page }) => {
+  4 |   await page.route(/https:\/\/(picsum\.photos|fastly\.picsum\.photos|images\.unsplash\.com)\//,r=>r.abort());
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\search.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\smoke.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at smoke.spec.ts:1
+
+> 1 | import { test, expect } from '@playwright/test';
+    | ^
+  2 |
+  3 | test('starts, loads the home page, and exposes core navigation', async ({ page }) => {
+  4 |   await page.goto('/index.html');
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\smoke.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\tmdb-metadata.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at tmdb-metadata.spec.ts:1
+
+> 1 | import {test, expect, type Page} from '@playwright/test';
+    | ^
+  2 |
+  3 | // UI contracts use fixtures; tools/tmdb_rc_check.mjs verifies the real service and SQLite.
+  4 | async function setup(page: Page) {
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\tmdb-metadata.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\ui-hierarchy.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at ui-hierarchy.spec.ts:1
+
+> 1 | import { test, expect, type Page } from '@playwright/test';
+    | ^
+  2 |
+  3 | async function ready(page: Page) {
+  4 |   await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\ui-hierarchy.spec.ts:1:1)
+Error: Cannot find module '@playwright/test'
+Require stack:
+- D:\MyCinema.worktrees\lumora-jarvis-integration\tests\window-chrome.spec.ts
+- D:\MyCinema\node_modules\playwright\lib\common\index.js
+- D:\MyCinema\node_modules\playwright\lib\program.js
+- D:\MyCinema\node_modules\@playwright\test\cli.js
+
+   at window-chrome.spec.ts:1
+
+> 1 | import {test,expect} from '@playwright/test';
+    | ^
+  2 |
+  3 | test('transparent chrome dispatches native operations and keeps accessible keyboard controls',async({page})=>{
+  4 |   await page.goto('/index.html');
+    at Object.<anonymous> (D:\MyCinema.worktrees\lumora-jarvis-integration\tests\window-chrome.spec.ts:1:1)
+Error: No tests found
+

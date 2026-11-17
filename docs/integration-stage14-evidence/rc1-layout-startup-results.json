@@ -1,0 +1,425 @@
+{
+  "exe": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\.integration-runtime\\rc1-layout-99103dea-853f-4942-bf3b-59c6e9af3a25\\app.exe",
+  "exeSha256": "459439354b049fd90d7e0b5e28200d3b3954f7f42fd5bb39dcfe68e25e948453",
+  "runs": 2,
+  "pass": 2,
+  "fail": 0,
+  "records": [
+    {
+      "run": 1,
+      "cdp": 21500,
+      "startedAt": "2026-11-17T03:34:13.277Z",
+      "status": "PASS",
+      "bodyClass": "amb-2 hero-center theme-neutral booted",
+      "durationMs": 7555,
+      "pageUrl": "http://tauri.localhost/",
+      "frontend": {
+        "navigation": [
+          {
+            "name": "http://tauri.localhost/",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 3752.8000000715256,
+            "navigationId": 1224,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 7.399999976158142,
+            "domainLookupStart": 7.399999976158142,
+            "domainLookupEnd": 7.399999976158142,
+            "connectStart": 7.399999976158142,
+            "secureConnectionStart": 0,
+            "connectEnd": 7.399999976158142,
+            "requestStart": 7.399999976158142,
+            "responseStart": 147.20000004768372,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 0,
+            "responseEnd": 147.20000004768372,
+            "transferSize": 22055,
+            "encodedBodySize": 21755,
+            "decodedBodySize": 21755,
+            "responseStatus": 200,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 313.10000002384186,
+            "domContentLoadedEventStart": 445.10000002384186,
+            "domContentLoadedEventEnd": 445.3000000715256,
+            "domComplete": 3752.8000000715256,
+            "loadEventStart": 3752.8000000715256,
+            "loadEventEnd": 3752.8000000715256,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "name": "http://tauri.localhost/styles.css",
+            "duration": 42.10000002384186
+          },
+          {
+            "name": "http://tauri.localhost/player-integration.css",
+            "duration": 40.799999952316284
+          },
+          {
+            "name": "http://tauri.localhost/data/ui.js",
+            "duration": 50.5
+          },
+          {
+            "name": "http://tauri.localhost/personal.js",
+            "duration": 43.09999990463257
+          },
+          {
+            "name": "http://tauri.localhost/artwork.js",
+            "duration": 42.59999990463257
+          },
+          {
+            "name": "http://tauri.localhost/mock.js",
+            "duration": 45
+          },
+          {
+            "name": "http://tauri.localhost/tv-gate0.mjs",
+            "duration": 43.300000071525574
+          },
+          {
+            "name": "http://tauri.localhost/player-integration.js",
+            "duration": 43.200000047683716
+          },
+          {
+            "name": "http://tauri.localhost/app.js",
+            "duration": 55.10000002384186
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/embedded.js",
+            "duration": 43.60000002384186
+          },
+          {
+            "name": "http://ipc.localhost/plugin%3Aevent%7Clisten",
+            "duration": 125.10000002384186
+          },
+          {
+            "name": "https://picsum.photos/seed/myc-probe/80/80",
+            "duration": 1404.3000000715256
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/lumora-bridge.js",
+            "duration": 115.20000004768372
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/client.js",
+            "duration": 116.60000002384186
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/companion.js",
+            "duration": 117.5
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/task-ui.js",
+            "duration": 4
+          },
+          {
+            "name": "http://ipc.localhost/plugin%3Aevent%7Clisten",
+            "duration": 149.89999997615814
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/embedded.css",
+            "duration": 150.20000004768372
+          },
+          {
+            "name": "http://ipc.localhost/plugin%3Aevent%7Clisten",
+            "duration": 148.30000007152557
+          },
+          {
+            "name": "http://ipc.localhost/jarvis_action",
+            "duration": 69.69999992847443
+          },
+          {
+            "name": "http://ipc.localhost/jarvis_action",
+            "duration": 67.60000002384186
+          },
+          {
+            "name": "http://ipc.localhost/plugin%3Awindow%7Cis_maximized",
+            "duration": 3.3000000715255737
+          },
+          {
+            "name": "https://picsum.photos/seed/movie%3A1-backdrop/1600/900",
+            "duration": 1842
+          },
+          {
+            "name": "https://picsum.photos/seed/movie%3A2-backdrop/800/450",
+            "duration": 1127.7000000476837
+          },
+          {
+            "name": "https://picsum.photos/seed/movie%3A1-backdrop/800/450",
+            "duration": 1383.7000000476837
+          },
+          {
+            "name": "https://picsum.photos/seed/anime%3A32-backdrop/800/450",
+            "duration": 1276.2000000476837
+          },
+          {
+            "name": "https://picsum.photos/seed/movie%3A2-backdrop/1600/900",
+            "duration": 1706.2999999523163
+          },
+          {
+            "name": "https://picsum.photos/seed/anime%3A32-backdrop/1600/900",
+            "duration": 1665.1999999284744
+          },
+          {
+            "name": "http://ipc.localhost/updater_version",
+            "duration": 3.299999952316284
+          },
+          {
+            "name": "http://ipc.localhost/updater_check",
+            "duration": 2.399999976158142
+          },
+          {
+            "name": "http://tauri.localhost/favicon.ico",
+            "duration": 2.3000000715255737
+          }
+        ],
+        "jarvis": true
+      },
+      "errors": [
+        "console: Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec."
+      ],
+      "nativeLog": []
+    },
+    {
+      "run": 2,
+      "cdp": 21501,
+      "startedAt": "2026-11-17T03:34:22.182Z",
+      "status": "PASS",
+      "bodyClass": "amb-2 hero-center theme-neutral booted",
+      "durationMs": 5397,
+      "pageUrl": "http://tauri.localhost/",
+      "frontend": {
+        "navigation": [
+          {
+            "name": "http://tauri.localhost/",
+            "entryType": "navigation",
+            "startTime": 0,
+            "duration": 3378.899999976158,
+            "navigationId": 5458,
+            "initiatorType": "navigation",
+            "deliveryType": "",
+            "nextHopProtocol": "",
+            "renderBlockingStatus": "non-blocking",
+            "contentType": "text/html",
+            "contentEncoding": "",
+            "workerStart": 0,
+            "workerRouterEvaluationStart": 0,
+            "workerCacheLookupStart": 0,
+            "workerMatchedSourceType": "",
+            "workerFinalSourceType": "",
+            "redirectStart": 0,
+            "redirectEnd": 0,
+            "fetchStart": 8,
+            "domainLookupStart": 8,
+            "domainLookupEnd": 8,
+            "connectStart": 8,
+            "secureConnectionStart": 0,
+            "connectEnd": 8,
+            "requestStart": 8,
+            "responseStart": 153,
+            "firstInterimResponseStart": 0,
+            "finalResponseHeadersStart": 0,
+            "responseEnd": 153,
+            "transferSize": 22055,
+            "encodedBodySize": 21755,
+            "decodedBodySize": 21755,
+            "responseStatus": 200,
+            "serverTiming": [],
+            "unloadEventStart": 0,
+            "unloadEventEnd": 0,
+            "domInteractive": 334.39999997615814,
+            "domContentLoadedEventStart": 517.1999999284744,
+            "domContentLoadedEventEnd": 518.1000000238419,
+            "domComplete": 3378.7999999523163,
+            "loadEventStart": 3378.899999976158,
+            "loadEventEnd": 3378.899999976158,
+            "type": "navigate",
+            "redirectCount": 0,
+            "activationStart": 0,
+            "criticalCHRestart": 0,
+            "notRestoredReasons": null,
+            "confidence": {
+              "randomizedTriggerRate": 0.4994798,
+              "value": "high"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "name": "http://tauri.localhost/styles.css",
+            "duration": 52.800000071525574
+          },
+          {
+            "name": "http://tauri.localhost/player-integration.css",
+            "duration": 48.10000002384186
+          },
+          {
+            "name": "http://tauri.localhost/data/ui.js",
+            "duration": 63.699999928474426
+          },
+          {
+            "name": "http://tauri.localhost/mock.js",
+            "duration": 60.799999952316284
+          },
+          {
+            "name": "http://tauri.localhost/artwork.js",
+            "duration": 56.699999928474426
+          },
+          {
+            "name": "http://tauri.localhost/personal.js",
+            "duration": 54.89999997615814
+          },
+          {
+            "name": "http://tauri.localhost/app.js",
+            "duration": 64.70000004768372
+          },
+          {
+            "name": "http://tauri.localhost/player-integration.js",
+            "duration": 53.299999952316284
+          },
+          {
+            "name": "http://tauri.localhost/tv-gate0.mjs",
+            "duration": 49.799999952316284
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/embedded.js",
+            "duration": 56.799999952316284
+          },
+          {
+            "name": "http://ipc.localhost/work_hero",
+            "duration": 2899.5
+          },
+          {
+            "name": "http://ipc.localhost/plugin%3Aevent%7Clisten",
+            "duration": 166.60000002384186
+          },
+          {
+            "name": "https://picsum.photos/seed/myc-probe/80/80",
+            "duration": 1114.1000000238419
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/lumora-bridge.js",
+            "duration": 152.20000004768372
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/client.js",
+            "duration": 150.5
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/companion.js",
+            "duration": 155.80000007152557
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/task-ui.js",
+            "duration": 6.199999928474426
+          },
+          {
+            "name": "http://ipc.localhost/plugin%3Aevent%7Clisten",
+            "duration": 176.79999995231628
+          },
+          {
+            "name": "http://tauri.localhost/jarvis/embedded.css",
+            "duration": 174.10000002384186
+          },
+          {
+            "name": "http://ipc.localhost/plugin%3Aevent%7Clisten",
+            "duration": 171.89999997615814
+          },
+          {
+            "name": "http://ipc.localhost/jarvis_action",
+            "duration": 73.5
+          },
+          {
+            "name": "http://ipc.localhost/jarvis_action",
+            "duration": 74.5
+          },
+          {
+            "name": "http://ipc.localhost/plugin%3Awindow%7Cis_maximized",
+            "duration": 7.899999976158142
+          },
+          {
+            "name": "https://picsum.photos/seed/movie%3A1-backdrop/1600/900",
+            "duration": 1240
+          },
+          {
+            "name": "https://picsum.photos/seed/movie%3A1-backdrop/800/450",
+            "duration": 1260.5
+          },
+          {
+            "name": "https://picsum.photos/seed/movie%3A2-backdrop/800/450",
+            "duration": 1344.1000000238419
+          },
+          {
+            "name": "https://picsum.photos/seed/anime%3A32-backdrop/800/450",
+            "duration": 1344.5
+          },
+          {
+            "name": "https://picsum.photos/seed/anime%3A32-backdrop/1600/900",
+            "duration": 1511.3000000715256
+          },
+          {
+            "name": "https://picsum.photos/seed/movie%3A2-backdrop/1600/900",
+            "duration": 1551
+          },
+          {
+            "name": "http://ipc.localhost/catalog_browse",
+            "duration": 1338.8000000715256
+          },
+          {
+            "name": "http://ipc.localhost/personal_library",
+            "duration": 1260.1999999284744
+          },
+          {
+            "name": "http://ipc.localhost/catalog_browse",
+            "duration": 1384.7999999523163
+          },
+          {
+            "name": "http://ipc.localhost/updater_version",
+            "duration": 5.600000023841858
+          },
+          {
+            "name": "http://ipc.localhost/updater_check",
+            "duration": 5
+          },
+          {
+            "name": "http://tauri.localhost/favicon.ico",
+            "duration": 5.100000023841858
+          }
+        ],
+        "jarvis": true
+      },
+      "errors": [
+        "console: Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\". Strict MIME type checking is enforced for module scripts per HTML spec."
+      ],
+      "nativeLog": [
+        {
+          "ms": 5557,
+          "stream": "stderr",
+          "text": "Lumora recovery: No healthy version available; all versions and user data preserved. Repair with the trusted installer.\n"
+        }
+      ]
+    }
+  ]
+}

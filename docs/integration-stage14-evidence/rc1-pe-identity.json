@@ -1,0 +1,18 @@
+{
+  "exe": {
+    "ProductName": "Lumora",
+    "ProductVersion": "1.1.2",
+    "FileVersion": "1.1.2",
+    "FileDescription": "Lumora"
+  },
+  "signatures": [
+    {
+      "Path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\release-candidate\\Lumora-1.1.2-rc1\\portable\\app.exe",
+      "Status": 2
+    },
+    {
+      "Path": "D:\\MyCinema.worktrees\\lumora-jarvis-integration\\output\\release-candidate\\Lumora-1.1.2-rc1\\installer\\Lumora_1.1.2_x64-setup.exe",
+      "Status": 2
+    }
+  ]
+}
