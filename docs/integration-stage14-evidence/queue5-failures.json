@@ -1,0 +1,254 @@
+[
+  {
+    "path": "output\\playwright\\stage14-queue5-control-w4\\detail-presentation-cast-e-79e27-urns-through-detail-history-chromium\\startup-diagnostic.json",
+    "status": "timedOut",
+    "body": "booting",
+    "initType": "undefined",
+    "failures": [
+      {
+        "ms": 46,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/personal.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 47,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/app.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 47,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/player-integration.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 47,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/tv-gate0.mjs",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "path": "output\\playwright\\stage14-queue5-control-w4\\detail-presentation-failed-24666-sing-exact-episode-identity-chromium\\startup-diagnostic.json",
+    "status": "timedOut",
+    "body": "booting",
+    "initType": "undefined",
+    "failures": [
+      {
+        "ms": 44,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/player-integration.css",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 47,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/data/ui.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 47,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/mock.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 52,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/personal.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 52,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/app.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 52,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/player-integration.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 52,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/tv-gate0.mjs",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "path": "output\\playwright\\stage14-queue5-control-w4\\detail-presentation-offici-ed6d5-nd-exact-playback-selection-chromium\\startup-diagnostic.json",
+    "status": "timedOut",
+    "body": "booting",
+    "initType": "undefined",
+    "failures": [
+      {
+        "ms": 46,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/personal.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 48,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/app.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 48,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/player-integration.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 48,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/tv-gate0.mjs",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "path": "output\\playwright\\stage14-queue5-control-w4\\detail-presentation-succes-25911-cate-frontend-history-write-chromium\\startup-diagnostic.json",
+    "status": "timedOut",
+    "body": "booting",
+    "initType": "undefined",
+    "failures": [
+      {
+        "ms": 45,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/player-integration.css",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 46,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/data/ui.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 46,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/mock.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 48,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/artwork.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 48,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/app.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 48,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/player-integration.js",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      },
+      {
+        "ms": 48,
+        "type": "requestfailed",
+        "detail": {
+          "url": "http://127.0.0.1:21405/tv-gate0.mjs",
+          "error": {
+            "errorText": "net::ERR_CONNECTION_REFUSED"
+          }
+        }
+      }
+    ]
+  }
+]

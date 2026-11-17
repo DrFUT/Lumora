@@ -92,7 +92,7 @@ test('candidate search, explicit confirmation and refresh of queue and real deta
   await expect(page.locator('[data-detail-for]')).toContainText('TMDB 详情简介');
   await expect(page.locator('[data-detail-for]')).toContainText('2014-11-05');
 });
-test('automatic ambiguity, empty search, keyboard dismissal and narrow-window layout', async ({page})=>{
+test('automatic ambiguity, empty search, keyboard dismissal and narrow-window layout', async({page},testInfo)=>{
   await page.setViewportSize({width:390,height:844}); await setup(page); await page.locator('[data-tmdb-work]').click();
   await page.locator('[data-tmdb-auto]').click(); await expect(page.locator('[data-tmdb-candidate]')).toHaveCount(1);
   await page.evaluate(()=>{(window as any).tmdbEmpty=true;}); await page.locator('[data-tmdb-search]').click();
@@ -101,7 +101,7 @@ test('automatic ambiguity, empty search, keyboard dismissal and narrow-window la
   const rect=await page.locator('[data-tmdb-dialog]').boundingBox(); expect(rect!.x).toBeGreaterThanOrEqual(0); expect(rect!.width).toBeLessThanOrEqual(390);
   await page.locator('[data-tmdb-query]').focus(); await page.keyboard.press('Shift+Tab');
   expect(await page.locator('[data-tmdb-dialog]').evaluate(el=>el.contains(document.activeElement))).toBe(true);
-  await page.screenshot({path:'.rc-runtime/tmdb-narrow.png'});
+  await page.screenshot({path:testInfo.outputPath('tmdb-narrow.png')});
   await page.keyboard.press('Escape'); await expect(page.locator('[data-tmdb-work]')).toBeFocused();
 });
 test('closing a pending search never resurrects the dialog or changes metadata', async ({page})=>{

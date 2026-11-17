@@ -1,3 +1,4 @@
+import {wakeDesktopNavigation} from './fixtures/desktop-interaction';
 import {test,expect,type Page} from '@playwright/test';
 async function ready(page:Page) {
   await page.goto('/index.html',{waitUntil:'domcontentloaded'});
@@ -42,7 +43,7 @@ test('real unconfigured movie channel renders scoped rail and view-all opens com
     w.UI_DATA.channelData.movie={id:'movie',name:'电影',theme:'neutral',moreLabel:'查看全部电影',heroItems:items,sections:[{section:null,collections:[c]}],collections:[c]};
     return items[0].title;
   });
-  await page.locator('#navLinks [data-view="movie"]').click();
+  await wakeDesktopNavigation(page);await page.locator('#navLinks [data-view="movie"]').click();
   await expect(page.locator('#chanTitle')).toHaveText(expected);
   await expect(page.locator('.chan-rails')).toContainText('最近入库');
   await expect(page.locator('.chan-rails .card')).toHaveCount(2);
@@ -54,7 +55,7 @@ test('truly empty channel gives guidance without empty playback actions',async({
   await page.evaluate(()=>{
     const w=window as any;w.UI_DATA.channelData.movie={id:'movie',name:'电影',theme:'neutral',moreLabel:'查看全部电影',heroItems:[],sections:[],collections:[]};
   });
-  await page.locator('#navLinks [data-view="movie"]').click();
+  await wakeDesktopNavigation(page);await page.locator('#navLinks [data-view="movie"]').click();
   await expect(page.locator('.chan-hero')).toBeHidden();
   await expect(page.locator('.channel-empty')).toContainText('这一间影厅，静候开场');
   await expect(page.locator('.channel-empty')).toContainText('还没有可展示的电影');

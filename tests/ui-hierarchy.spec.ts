@@ -1,3 +1,4 @@
+import {wakeDesktopNavigation} from './fixtures/desktop-interaction';
 import { test, expect, type Page } from '@playwright/test';
 
 async function ready(page: Page) {
@@ -7,16 +8,16 @@ async function ready(page: Page) {
 }
 
 async function settings(page: Page) {
-  await page.locator('#avatarBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#avatarBtn').click();
   await page.locator('[data-user-action="settings"]').click();
   await expect(page.locator('#settingsPage')).toBeVisible();
 }
 
-test('avatar exposes only the user menu; homepage keeps the cinema hierarchy', async ({ page }) => {
+test('avatar exposes only the user menu; homepage keeps the cinema hierarchy', async({page},testInfo) => {
   await ready(page);
   await expect(page.locator('#settingsPage')).toBeHidden();
   await expect(page.locator('#layoutSeg')).toBeHidden();
-  await page.locator('#avatarBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#avatarBtn').click();
   const menu = page.locator('#userMenu');
   await expect(menu).toBeVisible();
   await expect(menu.locator('.user-info')).toContainText('Viewer');
@@ -27,7 +28,7 @@ test('avatar exposes only the user menu; homepage keeps the cinema hierarchy', a
   await expect(menu).not.toContainText(/数据源|媒体库|TMDB|PotPlayer/);
   await expect(page.locator('#main')).toBeVisible();
   await expect(page.locator('#heroUi')).toBeVisible();
-  await page.screenshot({ path: '.rc-runtime/ui-user-menu.png' });
+  await page.screenshot({ path: testInfo.outputPath('ui-user-menu.png') });
   await page.keyboard.press('ArrowDown');
   await expect(page.locator('[data-user-action="albums"]')).toBeFocused();
   await page.keyboard.press('Escape');
@@ -36,7 +37,7 @@ test('avatar exposes only the user menu; homepage keeps the cinema hierarchy', a
   await expect(page.locator('#statSources, #statLibrary, #statTmdb, #statPlayer')).toHaveCount(0);
 });
 
-test('independent settings categories retain controls and clean up media/debug panels', async ({ page }) => {
+test('independent settings categories retain controls and clean up media/debug panels', async({page},testInfo) => {
   await ready(page);
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -57,7 +58,7 @@ test('independent settings categories retain controls and clean up media/debug p
   await expect(page.locator('body')).toHaveClass(/no-depth/);
   await page.evaluate(() => window.scrollTo(0, 0));
   expect((await page.locator('#nav').boundingBox())!.y).toBe(0);
-  await page.screenshot({ path: '.rc-runtime/ui-settings-cinema.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('ui-settings-cinema.png'), fullPage: true });
   await page.locator('[data-settings-category="library"]').click();
   await expect(page.locator('#settingsCinema')).toBeHidden();
   await page.locator('[data-action="source-webdav"]').click();
@@ -89,14 +90,14 @@ test('menu history opens an independent page; about remains accessible without f
   await ready(page);
   await page.evaluate(()=>{(window as any).LUMORA={invokeSafe:async()=>({ok:true,data:{entries:[],hasMore:false}})};});
   await expect(page.locator('[data-user-action="recent"]')).toHaveCount(0);
-  await page.locator('#avatarBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#avatarBtn').click();
   await page.locator('[data-user-action="history"]').click();
   await expect(page.locator('#personalPage h1')).toHaveText('播放历史');
   await expect(page.locator('#main')).toBeHidden();
   await expect(page.locator('#personalPage')).toContainText('还没有播放记录');
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-user-action="favorites"]')).toHaveCount(0);
-  await page.locator('#avatarBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#avatarBtn').click();
   await page.locator('[data-user-action="about"]').click();
   await expect(page.locator('#settingsAbout')).toBeVisible();
   await expect(page.locator('[data-settings-category="system"]')).toHaveAttribute('aria-current', 'page');
@@ -122,32 +123,32 @@ test('messages, settings, profile and personal pages replace each other instead 
     await expect(page.locator('#main')).toBeHidden();
   };
 
-  await page.locator('#messageBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#messageBtn').click();
   await expectOnly('#messagesPage');
-  await page.locator('#avatarBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#avatarBtn').click();
   await page.locator('[data-user-action="settings"]').click();
   await expectOnly('#settingsPage');
 
-  await page.locator('#messageBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#messageBtn').click();
   await expectOnly('#messagesPage');
-  await page.locator('#avatarBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#avatarBtn').click();
   await page.locator('[data-user-action="profile"]').click();
   await expectOnly('#profilePage');
 
-  await page.locator('#messageBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#messageBtn').click();
   await expectOnly('#messagesPage');
-  await page.locator('#avatarBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#avatarBtn').click();
   await page.locator('[data-user-action="albums"]').click();
   await expectOnly('#personalPage');
 
-  await page.locator('#messageBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#messageBtn').click();
   await expectOnly('#messagesPage');
-  await page.locator('#navLinks [data-view="movie"]').click();
+  await wakeDesktopNavigation(page);await page.locator('#navLinks [data-view="movie"]').click();
   await expect(page.locator('#messagesPage')).toBeHidden();
   await expect(page.locator('#personalPage')).toBeHidden();
   await expect(page.locator('#main')).toBeVisible();
 
-  await page.locator('#messageBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#messageBtn').click();
   await expectOnly('#messagesPage');
   await page.keyboard.press('Escape');
   await expect(page.locator('#messagesPage')).toBeHidden();
@@ -167,7 +168,7 @@ test('cinema preview buttons select current built-in Hero presets', async ({ pag
   await expect(page.locator('#heroContent .hero-title')).not.toContainText('爱乐之城');
 });
 
-test('settings stay usable in a narrow window and navigation does not idle away', async ({ page }) => {
+test('settings stay usable in a narrow window and navigation does not idle away', async({page},testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await ready(page);
   await settings(page);
@@ -179,7 +180,7 @@ test('settings stay usable in a narrow window and navigation does not idle away'
   await page.evaluate(() => { (window as any).armIdle(); });
   await page.waitForTimeout(4500);
   await expect(page.locator('body')).not.toHaveClass(/is-idle/);
-  await page.screenshot({ path: '.rc-runtime/ui-settings-narrow.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('ui-settings-narrow.png'), fullPage: true });
   await page.locator('#settingsBack').click();
   await expect(page.locator('#main')).toBeVisible();
 });
@@ -196,7 +197,7 @@ test('return restores cinema scroll and channel; empty-library action opens the 
   await settings(page);
   await page.locator('#settingsBack').click();
   expect(await page.evaluate(() => window.scrollY)).toBe(returnY);
-  await page.locator('#navLinks [data-view="movie"]').click();
+  await wakeDesktopNavigation(page);await page.locator('#navLinks [data-view="movie"]').click();
   await expect(page.locator('body')).toHaveClass(/is-list/);
   await settings(page);
   await page.keyboard.press('Escape');

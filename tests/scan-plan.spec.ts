@@ -30,7 +30,7 @@ async function openScan(page: Page) {
   await expect(page.locator('[data-media-scan-plan-status="21"]')).toContainText('仅手动扫描');
 }
 
-test('save and pause scan plan preserve progress and display application runtime requirement', async ({ page }) => {
+test('save and pause scan plan preserve progress and display application runtime requirement', async({page},testInfo) => {
   await openScan(page);
   const plan = page.locator('[data-media-scan-plan="21"]');
   await plan.locator('summary').click();
@@ -44,7 +44,7 @@ test('save and pause scan plan preserve progress and display application runtime
   await expect(plan).toContainText('仅手动扫描');
   await expect(plan).toContainText('累计发现 50 个文件');
   expect(await page.evaluate(() => (window as any).scanCalls.filter((c: any) => c.cmd === 'scan_plan_set').map((c: any) => c.args.intervalMinutes))).toEqual([30, 0]);
-  await page.screenshot({ path: '.rc-runtime/scan-plan-ui.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('scan-plan-ui.png'), fullPage: true });
 });
 
 test('directory-only batch is pending rather than empty and backend import is not called twice', async ({ page }) => {

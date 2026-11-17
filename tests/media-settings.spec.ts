@@ -1,3 +1,4 @@
+import {wakeDesktopNavigation} from './fixtures/desktop-interaction';
 import { test, expect, type Page } from '@playwright/test';
 
 // UI contract fixtures only. Real persistence/credential flows live in media-sources.spec.ts.
@@ -37,12 +38,12 @@ async function mediaSettings(page: Page) {
       return { ok: true, data: {} };
     } };
   });
-  await page.locator('#avatarBtn').click();
+  await wakeDesktopNavigation(page);await page.locator('#avatarBtn').click();
   await page.locator('[data-user-action="settings"]').click();
   await page.locator('[data-settings-category="library"]').click();
 }
 
-test('browse, edit and add are separate; cancel never writes and created source is selected', async ({ page }) => {
+test('browse, edit and add are separate; cancel never writes and created source is selected', async({page},testInfo) => {
   await mediaSettings(page);
   await page.locator('[data-action="source-webdav"]').click();
   await expect(page.locator('[data-media-source-id]')).toHaveCount(4);
@@ -58,7 +59,7 @@ test('browse, edit and add are separate; cancel never writes and created source 
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-media-source-id="2"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-media-library-id="21"]')).toBeVisible();
-  await page.screenshot({ path: '.rc-runtime/media-settings-sources-desktop.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('media-settings-sources-desktop.png'), fullPage: true });
   await page.locator('[data-media-edit-source]').click();
   await page.locator('[data-media-source-editor] input').first().fill('未保存名称');
   await expect(page.locator('[data-media-source-list], [data-media-new-source-name]')).toHaveCount(0);
@@ -75,7 +76,7 @@ test('browse, edit and add are separate; cancel never writes and created source 
   await expect(page.locator('[data-media-new-source-name]')).toHaveCount(0);
 });
 
-test('scan names its target, blocks disabled sources and concurrent clicks, then restores eligible actions', async ({ page }) => {
+test('scan names its target, blocks disabled sources and concurrent clicks, then restores eligible actions', async({page},testInfo) => {
   await mediaSettings(page);
   await page.locator('[data-action="scan"]').click();
   await expect(page.locator('[data-media-state-tag]')).toHaveText('请选择媒体库');
@@ -84,7 +85,7 @@ test('scan names its target, blocks disabled sources and concurrent clicks, then
   await expect(page.locator('[data-media-scan-run="31"]')).toHaveText('数据源已禁用');
   await expect(page.locator('[data-media-scan-library-id="11"] [data-media-scan-run="11"]')).toBeEnabled();
   expect(await page.evaluate(() => (window as any).mediaCalls.filter((c: any) => c.cmd === 'library_scan').length)).toBe(0);
-  await page.screenshot({ path: '.rc-runtime/media-settings-scan-desktop.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('media-settings-scan-desktop.png'), fullPage: true });
   await page.clock.install();
   await page.locator('[data-media-scan-run="11"]').click();
   await expect(page.locator('[data-media-scan-result]')).toContainText('中文电影');
@@ -107,18 +108,18 @@ test('scan names its target, blocks disabled sources and concurrent clicks, then
   await expect(page.locator('[data-media-scan-run="11"]')).toBeEnabled();
 });
 
-test('long paths fit narrow windows; disabled scan links back to the corresponding source', async ({ page }) => {
+test('long paths fit narrow windows; disabled scan links back to the corresponding source', async({page},testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await mediaSettings(page);
   await page.locator('[data-action="source-webdav"]').click();
   await page.locator('[data-media-source-id="2"]').click();
   await expect(page.locator('[data-media-library-id="21"]')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: '.rc-runtime/media-settings-sources-narrow.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('media-settings-sources-narrow.png'), fullPage: true });
   await page.locator('[data-action="scan"]').click();
   await expect(page.locator('[data-media-scan-run="31"]')).toBeDisabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: '.rc-runtime/media-settings-scan-narrow.png', fullPage: true });
+  await page.screenshot({ path: testInfo.outputPath('media-settings-scan-narrow.png'), fullPage: true });
   await page.locator('[data-media-scan-library-id="31"]').getByRole('button', { name: '去管理' }).click();
   await expect(page.locator('[data-media-source-id="3"]')).toHaveAttribute('aria-pressed', 'true');
 });

@@ -1,0 +1,917 @@
+[
+  {
+    "test": "horizontal-common-home-ret-ddd9b--wheel-keys-and-card-clicks-chromium",
+    "slow": [
+      {
+        "api": "expect",
+        "ms": 2460,
+        "params": {
+          "selector": "body",
+          "expression": "to.have.class",
+          "expectedText": [
+            {
+              "regexSource": "booting",
+              "regexFlags": ""
+            }
+          ],
+          "expectedValue": {
+            "value": {
+              "v": "undefined"
+            },
+            "handles": []
+          },
+          "isNot": true,
+          "timeout": 30000
+        }
+      },
+      {
+        "api": "evaluateExpression",
+        "ms": 528,
+        "params": {
+          "expression": "async () => {\n    await window.homeRealRails(document.querySelector('#content'));\n  }",
+          "isFunction": true,
+          "arg": {
+            "value": {
+              "v": "undefined"
+            },
+            "handles": []
+          }
+        }
+      },
+      {
+        "api": "waitForSelector",
+        "ms": 1655,
+        "params": {
+          "selector": "[data-home-rail=\"popular\"] .rail-viewport",
+          "strict": true,
+          "state": "attached"
+        }
+      },
+      {
+        "api": "mouseDown",
+        "ms": 989,
+        "params": {}
+      },
+      {
+        "api": "mouseMove",
+        "ms": 6143,
+        "params": {
+          "x": 110,
+          "y": 229.078125,
+          "steps": 8
+        }
+      },
+      {
+        "api": "hover",
+        "ms": 1200,
+        "params": {
+          "selector": "[data-home-rail=\"popular\"] .rail-viewport",
+          "strict": true
+        }
+      },
+      {
+        "api": "mouseWheel",
+        "ms": 2138,
+        "params": {
+          "deltaX": 0,
+          "deltaY": 160
+        }
+      },
+      {
+        "api": "expect",
+        "ms": 2046,
+        "params": {
+          "expected": "40"
+        }
+      },
+      {
+        "api": "waitForSelector",
+        "ms": 564,
+        "params": {
+          "selector": "[data-home-rail=\"jarvis\"] .rail-viewport",
+          "strict": true,
+          "state": "attached"
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 3174,
+        "params": {
+          "x": 110,
+          "y": 382.328125,
+          "steps": 8
+        }
+      },
+      {
+        "api": "hover",
+        "ms": 1178,
+        "params": {
+          "selector": "[data-home-rail=\"jarvis\"] .rail-viewport",
+          "strict": true
+        }
+      },
+      {
+        "api": "mouseWheel",
+        "ms": 979,
+        "params": {
+          "deltaX": 0,
+          "deltaY": 160
+        }
+      },
+      {
+        "api": "expect",
+        "ms": 2042,
+        "params": {
+          "expected": "40"
+        }
+      },
+      {
+        "api": "click",
+        "ms": 935,
+        "params": {
+          "selector": "[data-home-rail=\"popular\"] .card >> nth=2",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1243,
+        "params": {
+          "selector": "#navLinks [data-view=\"movie\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "waitForSelector",
+        "ms": 1001,
+        "params": {
+          "selector": ".chan-rails .rail-viewport",
+          "strict": true,
+          "state": "attached"
+        }
+      },
+      {
+        "api": "pw:api",
+        "ms": 1200,
+        "params": {
+          "x": "110",
+          "y": "387.8457336425781"
+        }
+      },
+      {
+        "api": "fixture",
+        "ms": 1717,
+        "params": {}
+      },
+      {
+        "api": "hook",
+        "ms": 3279,
+        "params": {}
+      },
+      {
+        "api": "expect",
+        "ms": 2444,
+        "params": {
+          "selector": "body",
+          "expression": "to.have.class",
+          "expectedText": [
+            {
+              "regexSource": "booting",
+              "regexFlags": ""
+            }
+          ],
+          "expectedValue": {
+            "value": {
+              "v": "undefined"
+            },
+            "handles": []
+          },
+          "isNot": true,
+          "timeout": 30000
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 6132,
+        "params": {
+          "x": 110,
+          "y": 229.078125,
+          "steps": 8
+        }
+      },
+      {
+        "api": "hover",
+        "ms": 1192,
+        "params": {
+          "selector": "[data-home-rail=\"popular\"] .rail-viewport",
+          "strict": true
+        }
+      },
+      {
+        "api": "mouseWheel",
+        "ms": 2125,
+        "params": {
+          "deltaX": 0,
+          "deltaY": 160
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 3167,
+        "params": {
+          "x": 110,
+          "y": 382.328125,
+          "steps": 8
+        }
+      },
+      {
+        "api": "hover",
+        "ms": 1170,
+        "params": {
+          "selector": "[data-home-rail=\"jarvis\"] .rail-viewport",
+          "strict": true
+        }
+      },
+      {
+        "api": "mouseWheel",
+        "ms": 966,
+        "params": {
+          "deltaX": 0,
+          "deltaY": 160
+        }
+      },
+      {
+        "api": "click",
+        "ms": 923,
+        "params": {
+          "selector": "[data-home-rail=\"popular\"] .card >> nth=2",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1224,
+        "params": {
+          "selector": "#navLinks [data-view=\"movie\"]",
+          "strict": true
+        }
+      }
+    ]
+  },
+  {
+    "test": "personal-pages-albums-supp-20433-remove-and-confirmed-delete-chromium",
+    "slow": [
+      {
+        "api": "goto",
+        "ms": 3316,
+        "params": {
+          "url": "/index.html",
+          "waitUntil": "domcontentloaded"
+        }
+      },
+      {
+        "api": "expect",
+        "ms": 593,
+        "params": {
+          "selector": "body",
+          "expression": "to.have.class",
+          "expectedText": [
+            {
+              "regexSource": "booting",
+              "regexFlags": ""
+            }
+          ],
+          "expectedValue": {
+            "value": {
+              "v": "undefined"
+            },
+            "handles": []
+          },
+          "isNot": true,
+          "timeout": 30000
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 714,
+        "params": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 1219,
+        "params": {
+          "x": 500,
+          "y": 60
+        }
+      },
+      {
+        "api": "click",
+        "ms": 3571,
+        "params": {
+          "selector": "#avatarBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 2914,
+        "params": {
+          "selector": "[data-user-action=\"albums\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 2797,
+        "params": {
+          "selector": "[data-album-new]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 2483,
+        "params": {
+          "selector": "internal:role=button[name=\"\u521b\u5efa\u4e13\u8f91\"s]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 2228,
+        "params": {
+          "selector": "[data-album-add]",
+          "strict": true
+        }
+      },
+      {
+        "api": "check",
+        "ms": 644,
+        "params": {
+          "selector": ".work-picker-item input",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 942,
+        "params": {
+          "selector": "internal:role=button[name=\"\u6dfb\u52a0\u6240\u9009\u4f5c\u54c1\uff081\uff09\"i]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1049,
+        "params": {
+          "selector": "[data-album-rename]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1155,
+        "params": {
+          "selector": "internal:role=button[name=\"\u4fdd\u5b58\"s]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1285,
+        "params": {
+          "selector": "internal:role=button[name=\"\u79fb\u51fa\u4e13\u8f91\uff1a\u5468\u672b\u7535\u5f71\"i]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1142,
+        "params": {
+          "selector": "[data-album-delete]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1211,
+        "params": {
+          "selector": "internal:role=button[name=\"\u53d6\u6d88\"s]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1057,
+        "params": {
+          "selector": "[data-album-delete]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1485,
+        "params": {
+          "selector": "internal:role=dialog >> internal:role=button[name=\"\u5220\u9664\u4e13\u8f91\"s]",
+          "strict": true
+        }
+      },
+      {
+        "api": "fixture",
+        "ms": 1169,
+        "params": {}
+      },
+      {
+        "api": "hook",
+        "ms": 2504,
+        "params": {}
+      },
+      {
+        "api": "expect",
+        "ms": 575,
+        "params": {
+          "selector": "body",
+          "expression": "to.have.class",
+          "expectedText": [
+            {
+              "regexSource": "booting",
+              "regexFlags": ""
+            }
+          ],
+          "expectedValue": {
+            "value": {
+              "v": "undefined"
+            },
+            "handles": []
+          },
+          "isNot": true,
+          "timeout": 30000
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 663,
+        "params": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 573,
+        "params": {
+          "x": 500,
+          "y": 60
+        }
+      },
+      {
+        "api": "click",
+        "ms": 3555,
+        "params": {
+          "selector": "#avatarBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 2897,
+        "params": {
+          "selector": "[data-user-action=\"albums\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 2790,
+        "params": {
+          "selector": "[data-album-new]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 2460,
+        "params": {
+          "selector": "internal:role=button[name=\"\u521b\u5efa\u4e13\u8f91\"s]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 2207,
+        "params": {
+          "selector": "[data-album-add]",
+          "strict": true
+        }
+      },
+      {
+        "api": "check",
+        "ms": 637,
+        "params": {
+          "selector": ".work-picker-item input",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 932,
+        "params": {
+          "selector": "internal:role=button[name=\"\u6dfb\u52a0\u6240\u9009\u4f5c\u54c1\uff081\uff09\"i]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1033,
+        "params": {
+          "selector": "[data-album-rename]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1142,
+        "params": {
+          "selector": "internal:role=button[name=\"\u4fdd\u5b58\"s]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1276,
+        "params": {
+          "selector": "internal:role=button[name=\"\u79fb\u51fa\u4e13\u8f91\uff1a\u5468\u672b\u7535\u5f71\"i]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1131,
+        "params": {
+          "selector": "[data-album-delete]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1201,
+        "params": {
+          "selector": "internal:role=button[name=\"\u53d6\u6d88\"s]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1049,
+        "params": {
+          "selector": "[data-album-delete]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1477,
+        "params": {
+          "selector": "internal:role=dialog >> internal:role=button[name=\"\u5220\u9664\u4e13\u8f91\"s]",
+          "strict": true
+        }
+      }
+    ]
+  },
+  {
+    "test": "ui-hierarchy-messages-sett-58799-h-other-instead-of-stacking-chromium",
+    "slow": [
+      {
+        "api": "expect",
+        "ms": 1950,
+        "params": {
+          "selector": "#navLinks a >> nth=0",
+          "expression": "to.be.attached",
+          "expectedValue": {
+            "value": {
+              "v": "undefined"
+            },
+            "handles": []
+          },
+          "isNot": false,
+          "timeout": 30000
+        }
+      },
+      {
+        "api": "expect",
+        "ms": 503,
+        "params": {
+          "selector": "body",
+          "expression": "to.have.class",
+          "expectedText": [
+            {
+              "regexSource": "booting",
+              "regexFlags": ""
+            }
+          ],
+          "expectedValue": {
+            "value": {
+              "v": "undefined"
+            },
+            "handles": []
+          },
+          "isNot": true,
+          "timeout": 5000
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 731,
+        "params": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 1395,
+        "params": {
+          "x": 500,
+          "y": 60
+        }
+      },
+      {
+        "api": "click",
+        "ms": 4223,
+        "params": {
+          "selector": "#messageBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 1516,
+        "params": {
+          "x": 500,
+          "y": 60
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1154,
+        "params": {
+          "selector": "#avatarBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 784,
+        "params": {
+          "selector": "[data-user-action=\"settings\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 642,
+        "params": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      {
+        "api": "click",
+        "ms": 2464,
+        "params": {
+          "selector": "#messageBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 813,
+        "params": {
+          "x": 500,
+          "y": 60
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1203,
+        "params": {
+          "selector": "#avatarBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1370,
+        "params": {
+          "selector": "[data-user-action=\"profile\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 950,
+        "params": {
+          "selector": "#messageBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1014,
+        "params": {
+          "selector": "#avatarBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 998,
+        "params": {
+          "selector": "[data-user-action=\"albums\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 956,
+        "params": {
+          "selector": "#messageBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1372,
+        "params": {
+          "selector": "#navLinks [data-view=\"movie\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 530,
+        "params": {
+          "x": 500,
+          "y": 60
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1355,
+        "params": {
+          "selector": "#messageBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "fixture",
+        "ms": 1669,
+        "params": {}
+      },
+      {
+        "api": "hook",
+        "ms": 3392,
+        "params": {}
+      },
+      {
+        "api": "expect",
+        "ms": 1933,
+        "params": {
+          "selector": "#navLinks a >> nth=0",
+          "expression": "to.be.attached",
+          "expectedValue": {
+            "value": {
+              "v": "undefined"
+            },
+            "handles": []
+          },
+          "isNot": false,
+          "timeout": 30000
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 717,
+        "params": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 663,
+        "params": {
+          "x": 500,
+          "y": 60
+        }
+      },
+      {
+        "api": "click",
+        "ms": 4216,
+        "params": {
+          "selector": "#messageBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "mouseMove",
+        "ms": 506,
+        "params": {
+          "x": 500,
+          "y": 60
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1149,
+        "params": {
+          "selector": "#avatarBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 776,
+        "params": {
+          "selector": "[data-user-action=\"settings\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 2454,
+        "params": {
+          "selector": "#messageBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1197,
+        "params": {
+          "selector": "#avatarBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1362,
+        "params": {
+          "selector": "[data-user-action=\"profile\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 944,
+        "params": {
+          "selector": "#messageBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1007,
+        "params": {
+          "selector": "#avatarBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 990,
+        "params": {
+          "selector": "[data-user-action=\"albums\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 949,
+        "params": {
+          "selector": "#messageBtn",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1326,
+        "params": {
+          "selector": "#navLinks [data-view=\"movie\"]",
+          "strict": true
+        }
+      },
+      {
+        "api": "click",
+        "ms": 1341,
+        "params": {
+          "selector": "#messageBtn",
+          "strict": true
+        }
+      }
+    ]
+  }
+]

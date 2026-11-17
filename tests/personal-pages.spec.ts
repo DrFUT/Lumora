@@ -1,3 +1,4 @@
+import {wakeDesktopNavigation} from './fixtures/desktop-interaction';
 import {test,expect,type Page} from '@playwright/test';
 
 async function ready(page:Page){
@@ -25,7 +26,7 @@ async function ready(page:Page){
     }};
   });
 }
-async function menu(page:Page,action:string){await page.locator('#avatarBtn').click();await page.locator(`[data-user-action="${action}"]`).click();}
+async function menu(page:Page,action:string){await wakeDesktopNavigation(page);await page.locator('#avatarBtn').click();await page.locator(`[data-user-action="${action}"]`).click();}
 
 test('history is a paginated secondary page and opens the selected work',async({page})=>{
   await ready(page);await menu(page,'history');
