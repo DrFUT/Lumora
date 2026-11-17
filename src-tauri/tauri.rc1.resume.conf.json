@@ -1,0 +1,5 @@
+{
+  "build": {
+    "beforeBuildCommand": "node tools/integration-rc1-verify-assets.mjs"
+  }
+}

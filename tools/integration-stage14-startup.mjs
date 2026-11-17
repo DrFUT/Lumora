@@ -30,5 +30,3 @@ for(let i=0;i<Number(process.env.LUMORA_STARTUP_RUNS||6);i++){
  writeFileSync(join(out,'startup-runs-live.json'),JSON.stringify({exe,exeSha256:createHash('sha256').update(readFileSync(exe)).digest('hex'),runs:records},null,2));
 }
 const pass=records.filter(r=>r.status==='PASS').length;const summary={exe,exeSha256:createHash('sha256').update(readFileSync(exe)).digest('hex'),runs:records.length,pass,fail:records.length-pass,records};writeFileSync(join(out,'startup-runs.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify({runs:records.length,pass,fail:records.length-pass}));process.exitCode=pass===records.length?0:1;
-
-

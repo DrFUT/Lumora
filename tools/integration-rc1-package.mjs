@@ -12,7 +12,7 @@ if(installers.length!==1)throw Error('expected_one_nsis_installer');
 const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
 const sourceHead=git('rev-parse','HEAD');
-const before=JSON.parse(readFileSync(join(root,'docs/integration-stage14-evidence/rc1-build-inputs.json'),'utf8'));
+const before=JSON.parse(readFileSync(join(root,'docs/integration-stage14-evidence/rc1-build-inputs-v2.json'),'utf8'));
 if(sourceHead!==before.sourceHead)throw Error('build_source_head_changed');
 for(const f of before.inputs)if(sha(join(root,f.path))!==f.sha256)throw Error('build_input_changed:'+f.path);
 const copyOptions={recursive:true,errorOnExist:true,force:false,filter:p=>{if(lstatSync(p).isSymbolicLink())throw Error('symlink_runtime_denied');return true;}};
