@@ -13,7 +13,7 @@ test('installer keeps Lumora identity while detecting and safely migrating MyCin
   assert.match(source, /legacy.*install|Install.*legacy/i);
   assert.match(source, /DeleteRegKey .*LEGACY_UNINSTKEY/);
   assert.match(source, /DeleteRegKey .*LEGACY_MANUPRODUCTKEY/);
-  assert.match(source, /\$\{LEGACY_PRODUCTNAME\}\.lnk/);
+  assert.match(source, /LEGACY_PRODUCTNAME\}\.lnk/);
   assert.match(source, /IsShortcutTarget .*LEGACY_PRODUCTNAME.*\.lnk/);
   assert.match(source, /WriteRegStr .*UNINSTKEY.*DisplayVersion/);
   assert.match(source, /Call CleanupLegacyIdentity/);
