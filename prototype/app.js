@@ -3743,6 +3743,10 @@ function updaterSetMessage(text, error = false) {
   const el = document.querySelector('[data-updater-message]'); if (!el) return;
   el.textContent = text || ''; el.style.color = error ? '#ef9a9a' : '';
 }
+function updaterSafeDiagnostic(error) {
+  const raw = typeof error === 'string' ? error : (error?.message || '更新服务不可用');
+  return raw.replace(/(authorization|bearer|token|password|secret)\s*[:=]?[^\s,;]*/ig, '$1=…').slice(0, 240);
+}
 function updaterRenderRelease(info) {
   updaterRelease = info;
   const box = document.querySelector('[data-updater-release]'); if (!box) return;
@@ -3764,7 +3768,12 @@ async function updaterCheck(silent = false) {
     updaterRenderRelease(info || null);
     if (!info && !silent) updaterSetMessage('当前已是最新版本。');
     return info;
-  } catch (e) { if (!silent) updaterSetMessage('暂时无法检查更新，请稍后重试。', true); return null; }
+  } catch (e) {
+    const diagnostic = updaterSafeDiagnostic(e);
+    try { console.warn('[Lumora updater]', diagnostic); } catch (_) {}
+    if (!silent) updaterSetMessage(`暂时无法检查更新：${diagnostic}`, true);
+    return null;
+  }
   finally { updaterChecking = false; if (button && !updaterBusy) button.disabled = false; }
 }
 async function updaterInstall() {

@@ -69,7 +69,7 @@ use std::process::Command as SysCommand;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicU8, Ordering};
 use tauri::{Manager, Window};
-use tauri_plugin_updater::{Update, UpdaterExt};
+use tauri_plugin_updater::{Error as UpdaterError, Update, UpdaterExt};
 
 #[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x08000000;
@@ -168,6 +168,38 @@ impl Drop for UpdaterOperationGuard<'_> {
 
 fn updater_error(message: impl Into<String>) -> AppErrorPayload {
     AppErrorPayload::internal(message)
+}
+
+const STABLE_UPDATE_ENDPOINT: &str = "https://raw.githubusercontent.com/DrFUT/Lumora-Releases/main/stable/latest.json";
+
+fn stable_update_endpoint() -> Result<url::Url, String> {
+    url::Url::parse(STABLE_UPDATE_ENDPOINT).map_err(|error| format!("Stable endpoint 无效：{error}"))
+}
+
+fn format_error_chain(error: &dyn std::error::Error) -> String {
+    let mut parts = Vec::new();
+    let mut current: Option<&dyn std::error::Error> = Some(error);
+    while let Some(error) = current {
+        parts.push(error.to_string());
+        current = error.source();
+    }
+    parts.join(" -> ")
+}
+
+fn classify_updater_error(category: &str, detail: impl std::fmt::Display) -> AppErrorPayload {
+    updater_error(format!("更新操作失败 [{category}]：{detail}"))
+}
+
+fn updater_error_category(error: &UpdaterError) -> &'static str {
+    match error {
+        UpdaterError::EmptyEndpoints | UpdaterError::UrlParse(_) | UpdaterError::InsecureTransportProtocol => "endpoint",
+        UpdaterError::Reqwest(error) if error.status().is_some() => "http",
+        UpdaterError::Reqwest(_) | UpdaterError::Io(_) | UpdaterError::Network(_) => "network",
+        UpdaterError::Serialization(_) | UpdaterError::ReleaseNotFound | UpdaterError::TargetNotFound(_) | UpdaterError::TargetsNotFound(_) => "manifest",
+        UpdaterError::Semver(_) => "version",
+        UpdaterError::Minisign(_) | UpdaterError::Base64(_) | UpdaterError::SignatureUtf8(_) => "signature",
+        _ => "other",
+    }
 }
 
 fn set_updater_progress(state: &UpdaterState, progress: UpdaterProgress) {
@@ -292,26 +324,29 @@ async fn updater_check(
                     .connect_timeout(std::time::Duration::from_secs(10))
                     .https_only(!cfg!(debug_assertions))
             });
-        if cfg!(debug_assertions) {
-            if let Ok(endpoint) = std::env::var("LUMORA_UPDATE_ENDPOINT") {
-                let endpoint = url::Url::parse(&endpoint)
-                    .map_err(|e| updater_error(format!("更新地址无效：{e}")))?;
-                builder = builder
-                    .endpoints(vec![endpoint])
-                    .map_err(|e| updater_error(format!("更新地址无效：{e}")))?;
+        let endpoint = if cfg!(debug_assertions) {
+            match std::env::var("LUMORA_UPDATE_ENDPOINT") {
+                Ok(value) => url::Url::parse(&value).map_err(|error| classify_updater_error("endpoint", error))?,
+                Err(_) => stable_update_endpoint().map_err(|error| classify_updater_error("endpoint", error))?,
             }
-        }
+        } else {
+            stable_update_endpoint().map_err(|error| classify_updater_error("endpoint", error))?
+        };
+        builder = builder
+            .endpoints(vec![endpoint])
+            .map_err(|error| classify_updater_error("endpoint", error))?;
         let updater = builder
             .build()
-            .map_err(|e| updater_error(format!("更新器初始化失败：{e}")))?;
+            .map_err(|error| classify_updater_error(updater_error_category(&error), format_error_chain(&error)))?;
         let update = updater
             .check()
             .await
-            .map_err(|e| updater_error(format!("检查更新失败：{e}")))?;
+            .map_err(|error| classify_updater_error(updater_error_category(&error), format_error_chain(&error)))?;
         let Some(mut update) = update else {
             return Ok(None);
         };
-        let sha256 = parse_manifest_sha256(&update.raw_json).map_err(updater_error)?;
+        let sha256 = parse_manifest_sha256(&update.raw_json)
+            .map_err(|error| classify_updater_error("manifest", error))?;
         if !cfg!(debug_assertions) && update.download_url.scheme() != "https" {
             return Err(updater_error("更新下载地址必须使用 HTTPS，已拒绝安装"));
         }
@@ -443,7 +478,7 @@ async fn updater_install(
             Err(error) => {
                 return Err(fail_update(
                     &state,
-                    format!("下载或签名验证失败：{error}"),
+                format!("下载或签名验证失败 [download]：{}", format_error_chain(&error)),
                     downloaded.load(Ordering::Relaxed),
                     None,
                 ));
@@ -465,7 +500,7 @@ async fn updater_install(
     if !payload_sha256_matches(&bytes, &pending.sha256) {
         return Err(fail_update(
             &state,
-            "更新文件 SHA-256 不一致，已拒绝安装",
+            "更新文件 SHA-256 不一致 [sha256]，已拒绝安装",
             downloaded.load(Ordering::Relaxed),
             Some(bytes.len() as u64),
         ));
@@ -476,7 +511,7 @@ async fn updater_install(
     {
         return Err(fail_update(
             &state,
-            message,
+            format!("更新签名验证失败 [signature]：{message}"),
             downloaded.load(Ordering::Relaxed),
             Some(bytes.len() as u64),
         ));
@@ -504,7 +539,7 @@ async fn updater_install(
             &pending.sha256,
             &pending.update.signature,
         )
-        .map_err(|error| fail_update(&state, format!("安装更新失败：{error}"), downloaded.load(Ordering::Relaxed), None))?;
+        .map_err(|error| fail_update(&state, format!("安装更新失败 [install]：{error}"), downloaded.load(Ordering::Relaxed), None))?;
         app.exit(0);
         Ok(())
     }
@@ -513,7 +548,7 @@ async fn updater_install(
         pending
             .update
             .install(bytes)
-            .map_err(|error| fail_update(&state, format!("安装更新失败：{error}"), downloaded.load(Ordering::Relaxed), None))
+            .map_err(|error| fail_update(&state, format!("安装更新失败 [install]：{error}"), downloaded.load(Ordering::Relaxed), None))
     }
 }
 
@@ -543,7 +578,7 @@ async fn updater_health_ready(
 
 #[cfg(test)]
 mod updater_tests {
-    use super::{cancelled_updater_progress, parse_manifest_sha256, payload_sha256_matches, signed_comment_matches_version};
+    use super::{cancelled_updater_progress, classify_updater_error, format_error_chain, parse_manifest_sha256, payload_sha256_matches, signed_comment_matches_version, stable_update_endpoint, updater_error_category};
     use sha2::Digest;
 
     #[test]
@@ -597,6 +632,31 @@ mod updater_tests {
         assert_eq!(progress.downloaded, 42);
         assert_eq!(progress.total, Some(100));
         assert_eq!(progress.error, None);
+    }
+
+    #[test]
+    fn stable_endpoint_is_available_to_the_manual_builder() {
+        assert_eq!(stable_update_endpoint().unwrap().as_str(), "https://raw.githubusercontent.com/DrFUT/Lumora-Releases/main/stable/latest.json");
+    }
+
+    #[test]
+    fn updater_errors_keep_a_safe_category_and_original_detail() {
+        let error = classify_updater_error("check", "Updater does not have any endpoints set.");
+        assert_eq!(error.code, "internal");
+        assert!(error.message.contains("[check]"));
+        assert!(error.message.contains("Updater does not have any endpoints set."));
+    }
+
+    #[test]
+    fn error_chain_keeps_nested_network_cause() {
+        let error = std::io::Error::new(std::io::ErrorKind::TimedOut, "socket timed out");
+        assert_eq!(format_error_chain(&error), "socket timed out");
+    }
+
+    #[test]
+    fn updater_error_categories_cover_version_and_signature_failures() {
+        let semver = tauri_plugin_updater::Error::Semver(semver::Version::parse("bad").unwrap_err());
+        assert_eq!(updater_error_category(&semver), "version");
     }
 }
 

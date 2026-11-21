@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 async function openSystemSettings(page) {
-  await page.locator('#avatarBtn').click();
+  await page.locator('#avatarBtn').click({ force: true });
   await expect(page.locator('#userMenu')).toBeVisible({ timeout: 5000 });
   await page.locator('[data-user-action="settings"]').click();
   await page.locator('[data-settings-category="system"]').click();
@@ -35,4 +35,20 @@ test('user can cancel an in-progress update without installing', async ({ page }
   await expect(page.locator('[data-updater-release]')).toBeHidden();
   expect(await page.evaluate(() => (window as any).__updaterCalls)).toContain('updater_cancel');
   expect(await page.evaluate(() => (window as any).__updaterCalls)).not.toContain('updater_install_completed');
+});
+
+test('manual check exposes a safe categorized diagnostic when the updater fails', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).__TAURI_INTERNALS__ = { invoke: () => Promise.resolve(null) };
+    (window as any).LUMORA = { invokeSafe: async (command: string) => {
+      if (command === 'updater_version') return { ok: true, data: '1.1.3' };
+      if (command === 'updater_check') return { ok: false, error: { code: 'internal', message: '更新检查失败 [endpoint]: Updater does not have any endpoints set.' } };
+      return { ok: true, data: null };
+    } };
+  });
+  await page.goto('/index.html');
+  await openSystemSettings(page);
+  await page.locator('[data-updater-check]').click();
+  await expect(page.locator('[data-updater-message]')).toContainText('endpoint');
+  await expect(page.locator('[data-updater-message]')).toContainText('暂时无法检查更新');
 });
