@@ -70,8 +70,14 @@ Desktop.ini
 /docs/*
 !/docs/public/
 !/docs/release/
+!/docs/STAGE1_BASELINE.md
+!/docs/release/
+!/docs/release/**
+!/docs/superpowers/
+!/docs/superpowers/**
 /docs/release/*
 !/docs/release/public-file-manifest.md
+!/docs/release/**
 /runtime/*
 !/runtime/LICENSE
 *.exe
@@ -82,6 +88,14 @@ Desktop.ini
 # Generated schemas and local verification utilities
 /src-tauri/gen/
 /tools/*
+!/tools/release_preflight.mjs
+!/tools/release_preflight.test.mjs
+!/tools/public_release_audit.mjs
+!/tools/public_release_audit.test.mjs
+!/tools/generate_release_manifest.mjs
+!/tools/sign_release_1_1_3.mjs
+!/tools/build_release_1_1_3.mjs
+!/tools/release_pipeline.test.mjs
 !/tools/adapter_check.ts
 !/tools/aggregation_check.ts
 !/tools/dir_cache_check.ts
