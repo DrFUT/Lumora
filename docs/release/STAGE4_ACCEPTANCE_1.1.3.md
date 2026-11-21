@@ -13,8 +13,8 @@ Acceptance JSON: `.rc-runtime/release-1.1.3/acceptance.json`
 | Local installer hash equals Manifest | PASS | SHA-256 `00c756dd801568b34805791c24fdb987204d6ebfe3d9736258ae2c17e27d52c7`, 40029813 bytes |
 | GitHub Release asset metadata equals local artifact | PASS | API reports same size/digest for `v1.1.3` |
 | Raw public Manifest available and protocol-valid | PASS | Raw fetch succeeded; `updater_protocol_check` passed |
-| Updater UI cancellation path | PASS | Playwright `tests/updater.spec.ts`: 1 passed |
-| Signature/hash/version failure handling | PASS | Protocol tests 2/2 and Rust updater tests 4/4 |
+| Updater UI cancellation path | PASS (fixture) | Playwright `tests/updater.spec.ts`: 1 passed; production installed binary remains unverified |
+| Signature/hash/version failure handling | PARTIAL | Protocol tests 2/2 and Rust updater tests 4/4 passed with local staging assets; production installed binary remains unverified |
 | Direct remote installer byte download | PARTIAL | Current network timed out after 120 seconds at 4,382,667 bytes; complete downloaded-byte comparison unavailable |
 | Old 1.1.2 install detects and installs 1.1.3 | NOT VERIFIED | Requires complete remote download and isolated installed WebView2 run |
 | Post-install user data, Jarvis, playback and WebDAV regression | NOT VERIFIED | Requires real installed package and external/device fixtures |
@@ -22,6 +22,7 @@ Acceptance JSON: `.rc-runtime/release-1.1.3/acceptance.json`
 ## Build and release evidence
 
 - Local `cargo tauri build --ci --bundles nsis` completed with a protected signing key; final installer is 40029813 bytes.
+- Rust updater unit tests passed 4/4 when the existing local `staging/player-runtime` and integration frontend assets were mounted into the isolated Worktree; those ignored assets are not part of the release branch.
 - Tauri signature carries `version:1.1.3`; detached signature and Manifest are consistent.
 - Public repository: <https://github.com/DrFUT/Lumora-Releases>
 - Release: <https://github.com/DrFUT/Lumora-Releases/releases/tag/v1.1.3>
