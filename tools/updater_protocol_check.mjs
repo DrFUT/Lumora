@@ -13,7 +13,7 @@ async function main() {
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.version || '')) throw new Error('manifest version is not SemVer');
   if (!/^[0-9a-f]{64}$/.test(String(manifest.sha256 || ''))) throw new Error('manifest sha256 is not lowercase 64-character hex');
   const platform = manifest.platforms?.['windows-x86_64-nsis'];
-  if (!platform?.url?.startsWith('https://') || !platform.signature) throw new Error('Windows NSIS platform is incomplete or not HTTPS');
+  if (platform?.url !== `https://github.com/DrFUT/Lumora-Releases/releases/download/v${manifest.version}/Lumora_${manifest.version}_x64-setup.exe` || !platform.signature) throw new Error('Windows NSIS platform is incomplete or version-mismatched');
   const signatureText = Buffer.from(platform.signature.trim(), 'base64').toString('utf8');
   const trusted = signatureText.split(/\r?\n/).find((line) => line.startsWith('trusted comment: '));
   if (!trusted) throw new Error('signature is missing the Minisign trusted comment');

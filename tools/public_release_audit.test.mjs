@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 const script = join(process.cwd(), 'tools', 'public_release_audit.mjs');
 const manifest = JSON.stringify({
   version: '1.1.3', notes: 'notes', pub_date: '2026-11-21T00:00:00Z', sha256: 'a'.repeat(64),
-  platforms: { 'windows-x86_64-nsis': { url: 'https://github.com/DrFUT/Lumora-Releases/releases/download/v1.1.3/a.exe', signature: 'sig' } },
+  platforms: { 'windows-x86_64-nsis': { url: 'https://github.com/DrFUT/Lumora-Releases/releases/download/v1.1.3/Lumora_1.1.3_x64-setup.exe', signature: 'sig' } },
 });
 
 async function validTree() {

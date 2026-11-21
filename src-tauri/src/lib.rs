@@ -199,8 +199,8 @@ fn parse_manifest_sha256(raw: &serde_json::Value) -> Result<String, String> {
         .and_then(|value| value.as_str())
         .ok_or_else(|| "更新清单缺少 sha256".to_string())?
         .trim()
-        .to_ascii_lowercase();
-    if sha256.len() != 64 || !sha256.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+        .to_string();
+    if sha256.len() != 64 || !sha256.bytes().all(|byte| byte.is_ascii_hexdigit()) || sha256.chars().any(|byte| byte.is_ascii_uppercase()) {
         return Err("更新清单中的 sha256 格式无效".into());
     }
     Ok(sha256)
@@ -456,6 +456,12 @@ async fn updater_install(
             return Ok(());
         }
     };
+    if state.cancel_requested.load(Ordering::Acquire) {
+        clear_pending_update(&state);
+        set_updater_progress(&state, cancelled_updater_progress(downloaded.load(Ordering::Relaxed), Some(bytes.len() as u64)));
+        state.cancel_requested.store(false, Ordering::Release);
+        return Ok(());
+    }
     if !payload_sha256_matches(&bytes, &pending.sha256) {
         return Err(fail_update(
             &state,
@@ -474,6 +480,12 @@ async fn updater_install(
             downloaded.load(Ordering::Relaxed),
             Some(bytes.len() as u64),
         ));
+    }
+    if state.cancel_requested.load(Ordering::Acquire) {
+        clear_pending_update(&state);
+        set_updater_progress(&state, cancelled_updater_progress(downloaded.load(Ordering::Relaxed), Some(bytes.len() as u64)));
+        state.cancel_requested.store(false, Ordering::Release);
+        return Ok(());
     }
     set_updater_progress(
         &state,
@@ -501,7 +513,7 @@ async fn updater_install(
         pending
             .update
             .install(bytes)
-            .map_err(|error| updater_error(format!("安装更新失败：{error}")))
+            .map_err(|error| fail_update(&state, format!("安装更新失败：{error}"), downloaded.load(Ordering::Relaxed), None))
     }
 }
 
@@ -547,8 +559,9 @@ mod updater_tests {
 
     #[test]
     fn manifest_requires_a_well_formed_sha256_field() {
-        let valid = serde_json::json!({ "sha256": "A".repeat(64) });
+        let valid = serde_json::json!({ "sha256": "a".repeat(64) });
         assert_eq!(parse_manifest_sha256(&valid).unwrap(), "a".repeat(64));
+        assert!(parse_manifest_sha256(&serde_json::json!({ "sha256": "A".repeat(64) })).is_err());
         assert!(parse_manifest_sha256(&serde_json::json!({ "hash": "a".repeat(64) })).is_err());
         assert!(parse_manifest_sha256(&serde_json::json!({ "sha256": "bad" })).is_err());
     }

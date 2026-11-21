@@ -15,7 +15,7 @@ async function fixture({ version = '1.1.3', endpointValue = endpoint } = {}) {
   await writeFile(join(root, 'package.json'), JSON.stringify({ version }));
   await writeFile(join(root, 'src-tauri', 'Cargo.toml'), `[package]\nversion = "${version}"\n`);
   await writeFile(join(root, 'src-tauri', 'tauri.conf.json'), JSON.stringify({ version, plugins: { updater: { endpoints: [endpointValue] } } }));
-  await writeFile(join(root, 'stable', 'latest.json'), JSON.stringify({ version, sha256: 'a'.repeat(64), platforms: { 'windows-x86_64-nsis': { url: 'https://example.invalid/a.exe', signature: 'sig' } } }));
+  await writeFile(join(root, 'stable', 'latest.json'), JSON.stringify({ version, sha256: 'a'.repeat(64), platforms: { 'windows-x86_64-nsis': { url: 'https://github.com/DrFUT/Lumora-Releases/releases/download/v1.1.3/Lumora_1.1.3_x64-setup.exe', signature: 'sig' } } }));
   return root;
 }
 

@@ -20,11 +20,15 @@ async function main() {
   const releaseUrl = arg('--release-url');
   const output = arg('--output');
   if (!installer || !signaturePath || !version || !channel || !releaseUrl || !output) throw new Error('installer, signature, version, channel, release-url, and output are required');
-  if (version !== '1.1.3' || !['stable', 'rc'].includes(channel)) throw new Error('only Lumora 1.1.3 stable/rc manifests are accepted');
-  if (!releaseUrl.startsWith('https://')) throw new Error('release URL must use HTTPS');
+  if (version !== '1.1.3' || channel !== 'stable') throw new Error('stable 1.1.3 manifest generation is the only supported release path; RC uses a separate prerelease pipeline');
+  const expectedUrl = `https://github.com/DrFUT/Lumora-Releases/releases/download/v${version}/Lumora_${version}_x64-setup.exe`;
+  if (releaseUrl !== expectedUrl) throw new Error('release URL must target the exact Lumora-Releases GitHub asset for this version');
   const payload = await readFile(installer);
   const signature = (await readFile(signaturePath, 'utf8')).trim();
   if (!signature) throw new Error('signature is empty');
+  const trusted = Buffer.from(signature, 'base64').toString('utf8').split(/\r?\n/).find((line) => line.startsWith('trusted comment: '));
+  const versions = trusted ? trusted.slice('trusted comment: '.length).split('\t').filter((field) => field.startsWith('version:')) : [];
+  if (versions.length !== 1 || versions[0] !== `version:${version}`) throw new Error('signature trusted comment must bind exactly once to the manifest version');
   const manifest = {
     version,
     notes: 'Lumora 1.1.3：更新播放稳定性、Jarvis 集成与应用内更新体验。',

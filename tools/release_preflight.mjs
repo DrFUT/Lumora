@@ -47,7 +47,7 @@ async function main() {
   if (endpoint !== expectedEndpoint) errors.push(`updater endpoint is ${endpoint ?? 'missing'}, expected ${expectedEndpoint}`);
   if (!/^[0-9a-f]{64}$/.test(String(manifest.sha256 || '').toLowerCase())) errors.push('manifest sha256 must be 64 lowercase hexadecimal characters');
   const platform = manifest.platforms?.['windows-x86_64-nsis'];
-  if (!platform?.url?.startsWith('https://') || !platform?.signature) errors.push('manifest Windows NSIS platform must contain HTTPS url and signature');
+  if (platform?.url !== `https://github.com/DrFUT/Lumora-Releases/releases/download/v${manifest.version}/Lumora_${manifest.version}_x64-setup.exe` || !platform?.signature) errors.push('manifest Windows NSIS platform must target the exact Lumora-Releases asset for its version');
   if (errors.length) {
     for (const error of errors) console.error(`release preflight failed: ${error}`);
     process.exitCode = 1;

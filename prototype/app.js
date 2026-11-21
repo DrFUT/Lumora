@@ -6005,9 +6005,6 @@ function init() {
   bindSettings();
   /* 仅在真实 Tauri 运行时后台检查。静态浏览器预览和 UI 套件没有 updater IPC，
      也不应向测试注入额外的 updater_* 调用。设置页仍可手动检查。 */
-  if (typeof window !== 'undefined' && window.__TAURI_INTERNALS__) {
-    setTimeout(() => updaterCheck(true), 1200);
-  }
   bindProfileAndMessages();
   bindChannelManager();
   bindSectionManager();
@@ -6029,7 +6026,7 @@ function init() {
   revealWhenReady();
   if (window.__TAURI_INTERNALS__) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      updaterResult('updater_health_ready', {}, { timeoutMs: Infinity }).catch(() => {});
+      updaterResult('updater_health_ready', {}, { timeoutMs: Infinity }).then(() => updaterCheck(true)).catch(() => {});
     }));
   }
   /* Hero 其余大图在空闲时串行预热（不抢首屏带宽） */

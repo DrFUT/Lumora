@@ -1,6 +1,7 @@
 import { access, mkdir, readdir, writeFile, copyFile, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 function arg(name, fallback = null) { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : fallback; }
 function has(name) { return process.argv.includes(name); }
@@ -17,6 +18,11 @@ async function findInstaller(root) {
 }
 
 async function main() {
+  const expectedRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
+  const actualRoot = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+  if (resolve(actualRoot) !== expectedRoot) throw new Error(`release build must run from its own Worktree (${expectedRoot})`);
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  if (head === 'ee08599b3c391904a24406b6d81e6ec0cb70338b') throw new Error('release Worktree is still at the RC2 baseline; apply the 1.1.3 release changes first');
   const output = resolve(arg('--output', '.rc-runtime/release-1.1.3'));
   const dryRun = has('--dry-run');
   const allowDirty = has('--allow-dirty');
@@ -27,6 +33,12 @@ async function main() {
     let stdout = ''; child.stdout.on('data', (chunk) => { stdout += chunk; }); child.on('error', reject); child.on('close', () => resolveStatus(stdout.trim()));
   });
   if (status && !allowDirty && !dryRun) throw new Error('release Worktree is dirty; commit or pass --allow-dirty explicitly');
+  try {
+    const existing = await readdir(output);
+    if (existing.length > 0) throw new Error(`refusing to overwrite existing release output directory: ${output}`);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
   await mkdir(output, { recursive: true });
   const evidence = { version, output, dryRun, allowDirty, sourceStatus: status || 'clean', command: ['cargo', 'tauri', 'build', '--ci', '--bundles', 'nsis'] };
   if (dryRun) { await writeFile(join(output, 'build-plan.json'), `${JSON.stringify(evidence, null, 2)}\n`); process.stdout.write(`${JSON.stringify(evidence)}\n`); return; }

@@ -56,3 +56,13 @@ test('dry-run build wrapper records the release command without producing an ins
     assert.match(result.stdout, /1\.1\.3/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+test('refuses to overwrite an existing release output directory', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'lumora-release-existing-'));
+  await writeFile(join(dir, 'existing.txt'), 'keep');
+  try {
+    const result = spawnSync(process.execPath, [buildTool, '--output', dir, '--allow-dirty'], { cwd: process.cwd(), encoding: 'utf8' });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /refusing to overwrite/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});

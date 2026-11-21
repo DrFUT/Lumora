@@ -12,3 +12,5 @@ node tools/public_release_audit.mjs release/public-repo
 ```
 
 The private source repository remains `DrFUT/Lumora`. The release repository has no source history and is used only for public release metadata and GitHub Release assets.
+
+Remote tree verification used `gh api repos/DrFUT/Lumora-Releases/git/trees/main?recursive=1` and returned exactly `README.md` and `stable/latest.json`.
