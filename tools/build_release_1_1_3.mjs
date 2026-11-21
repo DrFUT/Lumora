@@ -1,4 +1,4 @@
-import { access, mkdir, readdir, writeFile, copyFile } from 'node:fs/promises';
+import { access, mkdir, readdir, writeFile, copyFile, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 
@@ -32,7 +32,7 @@ async function main() {
   if (dryRun) { await writeFile(join(output, 'build-plan.json'), `${JSON.stringify(evidence, null, 2)}\n`); process.stdout.write(`${JSON.stringify(evidence)}\n`); return; }
   const target = resolve(join(output, 'cargo-target'));
   const env = { ...process.env, CARGO_TARGET_DIR: target };
-  if (key) env.TAURI_SIGNING_PRIVATE_KEY_PATH = resolve(key);
+  if (key) env.TAURI_SIGNING_PRIVATE_KEY = (await readFile(resolve(key), 'utf8')).trim();
   const result = await new Promise((resolveResult, reject) => {
     const child = spawn('cargo', ['tauri', 'build', '--ci', '--bundles', 'nsis'], { cwd: process.cwd(), env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
     let stdout = ''; let stderr = ''; child.stdout.on('data', (chunk) => { stdout += chunk; }); child.stderr.on('data', (chunk) => { stderr += chunk; }); child.on('error', reject); child.on('close', (code) => resolveResult({ code, stdout, stderr }));
@@ -43,7 +43,11 @@ async function main() {
   if (!installer) throw new Error('NSIS installer was not found under the release target');
   const copied = join(output, 'Lumora_1.1.3_x64-setup.exe');
   await copyFile(installer, copied);
+  const generatedSignature = `${installer}.sig`;
+  try { await access(generatedSignature); await copyFile(generatedSignature, `${copied}.sig`); }
+  catch { throw new Error('Tauri did not produce the signed updater artifact alongside the NSIS installer'); }
   evidence.installer = copied;
+  evidence.signature = `${copied}.sig`;
   await writeFile(join(output, 'build-evidence.json'), `${JSON.stringify(evidence, null, 2)}\n`);
   process.stdout.write(`${JSON.stringify(evidence)}\n`);
 }
