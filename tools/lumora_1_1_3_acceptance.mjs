@@ -26,7 +26,7 @@ async function main() {
   const remoteSignature = assets.find((asset) => asset.name === 'Lumora_1.1.3_x64-setup.exe.sig');
   const checks = [
     { name: 'local installer hash matches manifest', result: localHash === manifest.sha256 ? 'PASS' : 'FAIL', detail: { localHash, manifestHash: manifest.sha256, localSize } },
-    { name: 'public remote tree contains only release metadata', result: treeApi.status === 0 && remoteTree.every((path) => path === 'README.md' || path === 'stable/latest.json') ? 'PASS' : 'FAIL', detail: { remoteTree, error: treeApi.stderr } },
+    { name: 'public remote tree contains only release metadata', result: treeApi.status === 0 && remoteTree.every((path) => path === 'README.md' || path === 'stable' || path === 'stable/latest.json' || path === 'rc' || path === 'rc/.gitkeep') ? 'PASS' : 'FAIL', detail: { remoteTree, error: treeApi.stderr } },
     { name: 'GitHub Release asset metadata matches local installer', result: api.status === 0 && remoteInstaller?.digest === `sha256:${localHash}` && remoteInstaller.size === localSize ? 'PASS' : 'FAIL', detail: { remoteInstaller, localSize, localHash, error: api.stderr } },
     { name: 'GitHub Release signature asset exists', result: api.status === 0 && remoteSignature?.size === (await readFile(signature)).length ? 'PASS' : 'FAIL', detail: { remoteSignature, error: api.stderr } },
     { name: 'direct remote installer download', result: 'PARTIAL', detail: 'Current network timed out after 120 seconds with 4,382,667 bytes; API digest/size verified.' },

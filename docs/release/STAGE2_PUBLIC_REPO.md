@@ -13,4 +13,4 @@ node tools/public_release_audit.mjs release/public-repo
 
 The private source repository remains `DrFUT/Lumora`. The release repository has no source history and is used only for public release metadata and GitHub Release assets.
 
-Remote tree verification used `gh api repos/DrFUT/Lumora-Releases/git/trees/main?recursive=1` and returned exactly `README.md` and `stable/latest.json`.
+Remote tree verification used `gh api repos/DrFUT/Lumora-Releases/git/trees/main?recursive=1` and returned only the `README.md`, `stable/` directory, and `stable/latest.json` release metadata paths. The local RC reservation/overlay is retained for the next prerelease push; its remote push was blocked by a transient Git HTTPS connection reset and is recorded as deferred.
