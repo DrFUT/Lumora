@@ -3726,6 +3726,7 @@ function bindSettings() {
 let updaterRelease = null;
 let updaterBusy = false;
 let updaterChecking = false;
+let updaterCancelRequested = false;
 function updaterInvoke(cmd, args, options) {
   try { return window.LUMORA?.invokeSafe ? window.LUMORA.invokeSafe(cmd, args || {}, options) : Promise.reject(new Error('updater unavailable')); }
   catch (e) { return Promise.reject(e); }
@@ -3769,28 +3770,36 @@ async function updaterCheck(silent = false) {
 async function updaterInstall() {
   if (!updaterRelease || updaterBusy) return;
   updaterBusy = true;
+  updaterCancelRequested = false;
   const checkButton = document.querySelector('[data-updater-check]'); if (checkButton) checkButton.disabled = true;
   const release = document.querySelector('[data-updater-release]'), progress = document.querySelector('[data-updater-progress]');
   release.hidden = true; progress.hidden = false;
   updaterSetMessage('');
   const status = document.querySelector('[data-updater-status]'), bar = document.querySelector('[data-updater-progress-bar]'), percent = document.querySelector('[data-updater-percent]');
   const poll = setInterval(async () => {
-    try { const p = await updaterResult('updater_progress'); const pct = p.total ? Math.min(100, Math.round(p.downloaded * 100 / p.total)) : 0; bar.style.width = pct + '%'; percent.textContent = pct + '%'; status.textContent = p.state === 'installing' ? '正在安装更新……' : '正在下载更新……'; if (p.state === 'failed') { clearInterval(poll); progress.hidden = true; updaterSetMessage(p.error || '更新失败，当前版本保持不变。', true); } } catch (_) {}
+    try { const p = await updaterResult('updater_progress'); const pct = p.total ? Math.min(100, Math.round(p.downloaded * 100 / p.total)) : 0; bar.style.width = pct + '%'; percent.textContent = pct + '%'; status.textContent = p.state === 'installing' ? '正在安装更新……' : '正在下载更新……'; if (p.state === 'failed' || p.state === 'cancelled') { clearInterval(poll); progress.hidden = true; updaterBusy = false; if (checkButton) checkButton.disabled = false; updaterSetMessage(p.state === 'cancelled' ? '更新已取消。' : (p.error || '更新失败，当前版本保持不变。'), p.state !== 'cancelled'); } } catch (_) {}
   }, 250);
   /* 包体在 4 Mbps 下可下载约一分钟；桥接默认 15 秒超时会让 UI 假报失败，
      但 Rust 更新任务仍继续。安装命令必须等待其真实完成或启动安装器退出进程。 */
   try { await updaterResult('updater_install', {}, { timeoutMs: Infinity }); clearInterval(poll); }
   catch (e) {
     clearInterval(poll); progress.hidden = true;
-    updaterSetMessage('更新失败，当前版本保持不变。', true);
+    if (!updaterCancelRequested) updaterSetMessage('更新失败，当前版本保持不变。', true);
     updaterBusy = false;
     if (checkButton) checkButton.disabled = false;
   }
+}
+async function updaterCancel() {
+  if (!updaterBusy) return;
+  updaterCancelRequested = true;
+  try { await updaterResult('updater_cancel', {}, { timeoutMs: 5000 }); document.querySelector('[data-updater-progress]')?.setAttribute('hidden', ''); updaterRelease = null; document.querySelector('[data-updater-release]')?.setAttribute('hidden', ''); updaterSetMessage('更新已取消。'); updaterBusy = false; const check = document.querySelector('[data-updater-check]'); if (check) check.disabled = false; }
+  catch (_) { updaterCancelRequested = false; updaterSetMessage('暂时无法取消更新，请稍后重试。', true); }
 }
 function bindUpdater() {
   const check = document.querySelector('[data-updater-check]'); if (!check) return;
   check.addEventListener('click', () => updaterCheck(false));
   document.querySelector('[data-updater-install]')?.addEventListener('click', updaterInstall);
+  document.querySelector('[data-updater-cancel]')?.addEventListener('click', updaterCancel);
   document.querySelector('[data-updater-later]')?.addEventListener('click', () => { updaterRenderRelease(null); updaterSetMessage(''); });
   const current = document.querySelector('[data-updater-current]');
   if (current) {

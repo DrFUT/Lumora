@@ -67,7 +67,7 @@ use sha2::{Digest, Sha256};
 use std::os::windows::process::CommandExt;
 use std::process::Command as SysCommand;
 use std::sync::Mutex;
-use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicU8, Ordering};
 use tauri::{Manager, Window};
 use tauri_plugin_updater::{Update, UpdaterExt};
 
@@ -142,6 +142,7 @@ struct UpdaterState {
     pending: Mutex<Option<PendingUpdate>>,
     progress: Mutex<UpdaterProgress>,
     operation: AtomicU8,
+    cancel_requested: AtomicBool,
 }
 
 const UPDATER_IDLE: u8 = 0;
@@ -172,6 +173,15 @@ fn updater_error(message: impl Into<String>) -> AppErrorPayload {
 fn set_updater_progress(state: &UpdaterState, progress: UpdaterProgress) {
     if let Ok(mut current) = state.progress.lock() {
         *current = progress;
+    }
+}
+
+fn cancelled_updater_progress(downloaded: u64, total: Option<u64>) -> UpdaterProgress {
+    UpdaterProgress {
+        state: "cancelled".into(),
+        downloaded,
+        total,
+        error: None,
     }
 }
 
@@ -360,6 +370,14 @@ async fn updater_check(
 }
 
 #[tauri::command]
+fn updater_cancel(state: tauri::State<'_, UpdaterState>) -> Result<(), AppErrorPayload> {
+    if state.operation.load(Ordering::Acquire) == UPDATER_INSTALLING {
+        state.cancel_requested.store(true, Ordering::Release);
+    }
+    Ok(())
+}
+
+#[tauri::command]
 async fn updater_progress(
     state: tauri::State<'_, UpdaterState>,
 ) -> Result<UpdaterProgress, AppErrorPayload> {
@@ -377,6 +395,7 @@ async fn updater_install(
 ) -> Result<(), AppErrorPayload> {
     let _operation = UpdaterOperationGuard::acquire(&state.operation, UPDATER_INSTALLING)
         .ok_or_else(|| updater_error("已有更新操作正在进行"))?;
+    state.cancel_requested.store(false, Ordering::Release);
     let pending = state
         .pending
         .lock()
@@ -394,42 +413,54 @@ async fn updater_install(
             error: None,
         },
     );
-    let mut downloaded = 0u64;
+    let downloaded = std::sync::Arc::new(AtomicU64::new(0));
+    let downloaded_callback = std::sync::Arc::clone(&downloaded);
     let state_ref = &state;
-    let bytes = match pending
-        .update
-        .download(
+    let download = Box::pin(pending.update.download(
             |chunk, total| {
-                downloaded += chunk as u64;
+                let downloaded_now = downloaded_callback.fetch_add(chunk as u64, Ordering::Relaxed) + chunk as u64;
                 set_updater_progress(
                     state_ref,
                     UpdaterProgress {
                         state: "downloading".into(),
-                        downloaded,
+                        downloaded: downloaded_now,
                         total,
                         error: None,
                     },
                 );
             },
             || {},
-        )
-        .await
-    {
-        Ok(bytes) => bytes,
-        Err(error) => {
-            return Err(fail_update(
-                &state,
-                format!("下载或签名验证失败：{error}"),
-                downloaded,
-                None,
-            ));
+        ));
+    let cancellation = Box::pin(async {
+        loop {
+            tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+            if state.cancel_requested.load(Ordering::Acquire) { break; }
+        }
+    });
+    let bytes = match futures_util::future::select(download, cancellation).await {
+        futures_util::future::Either::Left((result, _)) => match result {
+            Ok(bytes) => bytes,
+            Err(error) => {
+                return Err(fail_update(
+                    &state,
+                    format!("下载或签名验证失败：{error}"),
+                    downloaded.load(Ordering::Relaxed),
+                    None,
+                ));
+            }
+        },
+        futures_util::future::Either::Right((_, _)) => {
+            clear_pending_update(&state);
+            set_updater_progress(&state, cancelled_updater_progress(downloaded.load(Ordering::Relaxed), None));
+            state.cancel_requested.store(false, Ordering::Release);
+            return Ok(());
         }
     };
     if !payload_sha256_matches(&bytes, &pending.sha256) {
         return Err(fail_update(
             &state,
             "更新文件 SHA-256 不一致，已拒绝安装",
-            downloaded,
+            downloaded.load(Ordering::Relaxed),
             Some(bytes.len() as u64),
         ));
     }
@@ -440,7 +471,7 @@ async fn updater_install(
         return Err(fail_update(
             &state,
             message,
-            downloaded,
+            downloaded.load(Ordering::Relaxed),
             Some(bytes.len() as u64),
         ));
     }
@@ -448,7 +479,7 @@ async fn updater_install(
         &state,
         UpdaterProgress {
             state: "installing".into(),
-            downloaded,
+            downloaded: downloaded.load(Ordering::Relaxed),
             total: Some(bytes.len() as u64),
             error: None,
         },
@@ -461,7 +492,7 @@ async fn updater_install(
             &pending.sha256,
             &pending.update.signature,
         )
-        .map_err(|error| fail_update(&state, format!("安装更新失败：{error}"), downloaded, None))?;
+        .map_err(|error| fail_update(&state, format!("安装更新失败：{error}"), downloaded.load(Ordering::Relaxed), None))?;
         app.exit(0);
         Ok(())
     }
@@ -500,7 +531,7 @@ async fn updater_health_ready(
 
 #[cfg(test)]
 mod updater_tests {
-    use super::{parse_manifest_sha256, payload_sha256_matches, signed_comment_matches_version};
+    use super::{cancelled_updater_progress, parse_manifest_sha256, payload_sha256_matches, signed_comment_matches_version};
     use sha2::Digest;
 
     #[test]
@@ -544,6 +575,15 @@ mod updater_tests {
             "timestamp:1\tfile:setup.exe\tversion:1.0.10",
             "1.0.1"
         ));
+    }
+
+    #[test]
+    fn cancelled_progress_is_terminal_and_keeps_download_evidence() {
+        let progress = cancelled_updater_progress(42, Some(100));
+        assert_eq!(progress.state, "cancelled");
+        assert_eq!(progress.downloaded, 42);
+        assert_eq!(progress.total, Some(100));
+        assert_eq!(progress.error, None);
     }
 }
 
@@ -1763,7 +1803,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             native_player::windows::cinema_media,
             native_player::windows::p1_fullscreen,
             native_player::windows::p1_close
-            , updater_check, updater_install, updater_progress, updater_version, updater_health_ready
+            , updater_check, updater_install, updater_cancel, updater_progress, updater_version, updater_health_ready
         ])
         .setup(move |app| {
             if cfg!(debug_assertions) {
@@ -1829,6 +1869,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
                 pending: Mutex::new(None),
                 progress: Mutex::new(UpdaterProgress { state: "idle".into(), downloaded: 0, total: None, error: None }),
                 operation: AtomicU8::new(UPDATER_IDLE),
+                cancel_requested: AtomicBool::new(false),
             });
             let scheduler = scan_scheduler::ScanScheduler::default();
             scheduler.start(app.handle().clone(), node_path.clone(), default_node_flags(), host_path.clone(),

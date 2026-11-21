@@ -61,7 +61,7 @@ fn main() {
         "work_metadata_queue", "work_metadata_batch", "tmdb_config_get", "tmdb_config_set", "tmdb_config_test",
         "work_metadata_search", "work_metadata_apply", "work_presentation_refresh", "catalog_browse",
         "window_minimize", "window_toggle_maximize", "window_close", "window_start_dragging",
-        "updater_check", "updater_install", "updater_progress", "updater_version", "updater_health_ready",
+        "updater_check", "updater_install", "updater_cancel", "updater_progress", "updater_version", "updater_health_ready",
       ]),
     ),
   )
