@@ -98,6 +98,7 @@ Desktop.ini
 !/tools/release_pipeline.test.mjs
 !/tools/updater_protocol_check.mjs
 !/tools/updater_protocol_check.test.mjs
+!/tools/lumora_1_1_3_acceptance.mjs
 !/tools/adapter_check.ts
 !/tools/aggregation_check.ts
 !/tools/dir_cache_check.ts

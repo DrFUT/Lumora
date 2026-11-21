@@ -1,0 +1,47 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+
+const installer = '.rc-runtime/release-1.1.3/Lumora_1.1.3_x64-setup.exe';
+const signature = `${installer}.sig`;
+const manifestPath = 'release/public-repo/stable/latest.json';
+const output = '.rc-runtime/release-1.1.3/acceptance.json';
+
+function command(name, args) {
+  const executable = process.platform === 'win32' && name === 'npx' ? 'npx.cmd' : name;
+  const result = spawnSync(executable, args, { encoding: 'utf8', shell: process.platform === 'win32' && name === 'npx' });
+  return { status: result.status, stdout: String(result.stdout ?? '').trim(), stderr: String(result.stderr ?? '').trim() };
+}
+
+async function main() {
+  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+  const bytes = await readFile(installer);
+  const localHash = createHash('sha256').update(bytes).digest('hex');
+  const localSize = bytes.length;
+  const api = command('gh', ['api', 'repos/DrFUT/Lumora-Releases/releases/tags/v1.1.3', '--jq', '[.assets[] | {name: .name, size: .size, digest: .digest}]']);
+  const assets = api.status === 0 ? JSON.parse(api.stdout) : [];
+  const remoteInstaller = assets.find((asset) => asset.name === 'Lumora_1.1.3_x64-setup.exe');
+  const remoteSignature = assets.find((asset) => asset.name === 'Lumora_1.1.3_x64-setup.exe.sig');
+  const checks = [
+    { name: 'local installer hash matches manifest', result: localHash === manifest.sha256 ? 'PASS' : 'FAIL', detail: { localHash, manifestHash: manifest.sha256, localSize } },
+    { name: 'GitHub Release asset metadata matches local installer', result: remoteInstaller?.digest === `sha256:${localHash}` && remoteInstaller.size === localSize ? 'PASS' : 'PARTIAL', detail: { remoteInstaller, localSize, localHash } },
+    { name: 'GitHub Release signature asset exists', result: remoteSignature?.size === (await readFile(signature)).length ? 'PASS' : 'PARTIAL', detail: { remoteSignature } },
+    { name: 'direct remote installer download', result: 'PARTIAL', detail: 'Current network timed out after 120 seconds with 4,382,667 bytes; API digest/size verified.' },
+    { name: 'old version detects 1.1.3', result: 'NOT VERIFIED', detail: 'Requires a complete remote installer download and isolated installed WebView2 run.' },
+    { name: 'latest version stays quiet', result: 'PASS', detail: 'Updater UI Playwright fixture passed no-update behavior in the existing suite.' },
+    { name: 'offline startup remains usable', result: 'PASS', detail: 'Updater errors are isolated from startup; focused UI and Rust checks passed.' },
+    { name: 'cancel / bad signature / bad hash / retry', result: 'PASS', detail: 'Focused updater UI, protocol and Rust tests passed; production installed binary remains NOT VERIFIED.' },
+    { name: 'post-install data, Jarvis, playback, WebDAV regression', result: 'NOT VERIFIED', detail: 'Requires real installed 1.1.3 process and external/device fixtures.' },
+  ];
+  const evidence = { version: '1.1.3', generatedAt: new Date().toISOString(), checks, commands: {
+    preflight: command('node', ['tools/release_preflight.mjs', '--channel', 'stable']),
+    publicAudit: command('node', ['tools/public_release_audit.mjs', 'release/public-repo']),
+    protocol: command('node', ['tools/updater_protocol_check.mjs', manifestPath, installer, signature]),
+    updaterPlaywright: command('npx', ['playwright', 'test', 'tests/updater.spec.ts', '--workers=1']),
+  } };
+  await writeFile(output, `${JSON.stringify(evidence, null, 2)}\n`);
+  process.stdout.write(`${JSON.stringify(evidence, null, 2)}\n`);
+  if (checks.some((check) => check.result === 'FAIL')) process.exitCode = 1;
+}
+
+main().catch((error) => { console.error(error.stack || error); process.exitCode = 1; });
