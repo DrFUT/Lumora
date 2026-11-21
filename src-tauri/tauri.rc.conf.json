@@ -1,0 +1,9 @@
+{
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://raw.githubusercontent.com/DrFUT/Lumora-Releases/main/rc/latest.json"
+      ]
+    }
+  }
+}

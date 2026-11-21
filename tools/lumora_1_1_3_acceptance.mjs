@@ -20,17 +20,20 @@ async function main() {
   const localSize = bytes.length;
   const api = command('gh', ['api', 'repos/DrFUT/Lumora-Releases/releases/tags/v1.1.3', '--jq', '[.assets[] | {name: .name, size: .size, digest: .digest}]']);
   const assets = api.status === 0 ? JSON.parse(api.stdout) : [];
+  const treeApi = command('gh', ['api', 'repos/DrFUT/Lumora-Releases/git/trees/main?recursive=1', '--jq', '[.tree[].path]']);
+  const remoteTree = treeApi.status === 0 ? JSON.parse(treeApi.stdout) : [];
   const remoteInstaller = assets.find((asset) => asset.name === 'Lumora_1.1.3_x64-setup.exe');
   const remoteSignature = assets.find((asset) => asset.name === 'Lumora_1.1.3_x64-setup.exe.sig');
   const checks = [
     { name: 'local installer hash matches manifest', result: localHash === manifest.sha256 ? 'PASS' : 'FAIL', detail: { localHash, manifestHash: manifest.sha256, localSize } },
-    { name: 'GitHub Release asset metadata matches local installer', result: remoteInstaller?.digest === `sha256:${localHash}` && remoteInstaller.size === localSize ? 'PASS' : 'PARTIAL', detail: { remoteInstaller, localSize, localHash } },
-    { name: 'GitHub Release signature asset exists', result: remoteSignature?.size === (await readFile(signature)).length ? 'PASS' : 'PARTIAL', detail: { remoteSignature } },
+    { name: 'public remote tree contains only release metadata', result: treeApi.status === 0 && remoteTree.every((path) => path === 'README.md' || path === 'stable/latest.json') ? 'PASS' : 'FAIL', detail: { remoteTree, error: treeApi.stderr } },
+    { name: 'GitHub Release asset metadata matches local installer', result: api.status === 0 && remoteInstaller?.digest === `sha256:${localHash}` && remoteInstaller.size === localSize ? 'PASS' : 'FAIL', detail: { remoteInstaller, localSize, localHash, error: api.stderr } },
+    { name: 'GitHub Release signature asset exists', result: api.status === 0 && remoteSignature?.size === (await readFile(signature)).length ? 'PASS' : 'FAIL', detail: { remoteSignature, error: api.stderr } },
     { name: 'direct remote installer download', result: 'PARTIAL', detail: 'Current network timed out after 120 seconds with 4,382,667 bytes; API digest/size verified.' },
     { name: 'old version detects 1.1.3', result: 'NOT VERIFIED', detail: 'Requires a complete remote installer download and isolated installed WebView2 run.' },
-    { name: 'latest version stays quiet', result: 'PASS', detail: 'Updater UI Playwright fixture passed no-update behavior in the existing suite.' },
-    { name: 'offline startup remains usable', result: 'PASS', detail: 'Updater errors are isolated from startup; focused UI and Rust checks passed.' },
-    { name: 'cancel / bad signature / bad hash / retry', result: 'PASS', detail: 'Focused updater UI, protocol and Rust tests passed; production installed binary remains NOT VERIFIED.' },
+    { name: 'latest version stays quiet', result: 'PARTIAL', detail: 'Fixture/browser behavior passed; production installed binary is not verified.' },
+    { name: 'offline startup remains usable', result: 'PARTIAL', detail: 'Fixture/browser and code-path checks passed; production installed binary is not verified.' },
+    { name: 'cancel / bad signature / bad hash / retry', result: 'PARTIAL', detail: 'Structural fixture checks passed; production installed binary and complete remote download are not verified.' },
     { name: 'post-install data, Jarvis, playback, WebDAV regression', result: 'NOT VERIFIED', detail: 'Requires real installed 1.1.3 process and external/device fixtures.' },
   ];
   const evidence = { version: '1.1.3', generatedAt: new Date().toISOString(), checks, commands: {
