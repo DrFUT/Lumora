@@ -40,3 +40,17 @@ Updater errors now preserve the nested error chain and classify failures as endp
 - Stable v1.1.3 GitHub Release and assets were not modified. No 1.1.3.1 was created or published.
 
 Production acceptance remains PARTIAL until the Rust process can complete the HTTPS request in the target user's network environment. The app still starts normally when update checking fails.
+
+## Rust/reqwest network compatibility follow-up
+
+An isolated `reqwest 0.13.4` diagnostic was run against the Stable Manifest, GitHub API, Release page, and installer response headers with default direct transport, `no_proxy`, and an explicit `http://127.0.0.1:7897` proxy.
+
+- Default direct transport: Stable Manifest intermittently returned `os error 10054` or timeout; repeated API/Manifest requests and some Release HEAD requests succeeded with HTTP/2.
+- `no_proxy`: same behavior as default direct transport.
+- Explicit local proxy: all probes failed with `os error 10061` because the configured local port was not listening at diagnostic time.
+- Environment variables `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY` were unset. WinHTTP reported direct access. .NET/PowerShell exposed a default proxy summary at `127.0.0.1:7897`, but that proxy was not reachable from the Rust diagnostic.
+- IPv6 TCP connectivity to the resolved GitHub address failed while PowerShell HTTP remained usable; the Rust error was therefore classified as transient network/connectivity, not Manifest or signature failure.
+
+The product fix adds three bounded retries for connect, timeout, request, IO, and updater network errors, with 400 ms and 800 ms backoff. Non-transient errors (endpoint, HTTP/status, Manifest, version, signature, SHA-256, and install errors) are not retried. No certificate validation, Minisign validation, SHA-256 validation, endpoint, or release asset was changed.
+
+The diagnostic program and raw output are retained under the ignored `.rc-runtime/reqwest-diagnostic/` directory; it contains no credentials or tokens.

@@ -202,6 +202,16 @@ fn updater_error_category(error: &UpdaterError) -> &'static str {
     }
 }
 
+const UPDATER_CHECK_ATTEMPTS: usize = 3;
+
+fn should_retry_updater_error(error: &UpdaterError) -> bool {
+    match error {
+        UpdaterError::Io(_) | UpdaterError::Network(_) => true,
+        UpdaterError::Reqwest(error) => error.is_connect() || error.is_timeout() || error.is_request(),
+        _ => false,
+    }
+}
+
 fn set_updater_progress(state: &UpdaterState, progress: UpdaterProgress) {
     if let Ok(mut current) = state.progress.lock() {
         *current = progress;
@@ -338,10 +348,18 @@ async fn updater_check(
         let updater = builder
             .build()
             .map_err(|error| classify_updater_error(updater_error_category(&error), format_error_chain(&error)))?;
-        let update = updater
-            .check()
-            .await
-            .map_err(|error| classify_updater_error(updater_error_category(&error), format_error_chain(&error)))?;
+        let mut attempt = 0;
+        let update = loop {
+            match updater.check().await {
+                Ok(update) => break Ok(update),
+                Err(error) if attempt + 1 < UPDATER_CHECK_ATTEMPTS && should_retry_updater_error(&error) => {
+                    attempt += 1;
+                    tokio::time::sleep(std::time::Duration::from_millis(400 * attempt as u64)).await;
+                }
+                Err(error) => break Err(error),
+            }
+        }
+        .map_err(|error| classify_updater_error(updater_error_category(&error), format_error_chain(&error)))?;
         let Some(mut update) = update else {
             return Ok(None);
         };
@@ -578,7 +596,7 @@ async fn updater_health_ready(
 
 #[cfg(test)]
 mod updater_tests {
-    use super::{cancelled_updater_progress, classify_updater_error, format_error_chain, parse_manifest_sha256, payload_sha256_matches, signed_comment_matches_version, stable_update_endpoint, updater_error_category};
+    use super::{cancelled_updater_progress, classify_updater_error, format_error_chain, parse_manifest_sha256, payload_sha256_matches, should_retry_updater_error, signed_comment_matches_version, stable_update_endpoint, updater_error_category};
     use sha2::Digest;
 
     #[test]
@@ -657,6 +675,13 @@ mod updater_tests {
     fn updater_error_categories_cover_version_and_signature_failures() {
         let semver = tauri_plugin_updater::Error::Semver(semver::Version::parse("bad").unwrap_err());
         assert_eq!(updater_error_category(&semver), "version");
+    }
+
+    #[test]
+    fn retry_policy_only_retries_transient_io_errors() {
+        let io = tauri_plugin_updater::Error::Io(std::io::Error::new(std::io::ErrorKind::TimedOut, "timeout"));
+        assert!(should_retry_updater_error(&io));
+        assert!(!should_retry_updater_error(&tauri_plugin_updater::Error::EmptyEndpoints));
     }
 }
 
