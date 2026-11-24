@@ -96,6 +96,8 @@ Desktop.ini
 !/tools/sign_release_1_1_3.mjs
 !/tools/build_release_1_1_3.mjs
 !/tools/release_pipeline.test.mjs
+!/tools/build_release_1_1_4.mjs
+!/tools/sign_release_1_1_4.mjs
 !/tools/updater_protocol_check.mjs
 !/tools/updater_protocol_check.test.mjs
 !/tools/lumora_1_1_3_acceptance.mjs
