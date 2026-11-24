@@ -9,13 +9,13 @@ import { spawnSync } from 'node:child_process';
 const script = join(process.cwd(), 'tools', 'updater_protocol_check.mjs');
 const payload = Buffer.from('installer bytes');
 const hash = createHash('sha256').update(payload).digest('hex');
-const signature = Buffer.from('untrusted comment: signature\nsignature-bytes\ntrusted comment: version:1.1.3\n').toString('base64');
+const signature = Buffer.from('untrusted comment: signature\nsignature-bytes\ntrusted comment: version:1.1.4\n').toString('base64');
 
 async function fixture(overrides = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'lumora-updater-protocol-'));
-  const installer = join(dir, 'Lumora_1.1.3_x64-setup.exe');
+  const installer = join(dir, 'Lumora_1.1.4_x64-setup.exe');
   const sig = `${installer}.sig`;
-const manifest = { version: '1.1.3', sha256: hash, platforms: { 'windows-x86_64-nsis': { url: 'https://github.com/DrFUT/Lumora-Releases/releases/download/v1.1.3/Lumora_1.1.3_x64-setup.exe', signature } }, ...overrides };
+const manifest = { version: '1.1.4', sha256: hash, platforms: { 'windows-x86_64-nsis': { url: 'https://github.com/DrFUT/Lumora-Releases/releases/download/v1.1.4/Lumora_1.1.4_x64-setup.exe', signature } }, ...overrides };
   await writeFile(installer, payload);
   await writeFile(sig, signature);
   const manifestPath = join(dir, 'latest.json');
@@ -31,7 +31,7 @@ test('accepts matching manifest, detached signature, and payload hash', async ()
 });
 
 test('rejects version binding or payload hash changes', async () => {
-  const badVersion = await fixture({ version: '1.1.4' });
+  const badVersion = await fixture({ version: '1.1.5' });
   const badHash = await fixture({ sha256: '0'.repeat(64) });
   try {
     assert.notEqual(run(badVersion).status, 0);

@@ -8,14 +8,14 @@ import { spawnSync } from 'node:child_process';
 const script = join(process.cwd(), 'tools', 'release_preflight.mjs');
 const endpoint = 'https://raw.githubusercontent.com/DrFUT/Lumora-Releases/main/stable/latest.json';
 
-async function fixture({ version = '1.1.3', endpointValue = endpoint } = {}) {
+async function fixture({ version = '1.1.4', endpointValue = endpoint } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'lumora-release-preflight-'));
   await mkdir(join(root, 'src-tauri'), { recursive: true });
   await mkdir(join(root, 'stable'), { recursive: true });
   await writeFile(join(root, 'package.json'), JSON.stringify({ version }));
   await writeFile(join(root, 'src-tauri', 'Cargo.toml'), `[package]\nversion = "${version}"\n`);
   await writeFile(join(root, 'src-tauri', 'tauri.conf.json'), JSON.stringify({ version, plugins: { updater: { endpoints: [endpointValue] } } }));
-  await writeFile(join(root, 'stable', 'latest.json'), JSON.stringify({ version, sha256: 'a'.repeat(64), platforms: { 'windows-x86_64-nsis': { url: 'https://github.com/DrFUT/Lumora-Releases/releases/download/v1.1.3/Lumora_1.1.3_x64-setup.exe', signature: 'sig' } } }));
+  await writeFile(join(root, 'stable', 'latest.json'), JSON.stringify({ version, sha256: 'a'.repeat(64), platforms: { 'windows-x86_64-nsis': { url: `https://github.com/DrFUT/Lumora-Releases/releases/download/v${version}/Lumora_${version}_x64-setup.exe`, signature: 'sig' } } }));
   return root;
 }
 
@@ -23,13 +23,13 @@ function run(root) {
   return spawnSync(process.execPath, [script, '--root', root, '--channel', 'stable'], { encoding: 'utf8' });
 }
 
-test('accepts consistent 1.1.3 stable configuration', async () => {
+test('accepts consistent 1.1.4 stable configuration', async () => {
   const root = await fixture();
   try {
     const result = run(root);
     assert.equal(result.status, 0, result.stderr);
     const evidence = JSON.parse(result.stdout);
-    assert.equal(evidence.version, '1.1.3');
+    assert.equal(evidence.version, '1.1.4');
     assert.equal(evidence.channel, 'stable');
     assert.equal(evidence.endpoint, endpoint);
   } finally { await rm(root, { recursive: true, force: true }); }

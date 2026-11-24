@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const EXPECTED_VERSION = '1.1.3';
+const EXPECTED_VERSION = '1.1.4';
 const CHANNELS = {
   stable: 'https://raw.githubusercontent.com/DrFUT/Lumora-Releases/main/stable/latest.json',
   rc: 'https://raw.githubusercontent.com/DrFUT/Lumora-Releases/main/rc/latest.json',
