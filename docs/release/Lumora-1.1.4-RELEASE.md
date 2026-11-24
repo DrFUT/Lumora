@@ -16,7 +16,13 @@ Security checks remain enabled: HTTPS certificate verification, updater signatur
 - Channel: Stable
 - Platform: Windows x86_64 NSIS
 - Source baseline: `bb230322ea514e1bbe201b5e8b48192bdd415959`
-- Installer path, size, SHA-256, signature fingerprint, Git tag, and public Release URL will be recorded in the release closure after the immutable artifact is built and verified.
+- Installer: `.rc-runtime/release-1.1.4/Lumora_1.1.4_x64-setup.exe`
+- Size: `40029474` bytes
+- SHA-256: `3cf10954b3b95c901dafdf3d26235dbe8f31531b0ee2d232dfa16f7d5622f899`
+- Detached signature SHA-256: `b66b55c1cffd118c277c317783c7e825156f520b8f3f266fc79b73fbac99c111`
+- Signed trusted version: `1.1.4`; verified using configured updater public Key ID `CD5E0F810FCE56F8`.
+- Stable Manifest candidate: `.rc-runtime/release-1.1.4/stable/latest.json`; it references the v1.1.4 GitHub Release URL and matches the installer hash/signature.
+- Public Release URL: `https://github.com/DrFUT/Lumora-Releases/releases/tag/v1.1.4` (pending creation).
 
 ## Validation
 
@@ -24,13 +30,14 @@ Security checks remain enabled: HTTPS certificate verification, updater signatur
 - Updater Playwright suite: PASS — 2/2 serial tests.
 - Release pipeline, preflight, updater protocol, and public-tree tests: PASS — 10/10 Node tests. The pipeline's generated test key exists only in an OS temporary directory and is removed by the test.
 - Frontend JavaScript syntax: PASS — 40 JavaScript/module files. TypeScript: PASS — `npx tsc --noEmit`.
-- `cargo check --locked --offline`: PASS. The complete source suite compiled and passed.
-- Production signing environment: RESTORED by the administrator. The existing key was moved (not copied or regenerated) to a protected local signing directory. Its SHA-256 remains `798A15091775C52DD20783636189D385C6CC633707D68CFF0F8E152367DCF49D`; configured updater Key ID remains `CD5E0F810FCE56F8`. The key file and parent ACLs are protected from inheritance; SYSTEM and Administrators have full control, the release account has read access, and Authenticated Users / BUILTIN Users have no ACEs.
-- Isolated signing check: PASS. The v1.1.4 signer read the existing key through `LUMORA_UPDATER_SIGNING_KEY_PATH`, signed only a temporary fixture file, and the `minisign-verify 0.2.5` verifier accepted it against the configured public key and trusted version. No private key content was printed or persisted by the test.
-- Formal signed NSIS artifact: NOT BUILT in the key-recovery task; no formal installer was signed.
-- GitHub v1.1.4 tag/Release/assets and Stable Manifest update: NOT CREATED in the key-recovery task.
-- Installed 1.1.3-to-1.1.4 upgrade and data-retention check: NOT RUN. The current `Lumora` uninstall registration on this machine reports 1.1.2, and no signed v1.1.4 installer exists yet.
+- `cargo check --locked --offline` and Tauri release NSIS build: PASS.
+- Production signing environment: PASS. The existing key was moved (not copied or regenerated) to a protected local signing directory. Its SHA-256 remains `798A15091775C52DD20783636189D385C6CC633707D68CFF0F8E152367DCF49D`; configured updater Key ID remains `CD5E0F810FCE56F8`. The key file and parent ACLs are protected from inheritance; SYSTEM and Administrators have full control, the release account has read access, and Authenticated Users / BUILTIN Users have no ACEs.
+- Formal NSIS artifact signature: PASS. Independent `minisign-verify 0.2.5` verification succeeded against the configured public key; the trusted version is 1.1.4. The PE FileVersion and ProductVersion are both 1.1.4.
+- Package content scan: PASS — no secret-key marker, PEM private key marker, signing key path, test fixture text, or test key filename detected.
+- Local candidate Manifest protocol and hash checks: PASS. Staged public metadata tree audit: PASS. The source repository's Stable mirror and public Stable Manifest are still 1.1.3 pending asset upload.
+- GitHub v1.1.4 source tag/Release/assets and remote Stable Manifest update: PENDING.
+- Installed upgrade/data-retention check: PENDING. The current `Lumora` uninstall registration reports 1.1.2; no assumption of 1.1.3 installation is made.
 
 ## Release gate
 
-The production signing environment is now safe and has passed an isolated signature round-trip. This completes key-recovery only; the formal release, immutable asset upload, Stable Manifest update, and installed upgrade/data-retention validation remain pending and were not performed in this task.
+The local signed artifact is verified and retained. Do not move the public Stable pointer until the GitHub Release assets are uploaded and re-downloaded for size and SHA-256 verification; then update the Manifest and complete real installed upgrade/data-retention validation.
