@@ -26,7 +26,7 @@ Security checks remain enabled: HTTPS certificate verification, updater signatur
 - Public Release URL: `https://github.com/DrFUT/Lumora-Releases/releases/tag/v1.1.4`.
 - Private source commit: `b2803f0f0d7c7fb5befc090574d1db0d16c00d4f`; annotated tag `v1.1.4` points to that commit (`72cee3b5bd91777dcf388bcf6ee6246f04098264` tag object).
 - Public Manifest commit: `1c5e30b05e9eb5c38882262507ee98bc52e10aee`.
-- Private release-closure record and Stable mirror are finalized in a follow-up source commit after runtime acceptance.
+- Final private release-closure record and Stable mirror commit: `3f7d40e792bfafaf7e295f193e5f9a95f9381490`.
 
 ## Validation
 
