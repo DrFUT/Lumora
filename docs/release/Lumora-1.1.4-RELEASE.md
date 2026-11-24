@@ -25,10 +25,12 @@ Security checks remain enabled: HTTPS certificate verification, updater signatur
 - Release pipeline, preflight, updater protocol, and public-tree tests: PASS — 10/10 Node tests. The pipeline's generated test key exists only in an OS temporary directory and is removed by the test.
 - Frontend JavaScript syntax: PASS — 40 JavaScript/module files. TypeScript: PASS — `npx tsc --noEmit`.
 - `cargo check --locked --offline`: PASS. The complete source suite compiled and passed.
-- Formal signed NSIS artifact: BLOCKED before signing. The existing production key inherits Windows ACL entries granting `Authenticated Users` modify access and `BUILTIN\Users` read access. A narrowly scoped ACL hardening attempt was denied by Windows; the key's bytes and ACL remain unchanged. No signature was generated with this key in this release attempt.
-- GitHub v1.1.4 tag/Release/assets and Stable Manifest update: NOT CREATED; waiting for production signing access to be made safe.
+- Production signing environment: RESTORED by the administrator. The existing key was moved (not copied or regenerated) to a protected local signing directory. Its SHA-256 remains `798A15091775C52DD20783636189D385C6CC633707D68CFF0F8E152367DCF49D`; configured updater Key ID remains `CD5E0F810FCE56F8`. The key file and parent ACLs are protected from inheritance; SYSTEM and Administrators have full control, the release account has read access, and Authenticated Users / BUILTIN Users have no ACEs.
+- Isolated signing check: PASS. The v1.1.4 signer read the existing key through `LUMORA_UPDATER_SIGNING_KEY_PATH`, signed only a temporary fixture file, and the `minisign-verify 0.2.5` verifier accepted it against the configured public key and trusted version. No private key content was printed or persisted by the test.
+- Formal signed NSIS artifact: NOT BUILT in the key-recovery task; no formal installer was signed.
+- GitHub v1.1.4 tag/Release/assets and Stable Manifest update: NOT CREATED in the key-recovery task.
 - Installed 1.1.3-to-1.1.4 upgrade and data-retention check: NOT RUN. The current `Lumora` uninstall registration on this machine reports 1.1.2, and no signed v1.1.4 installer exists yet.
 
 ## Release gate
 
-The source preparation is ready, but formal release is **BLOCKED** at the production signing-key access-control gate. Before signing, restrict access to the existing key file so unrelated local users cannot read or modify it, while retaining access for the authorized release identity. Do not generate or replace the key; the configured public updater key must continue to match the protected existing key. Then re-run the signed build, signature verification, upload, Stable Manifest update, and installed upgrade validation.
+The production signing environment is now safe and has passed an isolated signature round-trip. This completes key-recovery only; the formal release, immutable asset upload, Stable Manifest update, and installed upgrade/data-retention validation remain pending and were not performed in this task.

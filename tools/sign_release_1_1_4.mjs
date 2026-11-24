@@ -13,9 +13,9 @@ function fail(message) {
 
 async function main() {
   const installer = arg('--installer');
-  const key = arg('--key');
+  const key = arg('--key') || process.env.LUMORA_UPDATER_SIGNING_KEY_PATH;
   const version = arg('--version');
-  if (!installer || !key || !version) throw new Error('usage: node tools/sign_release_1_1_4.mjs --installer <path> --key <protected-path> --version 1.1.4');
+  if (!installer || !key || !version) throw new Error('usage: set LUMORA_UPDATER_SIGNING_KEY_PATH or pass --key; node tools/sign_release_1_1_4.mjs --installer <path> --version 1.1.4');
   if (version !== '1.1.4') throw new Error(`refusing to sign unexpected version ${version}`);
   await access(installer);
   await access(key);

@@ -26,7 +26,7 @@ async function main() {
   const output = resolve(arg('--output', '.rc-runtime/release-1.1.4'));
   const dryRun = has('--dry-run');
   const allowDirty = has('--allow-dirty');
-  const key = arg('--key');
+  const key = arg('--key') || process.env.LUMORA_UPDATER_SIGNING_KEY_PATH;
   const version = '1.1.4';
   const status = await new Promise((resolveStatus, reject) => {
     const child = spawn('git', ['status', '--porcelain'], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -39,6 +39,7 @@ async function main() {
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }
+  if (!dryRun && !key) throw new Error('set LUMORA_UPDATER_SIGNING_KEY_PATH or pass --key with the protected production key path');
   await mkdir(output, { recursive: true });
   const evidence = { version, output, dryRun, allowDirty, sourceStatus: status || 'clean', command: ['cargo', 'tauri', 'build', '--ci', '--bundles', 'nsis'] };
   if (dryRun) { await writeFile(join(output, 'build-plan.json'), `${JSON.stringify(evidence, null, 2)}\n`); process.stdout.write(`${JSON.stringify(evidence)}\n`); return; }

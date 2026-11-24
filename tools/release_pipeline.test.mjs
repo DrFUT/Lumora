@@ -24,7 +24,7 @@ async function fixture() {
 test('signs an installer with a trusted app version and generates a matching manifest', async () => {
   const f = await fixture();
   try {
-    const signed = spawnSync(process.execPath, [signer, '--installer', f.installer, '--key', f.key, '--version', '1.1.4'], { encoding: 'utf8' });
+    const signed = spawnSync(process.execPath, [signer, '--installer', f.installer, '--version', '1.1.4'], { encoding: 'utf8', env: { ...process.env, LUMORA_UPDATER_SIGNING_KEY_PATH: f.key } });
     assert.equal(signed.status, 0, signed.stderr);
     const signature = (await readFile(`${f.installer}.sig`, 'utf8')).trim();
     const decoded = Buffer.from(signature, 'base64').toString('utf8');
